@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Merge Intervals trên [8,10] [1,3] [15,18] [4,5] [10,12] [2,6]: sắp theo điểm đầu, kéo điểm cuối bằng max",
+    "output": "content/diagrams/neetcode-intervals/merge.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "Quét các khoảng theo điểm đầu tăng dần"
+    }
+  ],
+  "mainPath": [
+    "sort",
+    "open",
+    "grow",
+    "inside",
+    "gap1",
+    "touch",
+    "gap2",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "sort",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "label": "Sắp theo điểm đầu",
+      "sublabel": "[1,3] [2,6] [4,5] [8,10] [10,12] [15,18]"
+    },
+    {
+      "id": "open",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "label": "Mở khoảng đang gộp [1,3]",
+      "sublabel": "chỉ cần nhớ điểm cuối = 3"
+    },
+    {
+      "id": "grow",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "label": "[2,6] giao: kéo tới 6",
+      "sublabel": "end = max(3, 6) = 6 → đang gộp [1,6]"
+    },
+    {
+      "id": "inside",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "label": "[4,5] nằm gọn bên trong",
+      "sublabel": "end = max(6, 5) = 6; gán thẳng 5 là sai"
+    },
+    {
+      "id": "gap1",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "label": "[8,10]: 8 > 6, chỗ hở",
+      "sublabel": "chốt [1,6] vào kết quả, mở [8,10]"
+    },
+    {
+      "id": "touch",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "label": "[10,12] chạm ở điểm 10",
+      "sublabel": "khoảng đóng: 10 ≤ 10 là giao → [8,12]"
+    },
+    {
+      "id": "gap2",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "label": "[15,18]: 15 > 12, chỗ hở",
+      "sublabel": "chốt [8,12], mở [15,18]"
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "label": "Hết: chốt [15,18]",
+      "sublabel": "kết quả [1,6] [8,12] [15,18]"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sort",
+      "to": "open",
+      "label": "khoảng đầu"
+    },
+    {
+      "from": "open",
+      "to": "grow",
+      "label": "khoảng kế"
+    },
+    {
+      "from": "grow",
+      "to": "inside",
+      "label": "khoảng kế"
+    },
+    {
+      "from": "inside",
+      "to": "gap1",
+      "label": "khoảng kế"
+    },
+    {
+      "from": "gap1",
+      "to": "touch",
+      "label": "khoảng kế"
+    },
+    {
+      "from": "touch",
+      "to": "gap2",
+      "label": "khoảng kế"
+    },
+    {
+      "from": "gap2",
+      "to": "done",
+      "label": "hết input"
+    }
+  ]
+}

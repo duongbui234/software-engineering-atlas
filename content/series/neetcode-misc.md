@@ -15,6 +15,7 @@ stations:
   - name: "Tham lam theo nhóm"
     concepts: ["Smallest-First Grouping", "Last Occurrence Boundary", "Safe Candidate Filter", "Open Count Range"]
   - name: "Khoảng"
+    concepts: ["Interval Overlap", "Interval Merging", "Earliest End First", "Sweep Line"]
   - name: "Ma trận"
   - name: "Số học"
   - name: "Thao tác bit"

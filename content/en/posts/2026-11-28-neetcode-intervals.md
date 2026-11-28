@@ -158,9 +158,9 @@ If +1 came before −1 at time 11, the sum would touch 3 for a moment that does 
 | [[en/problems/merge-intervals\|Merge Intervals]] | The anchor. Sort by start, remember the end of the block being merged, extend with `max`; touching merges. |
 | [[en/problems/insert-interval\|Insert Interval]] | The list is sorted and disjoint, so no re-sort: three runs before, overlapping, after, O(n) in total. |
 | [[en/problems/non-overlapping-intervals\|Non-overlapping Intervals]] | Sort by end, keep intervals with `start ≥ lastEnd`; the answer is n minus the number kept. Touching does not count as overlap. |
-| Meeting Rooms | Only asks whether one person can attend all: sort by start and check each neighboring pair for a meeting that starts before the previous one ends. |
+| [[en/problems/meeting-rooms\|Meeting Rooms]] | Only asks whether one person can attend all: sort by start and check each neighboring pair for a meeting that starts before the previous one ends. |
 | [[en/problems/meeting-rooms-ii\|Meeting Rooms II]] | +1/−1 events sorted by `(time, sign)`, −1 before +1 at equal times; the max open count is the number of rooms. |
-| Minimum Interval to Include Each Query | Sort the queries offline by value and the intervals by start; push opened intervals into a min-heap keyed by size, and drop intervals that ended before the query. |
+| [[en/problems/minimum-interval-to-include-each-query\|Minimum Interval to Include Each Query]] | Sort the queries offline by value and the intervals by start; push opened intervals into a min-heap keyed by size, and drop intervals that ended before the query. |
 
 ## Runnable example
 

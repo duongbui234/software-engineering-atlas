@@ -157,9 +157,9 @@ Nếu +1 đi trước −1 ở giờ 11, tổng sẽ chạm 3 trong một khoả
 | [[problems/merge-intervals\|Merge Intervals]] | Bài neo. Sắp theo điểm đầu, nhớ điểm cuối khối đang gộp, kéo bằng `max`; chạm nhau là gộp. |
 | [[problems/insert-interval\|Insert Interval]] | Danh sách đã sắp và rời nhau nên không sắp lại: ba đoạn trước, giao, sau, tổng O(n). |
 | [[problems/non-overlapping-intervals\|Non-overlapping Intervals]] | Sắp theo điểm cuối, giữ khoảng có `start ≥ lastEnd`; đáp án là n trừ số giữ được. Chạm nhau không tính là chồng. |
-| Meeting Rooms | Chỉ hỏi một người dự hết được không: sắp theo điểm đầu, kiểm từng cặp kề nhau có cuộc sau bắt đầu trước khi cuộc trước kết thúc không. |
+| [[problems/meeting-rooms\|Meeting Rooms]] | Chỉ hỏi một người dự hết được không: sắp theo điểm đầu, kiểm từng cặp kề nhau có cuộc sau bắt đầu trước khi cuộc trước kết thúc không. |
 | [[problems/meeting-rooms-ii\|Meeting Rooms II]] | Sự kiện +1/−1 sắp theo `(giờ, dấu)`, −1 trước +1 ở cùng giờ; max của số đang mở là số phòng. |
-| Minimum Interval to Include Each Query | Sắp truy vấn offline theo giá trị và khoảng theo điểm đầu; đẩy khoảng đã mở vào min-heap theo độ dài, bỏ khoảng đã kết thúc trước truy vấn. |
+| [[problems/minimum-interval-to-include-each-query\|Minimum Interval to Include Each Query]] | Sắp truy vấn offline theo giá trị và khoảng theo điểm đầu; đẩy khoảng đã mở vào min-heap theo độ dài, bỏ khoảng đã kết thúc trước truy vấn. |
 
 ## Ví dụ chạy được
 

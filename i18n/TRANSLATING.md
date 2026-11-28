@@ -645,6 +645,14 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 | khoảng số ngoặc mở, ngoặc mở chưa đóng | open count range, unmatched open bracket |
 | cách đọc (dấu `*`) | reading (of a `*`) |
 | cắt `lo` về 0 | clamp `lo` to 0 |
+| điểm đầu, điểm cuối (khoảng) | start, end (of an interval) |
+| giao nhau, chạm nhau, nằm gọn bên trong | overlap, touch, sit inside |
+| khoảng đang gộp, khối, chốt (khối) | current interval, block, emit (a block) |
+| khóa sắp | sort key |
+| giá trị đang nhớ | remembered value |
+| đoạn trước, giao, sau (Insert Interval) | run before, overlapping, after |
+| sự kiện +1/−1, số đang mở | +1/−1 event, open count |
+| trả phòng (họp) | hand over the room |
 
 Program strings and printed output stay in Vietnamese (code is never changed); where the prose first mentions such a string, give its meaning in parentheses: `'Hết hàng'` ("sold out").
 

@@ -83,6 +83,15 @@ The other option is [[en/concepts/escaping|escaping]]: turn `,` in the content i
 
 Both run in O(n) with one or two passes. What gets written is small: one number per position.
 
+### Additional NeetCode 250 problems
+
+These two problems use [[en/concepts/prefix-sum|prefix sums]] to replace a range question with a question about cumulative totals.
+
+| Problem | Information to save |
+|---|---|
+| [[en/problems/range-sum-query-2d-immutable\|Range Sum Query 2D - Immutable]] | The sum from the top left to each boundary. Four boundaries let inclusion-exclusion answer a rectangle query in O(1). |
+| [[en/problems/subarray-sum-equals-k\|Subarray Sum Equals K]] | The frequency of each prefix sum already seen. For current sum `s`, add the frequency of `s-k` before recording `s`. |
+
 ## Runnable example
 
 [TypeScript](../code/neetcode-prefix-suffix-encoding/prefix-suffix-encoding.ts) · [Python](../code/neetcode-prefix-suffix-encoding/prefix_suffix_encoding.py) · [Go](../code/neetcode-prefix-suffix-encoding/prefix_suffix_encoding.go) · [Java](../code/neetcode-prefix-suffix-encoding/prefix-suffix-encoding.java) · [JavaScript](../code/neetcode-prefix-suffix-encoding/prefix-suffix-encoding.js)

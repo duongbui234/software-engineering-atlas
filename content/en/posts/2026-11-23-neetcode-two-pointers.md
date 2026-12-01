@@ -100,11 +100,25 @@ The water above wall i is `min(L[i], R[i]) − h[i]`, where `L`, `R` are the pre
 | Keeps the original indices? | yes | lost, if you have to sort first |
 | Measured on Two Sum II, n = 10⁶ | 99.8 ms | 1.2 ms |
 
+### Additional NeetCode 250 problems
+
+The original examples narrow a range from its two ends. The added problems include a read and write pointer, or one pointer per input.
+
+| Problem | Pointer placement |
+|---|---|
+| [[en/problems/remove-element\|Remove Element]] | Advance the write index when keeping an element. The written prefix is the result. |
+| [[en/problems/reverse-string\|Reverse String]] | Swap mirrored positions and move toward the center. |
+| [[en/problems/valid-palindrome-ii\|Valid Palindrome II]] | At the first mismatch, try dropping the left or right character and check the remainder. |
+| [[en/problems/merge-strings-alternately\|Merge Strings Alternately]] | Read one character per string on each round. Append the remaining tail when an input ends. |
+| [[en/problems/merge-sorted-array\|Merge Sorted Array]] | Compare the two tails and write the larger value from the end of the destination array to preserve unread values. |
+| [[en/problems/remove-duplicates-from-sorted-array\|Remove Duplicates From Sorted Array]] | Write another value only when it differs from the last entry of the result prefix. |
+| [[en/problems/4sum\|4Sum]] | Fix two anchors, then find a pair from both ends. Use a type wide enough to sum four elements. |
+
 ## Runnable example
 
 [TypeScript](../code/neetcode-two-pointers/two-pointers.ts) · [Python](../code/neetcode-two-pointers/two_pointers.py) · [Go](../code/neetcode-two-pointers/two_pointers.go) · [Java](../code/neetcode-two-pointers/two-pointers.java) · [JavaScript](../code/neetcode-two-pointers/two-pointers.js)
 
-Each file solves all five problems with the same template and runs 11 cases. Below are the three problems that show three different reasons to drop: order (167), the `min` formula (11), and carried values (42).
+Each file solves all five original problems with the same template and runs 11 cases. Below are the three problems that show three different reasons to drop: order (167), the `min` formula (11), and carried values (42).
 
 ```ts
 // 167: sum too small, increase i; too big, decrease j. Indices count from 1.

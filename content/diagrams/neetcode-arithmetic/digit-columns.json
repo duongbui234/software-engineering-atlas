@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Nhân theo cột",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-arithmetic/digit-columns.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "paper",
+      "label": "Giấy nháp"
+    }
+  ],
+  "mainPath": [
+    "factors",
+    "columns",
+    "ones",
+    "tens",
+    "hundreds"
+  ],
+  "nodes": [
+    {
+      "id": "factors",
+      "lane": "paper",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Đặt hai thừa số",
+      "sublabel": "23 × 47",
+      "explanation": "Mỗi ô ứng với một hàng thập phân. Hàng đơn vị nằm ngoài cùng bên phải."
+    },
+    {
+      "id": "columns",
+      "lane": "paper",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Cộng theo cột",
+      "sublabel": "[8, 26, 21]",
+      "explanation": "Hàng đơn vị nhận 3 × 7 = 21, hàng chục nhận 2 × 7 + 3 × 4 = 26, hàng trăm nhận 2 × 4 = 8."
+    },
+    {
+      "id": "ones",
+      "lane": "paper",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Nhớ từ hàng đơn vị",
+      "sublabel": "[8, 28, 1]",
+      "explanation": "Giữ 1 ở hàng đơn vị và cộng 2 vào hàng chục."
+    },
+    {
+      "id": "tens",
+      "lane": "paper",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Nhớ từ hàng chục",
+      "sublabel": "[10, 8, 1]",
+      "explanation": "Giữ 8 ở hàng chục và cộng 2 vào hàng trăm."
+    },
+    {
+      "id": "hundreds",
+      "lane": "paper",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Nhớ từ hàng trăm",
+      "sublabel": "[1, 0, 8, 1] → 1081",
+      "explanation": "Giữ 0 ở hàng trăm và ghi 1 vào hàng nghìn."
+    }
+  ],
+  "edges": [
+    {
+      "from": "factors",
+      "to": "columns"
+    },
+    {
+      "from": "columns",
+      "to": "ones"
+    },
+    {
+      "from": "ones",
+      "to": "tens"
+    },
+    {
+      "from": "tens",
+      "to": "hundreds"
+    }
+  ]
+}

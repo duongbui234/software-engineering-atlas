@@ -22,6 +22,7 @@ stations:
   - name: "Arithmetic"
     concepts: ["Digit Decomposition", "Carry Propagation", "Digit-Square Cycle", "Binary Exponentiation", "Overflow Guard"]
   - name: "Bit Manipulation"
+    concepts: ["XOR Cancellation", "Clear Lowest Set Bit", "Bit Count Recurrence", "Fixed-Width Bits", "Bitwise Carry"]
 ---
 
 ## If you are just starting

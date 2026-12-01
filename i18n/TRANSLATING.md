@@ -653,6 +653,10 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 | đoạn trước, giao, sau (Insert Interval) | run before, overlapping, after |
 | sự kiện +1/−1, số đang mở | +1/−1 event, open count |
 | trả phòng (họp) | hand over the room |
+| tách chữ số | digit decomposition |
+| chu trình tổng bình phương chữ số | digit-square cycle |
+| lũy thừa nhị phân, bình phương liên tiếp | binary exponentiation, repeated squaring |
+| kiểm tra trước khi tràn số | overflow guard |
 
 Program strings and printed output stay in Vietnamese (code is never changed); where the prose first mentions such a string, give its meaning in parentheses: `'Hết hàng'` ("sold out").
 

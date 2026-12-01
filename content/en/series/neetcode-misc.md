@@ -20,6 +20,7 @@ stations:
   - name: "Matrices"
     concepts: ["In-Place Transpose", "Boundary Shrinking", "Marker Row And Column", "Axis-Aligned Square Counting"]
   - name: "Arithmetic"
+    concepts: ["Digit Decomposition", "Carry Propagation", "Digit-Square Cycle", "Binary Exponentiation", "Overflow Guard"]
   - name: "Bit Manipulation"
 ---
 

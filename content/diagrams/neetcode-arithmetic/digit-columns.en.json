@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Multiply by columns",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-arithmetic/digit-columns.en.html",
+    "legend": {
+      "mode": "hidden"
+    },
+    "locale": "en"
+  },
+  "lanes": [
+    {
+      "id": "paper",
+      "label": "Draft paper"
+    }
+  ],
+  "mainPath": [
+    "factors",
+    "columns",
+    "ones",
+    "tens",
+    "hundreds"
+  ],
+  "nodes": [
+    {
+      "id": "factors",
+      "lane": "paper",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Place the factors",
+      "sublabel": "23 × 47",
+      "explanation": "Use one cell per decimal place. The rightmost cell holds the ones."
+    },
+    {
+      "id": "columns",
+      "lane": "paper",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Sum by place",
+      "sublabel": "[8, 26, 21]",
+      "explanation": "The ones get 3 × 7 = 21, the tens get 2 × 7 + 3 × 4 = 26, and the hundreds get 2 × 4 = 8."
+    },
+    {
+      "id": "ones",
+      "lane": "paper",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Carry from the ones",
+      "sublabel": "[8, 28, 1]",
+      "explanation": "Leave 1 in the ones and add 2 to the tens."
+    },
+    {
+      "id": "tens",
+      "lane": "paper",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Carry from the tens",
+      "sublabel": "[10, 8, 1]",
+      "explanation": "Leave 8 in the tens and add 2 to the hundreds."
+    },
+    {
+      "id": "hundreds",
+      "lane": "paper",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Carry from the hundreds",
+      "sublabel": "[1, 0, 8, 1] → 1081",
+      "explanation": "Leave 0 in the hundreds and write 1 in the thousands."
+    }
+  ],
+  "edges": [
+    {
+      "from": "factors",
+      "to": "columns"
+    },
+    {
+      "from": "columns",
+      "to": "ones"
+    },
+    {
+      "from": "ones",
+      "to": "tens"
+    },
+    {
+      "from": "tens",
+      "to": "hundreds"
+    }
+  ]
+}

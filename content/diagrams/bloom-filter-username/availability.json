@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Hai lượt kiểm tra username",
+    "output": "content/diagrams/bloom-filter-username/availability.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    { "id": "form", "type": "frontend", "label": "Form đăng ký", "sublabel": "Trình duyệt" },
+    { "id": "api", "type": "backend", "label": "Bộ tra tên", "sublabel": "API + Bloom filter" },
+    { "id": "db", "type": "database", "label": "Sổ tên chính", "sublabel": "Database" }
+  ],
+  "segments": [
+    { "from": 150, "to": 264, "label": "alan · Có bit 0" },
+    { "from": 282, "to": 484, "label": "mike · Toàn bit 1" }
+  ],
+  "messages": [
+    { "id": "ask-alan", "from": "form", "to": "api", "y": 176, "label": "Thử tên alan", "note": "Bit 8, 19, 42 → 0, 1, 1" },
+    { "id": "reply-alan", "from": "api", "to": "form", "y": 242, "label": "Còn trống · Bỏ qua DB", "variant": "return" },
+    { "id": "ask-mike", "from": "form", "to": "api", "y": 308, "label": "Thử tên mike", "note": "Bit 4, 27, 61 → 1, 1, 1" },
+    { "id": "lookup-mike", "from": "api", "to": "db", "y": 374, "label": "Tra tên mike", "variant": "emphasis" },
+    { "id": "db-mike", "from": "db", "to": "api", "y": 418, "label": "Chưa có ai lấy", "variant": "return" },
+    { "id": "reply-mike", "from": "api", "to": "form", "y": 462, "label": "Còn trống · Đã tra DB", "variant": "return" }
+  ]
+}

@@ -97,11 +97,20 @@ Hình dưới là khuôn này chạy trên Two Sum với `[3, 2, 4]` và target 
 
 Với mỗi đầu dãy, vòng `while` đi tiếp `x + 1, x + 2, …` tới khi hết dãy. Mỗi giá trị chỉ thuộc đúng một dãy và mỗi dãy chỉ có một đầu, nên tổng số bước của mọi vòng `while` cộng lại không quá số giá trị khác nhau. Điều này chỉ đúng khi duyệt **Set**: duyệt mảng gốc thì mỗi *bản sao* của một đầu dãy lại đi hết dãy một lần nữa (đo ở dưới).
 
+### Bài bổ sung từ NeetCode 250
+
+Bảng băm cũng có thể trả lời “giá trị này đã xuất hiện bao nhiêu lần?”. Hai bài Majority Element dùng [[concepts/frequency-counting|đếm tần suất]] làm lời giải đối chiếu, rồi bỏ bảng băm bằng cách triệt các nhóm giá trị khác nhau.
+
+| Bài | Kỹ thuật bổ sung |
+|---|---|
+| [[problems/majority-element\|Majority Element]] | Triệt từng cặp khác nhau. Giá trị xuất hiện hơn một nửa không thể bị triệt hết, nên giữ một ứng viên và một bộ đếm. |
+| [[problems/majority-element-ii\|Majority Element II]] | Với ngưỡng hơn một phần ba, giữ tối đa hai ứng viên. Lượt thứ hai đếm lại để loại ứng viên dưới ngưỡng. |
+
 ## Ví dụ chạy được
 
 [TypeScript](../code/neetcode-hash-lookup/hash-lookup.ts) · [Python](../code/neetcode-hash-lookup/hash_lookup.py) · [Go](../code/neetcode-hash-lookup/hash_lookup.go) · [Java](../code/neetcode-hash-lookup/hash-lookup.java) · [JavaScript](../code/neetcode-hash-lookup/hash-lookup.js)
 
-Mỗi file giải cả ba bài và tự chạy 9 ca kiểm tra.
+Mỗi file giải cả ba bài gốc và tự chạy 9 ca kiểm tra.
 
 ```ts
 // 217 Contains Duplicate: hỏi chính x; bảng là Set các giá trị đã gặp.
@@ -312,7 +321,7 @@ Cả hai bản đều ra 20 000. Bản duyệt mảng gặp số 1 tới 20 001 
 
 ## Câu hỏi tự kiểm tra
 
-> [!question]- Ba bài trong ga này khác nhau ở ba quyết định nào?
+> [!question]- Ba ví dụ gốc khác nhau ở ba quyết định nào?
 > Bảng lưu gì (Set hay Map giá trị → chỉ số), hỏi câu gì (x, `target − x` hay `x − 1`), và thứ tự hỏi/ghi (hỏi trước rồi ghi, hay ghi hết rồi hỏi).
 
 > [!question]- Vì sao Longest Consecutive Sequence không thể "hỏi trước, ghi sau" như hai bài kia?

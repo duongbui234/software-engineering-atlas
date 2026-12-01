@@ -13,7 +13,7 @@ Content rules live in `CLAUDE.md` (content model, writing conventions, archify c
 
 ## 1. Scope the topic
 
-- `neetcode [next|<CODE-NN>]` is a **NeetCode run**: the topic is one station of NeetCode 150. Pick it and list its problems as **NeetCode stations** in `/publish` says (`.claude/skills/publish/SKILL.md`). The slug is `neetcode-<pattern-slug>`. Research covers the pattern and every problem on the station, including each language's traps.
+- `neetcode [next|<CODE-NN>]` is a **NeetCode run**: the topic is one station of NeetCode 250. Pick it and list its problems as **NeetCode stations** in `/publish` says (`.claude/skills/publish/SKILL.md`). The slug is `neetcode-<pattern-slug>`. Research covers the pattern and every problem on the station, including each language's traps.
 - Otherwise the argument names the topic. With `--repo <path>`, the topic is a flow in the owner's own code and posts get `type: code`.
 - Derive `<slug>` (kebab-case, ASCII, no date).
 - Check `content/series/`, `content/posts/` and `content/concepts/` for overlap. Link to what exists; write only what is new.

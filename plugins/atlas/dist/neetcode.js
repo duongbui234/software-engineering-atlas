@@ -1,4 +1,4 @@
-// Danh mục NeetCode 150: nguồn duy nhất cho trang kho problems/, mã LC-xxxx, bảng "Các bài trong ga này"
+// Danh mục NeetCode 250: nguồn duy nhất cho trang kho problems/, mã LC-xxxx, bảng "Các bài trong ga này"
 // và việc xếp mỗi bài vào một ga (pattern) của 6 tuyến NeetCode.
 // Một bài "đã viết" khi có trang content/problems/<slug>.md với `lc: <số>` trùng số ở đây.
 //
@@ -14,7 +14,7 @@ const G = "neetcode-grph"
 const D = "neetcode-dp"
 const M = "neetcode-misc"
 
-const ROWS = [
+const NEETCODE_150_ROWS = [
   // ── Arrays & Hashing ──
   [217, "contains-duplicate", "Contains Duplicate", "E", "Arrays & Hashing", A, 1],
   [242, "valid-anagram", "Valid Anagram", "E", "Arrays & Hashing", A, 2],
@@ -185,10 +185,116 @@ const ROWS = [
   [7, "reverse-integer", "Reverse Integer", "M", "Bit Manipulation", M, 7],
 ]
 
+// 100 bài mở rộng, theo thứ tự danh sách NeetCode 250 chính thức.
+const EXPANSION_ROWS = [
+  [1929, "concatenation-of-array", "Concatenation of Array", "E", "Arrays & Hashing", A, 11],
+  [14, "longest-common-prefix", "Longest Common Prefix", "E", "Arrays & Hashing", A, 11],
+  [27, "remove-element", "Remove Element", "E", "Arrays & Hashing", A, 4],
+  [169, "majority-element", "Majority Element", "E", "Arrays & Hashing", A, 1],
+  [705, "design-hashset", "Design HashSet", "E", "Arrays & Hashing", A, 9],
+  [706, "design-hashmap", "Design HashMap", "E", "Arrays & Hashing", A, 9],
+  [912, "sort-an-array", "Sort an Array", "M", "Arrays & Hashing", A, 8],
+  [75, "sort-colors", "Sort Colors", "M", "Arrays & Hashing", A, 8],
+  [304, "range-sum-query-2d-immutable", "Range Sum Query 2D Immutable", "M", "Arrays & Hashing", A, 3],
+  [122, "best-time-to-buy-and-sell-stock-ii", "Best Time to Buy And Sell Stock II", "M", "Arrays & Hashing", D, 6],
+  [229, "majority-element-ii", "Majority Element II", "M", "Arrays & Hashing", A, 1],
+  [560, "subarray-sum-equals-k", "Subarray Sum Equals K", "M", "Arrays & Hashing", A, 3],
+  [41, "first-missing-positive", "First Missing Positive", "H", "Arrays & Hashing", A, 8],
+  [344, "reverse-string", "Reverse String", "E", "Two Pointers", A, 4],
+  [680, "valid-palindrome-ii", "Valid Palindrome II", "E", "Two Pointers", A, 4],
+  [1768, "merge-strings-alternately", "Merge Strings Alternately", "E", "Two Pointers", A, 4],
+  [88, "merge-sorted-array", "Merge Sorted Array", "E", "Two Pointers", A, 4],
+  [26, "remove-duplicates-from-sorted-array", "Remove Duplicates From Sorted Array", "E", "Two Pointers", A, 4],
+  [18, "4sum", "4Sum", "M", "Two Pointers", A, 4],
+  [189, "rotate-array", "Rotate Array", "M", "Two Pointers", A, 8],
+  [881, "boats-to-save-people", "Boats to Save People", "M", "Two Pointers", M, 4],
+  [219, "contains-duplicate-ii", "Contains Duplicate II", "E", "Sliding Window", A, 5],
+  [209, "minimum-size-subarray-sum", "Minimum Size Subarray Sum", "M", "Sliding Window", A, 5],
+  [658, "find-k-closest-elements", "Find K Closest Elements", "M", "Sliding Window", S, 1],
+  [682, "baseball-game", "Baseball Game", "E", "Stack", A, 6],
+  [225, "implement-stack-using-queues", "Implement Stack Using Queues", "E", "Stack", A, 10],
+  [232, "implement-queue-using-stacks", "Implement Queue using Stacks", "E", "Stack", A, 10],
+  [735, "asteroid-collision", "Asteroid Collision", "M", "Stack", A, 6],
+  [901, "online-stock-span", "Online Stock Span", "M", "Stack", A, 7],
+  [71, "simplify-path", "Simplify Path", "M", "Stack", A, 6],
+  [394, "decode-string", "Decode String", "M", "Stack", A, 6],
+  [895, "maximum-frequency-stack", "Maximum Frequency Stack", "H", "Stack", A, 10],
+  [35, "search-insert-position", "Search Insert Position", "E", "Binary Search", S, 1],
+  [374, "guess-number-higher-or-lower", "Guess Number Higher Or Lower", "E", "Binary Search", S, 1],
+  [69, "sqrtx", "Sqrt(x)", "E", "Binary Search", S, 2],
+  [1011, "capacity-to-ship-packages-within-d-days", "Capacity to Ship Packages Within D Days", "M", "Binary Search", S, 2],
+  [81, "search-in-rotated-sorted-array-ii", "Search In Rotated Sorted Array II", "M", "Binary Search", S, 1],
+  [410, "split-array-largest-sum", "Split Array Largest Sum", "H", "Binary Search", S, 2],
+  [1095, "find-in-mountain-array", "Find in Mountain Array", "H", "Binary Search", S, 1],
+  [92, "reverse-linked-list-ii", "Reverse Linked List II", "M", "Linked List", L, 1],
+  [622, "design-circular-queue", "Design Circular Queue", "M", "Linked List", A, 10],
+  [460, "lfu-cache", "LFU Cache", "H", "Linked List", L, 2],
+  [94, "binary-tree-inorder-traversal", "Binary Tree Inorder Traversal", "E", "Trees", L, 3],
+  [144, "binary-tree-preorder-traversal", "Binary Tree Preorder Traversal", "E", "Trees", L, 3],
+  [145, "binary-tree-postorder-traversal", "Binary Tree Postorder Traversal", "E", "Trees", L, 3],
+  [701, "insert-into-a-binary-search-tree", "Insert into a Binary Search Tree", "M", "Trees", L, 4],
+  [450, "delete-node-in-a-bst", "Delete Node in a BST", "M", "Trees", L, 4],
+  [427, "construct-quad-tree", "Construct Quad Tree", "M", "Trees", L, 6],
+  [337, "house-robber-iii", "House Robber III", "M", "Trees", L, 3],
+  [1325, "delete-leaves-with-a-given-value", "Delete Leaves With a Given Value", "M", "Trees", L, 3],
+  [1834, "single-threaded-cpu", "Single Threaded CPU", "M", "Heap / Priority Queue", S, 4],
+  [767, "reorganize-string", "Reorganize String", "M", "Heap / Priority Queue", S, 3],
+  [1405, "longest-happy-string", "Longest Happy String", "M", "Heap / Priority Queue", S, 3],
+  [1094, "car-pooling", "Car Pooling", "M", "Heap / Priority Queue", M, 5],
+  [502, "ipo", "IPO", "H", "Heap / Priority Queue", S, 3],
+  [1863, "sum-of-all-subset-xor-totals", "Sum of All Subsets XOR Total", "E", "Backtracking", M, 1],
+  [77, "combinations", "Combinations", "M", "Backtracking", M, 1],
+  [47, "permutations-ii", "Permutations II", "M", "Backtracking", M, 2],
+  [473, "matchsticks-to-square", "Matchsticks to Square", "M", "Backtracking", M, 9],
+  [698, "partition-to-k-equal-sum-subsets", "Partition to K Equal Sum Subsets", "M", "Backtracking", M, 9],
+  [52, "n-queens-ii", "N Queens II", "H", "Backtracking", M, 2],
+  [140, "word-break-ii", "Word Break II", "H", "Backtracking", D, 4],
+  [2707, "extra-characters-in-a-string", "Extra Characters in a String", "M", "Tries", L, 7],
+  [463, "island-perimeter", "Island Perimeter", "E", "Graphs", G, 1],
+  [953, "verifying-an-alien-dictionary", "Verifying An Alien Dictionary", "E", "Graphs", G, 3],
+  [997, "find-the-town-judge", "Find the Town Judge", "E", "Graphs", G, 3],
+  [752, "open-the-lock", "Open The Lock", "M", "Graphs", G, 2],
+  [1462, "course-schedule-iv", "Course Schedule IV", "M", "Graphs", G, 3],
+  [721, "accounts-merge", "Accounts Merge", "M", "Graphs", G, 4],
+  [399, "evaluate-division", "Evaluate Division", "M", "Graphs", G, 4],
+  [310, "minimum-height-trees", "Minimum Height Trees", "M", "Graphs", G, 3],
+  [1631, "path-with-minimum-effort", "Path with Minimum Effort", "M", "Advanced Graphs", G, 5],
+  [1489, "find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree", "Find Critical and Pseudo Critical Edges in Minimum Spanning Tree", "H", "Advanced Graphs", G, 6],
+  [2392, "build-a-matrix-with-conditions", "Build a Matrix With Conditions", "H", "Advanced Graphs", G, 3],
+  [2709, "greatest-common-divisor-traversal", "Greatest Common Divisor Traversal", "H", "Advanced Graphs", G, 4],
+  [1137, "n-th-tribonacci-number", "N-th Tribonacci Number", "E", "1-D Dynamic Programming", D, 1],
+  [377, "combination-sum-iv", "Combination Sum IV", "M", "1-D Dynamic Programming", D, 3],
+  [279, "perfect-squares", "Perfect Squares", "M", "1-D Dynamic Programming", D, 3],
+  [343, "integer-break", "Integer Break", "M", "1-D Dynamic Programming", D, 1],
+  [1406, "stone-game-iii", "Stone Game III", "H", "1-D Dynamic Programming", D, 8],
+  [63, "unique-paths-ii", "Unique Paths II", "M", "2-D Dynamic Programming", D, 5],
+  [64, "minimum-path-sum", "Minimum Path Sum", "M", "2-D Dynamic Programming", D, 5],
+  [1049, "last-stone-weight-ii", "Last Stone Weight II", "M", "2-D Dynamic Programming", D, 3],
+  [877, "stone-game", "Stone Game", "M", "2-D Dynamic Programming", D, 8],
+  [1140, "stone-game-ii", "Stone Game II", "M", "2-D Dynamic Programming", D, 8],
+  [860, "lemonade-change", "Lemonade Change", "E", "Greedy", M, 4],
+  [918, "maximum-sum-circular-subarray", "Maximum Sum Circular Subarray", "M", "Greedy", M, 3],
+  [978, "longest-turbulent-subarray", "Longest Turbulent Subarray", "M", "Greedy", M, 3],
+  [1871, "jump-game-vii", "Jump Game VII", "M", "Greedy", A, 5],
+  [649, "dota2-senate", "Dota2 Senate", "M", "Greedy", M, 4],
+  [135, "candy", "Candy", "H", "Greedy", M, 4],
+  [2402, "meeting-rooms-iii", "Meeting Rooms III", "H", "Intervals", S, 4],
+  [168, "excel-sheet-column-title", "Excel Sheet Column Title", "E", "Math & Geometry", M, 7],
+  [1071, "greatest-common-divisor-of-strings", "Greatest Common Divisor of Strings", "E", "Math & Geometry", M, 7],
+  [2807, "insert-greatest-common-divisors-in-linked-list", "Insert Greatest Common Divisors in Linked List", "M", "Math & Geometry", L, 1],
+  [867, "transpose-matrix", "Transpose Matrix", "E", "Math & Geometry", M, 6],
+  [13, "roman-to-integer", "Roman to Integer", "E", "Math & Geometry", M, 7],
+  [67, "add-binary", "Add Binary", "E", "Bit Manipulation", M, 8],
+  [201, "bitwise-and-of-numbers-range", "Bitwise AND of Numbers Range", "M", "Bit Manipulation", M, 8],
+  [3133, "minimum-array-end", "Minimum Array End", "M", "Bit Manipulation", M, 8],
+]
+
 const DIFF = { E: "easy", M: "medium", H: "hard" }
 
-/** 150 bài theo thứ tự NeetCode: { lc, slug, title, difficulty, group, line, station, order, url }. */
-export const CATALOG = ROWS.map(([lc, slug, title, d, group, line, station], i) => ({
+export const NEETCODE_150_COUNT = NEETCODE_150_ROWS.length
+
+/** 150 bài gốc theo thứ tự cũ, tiếp theo là 100 bài mở rộng. */
+export const CATALOG = [...NEETCODE_150_ROWS, ...EXPANSION_ROWS].map(([lc, slug, title, d, group, line, station], i) => ({
   lc,
   slug,
   title,

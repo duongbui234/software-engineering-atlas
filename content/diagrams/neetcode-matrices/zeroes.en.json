@@ -1,0 +1,109 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Set Matrix Zeroes on [[0,1,2,0],[3,4,5,2],[1,3,1,5]]: row 0 and column 0 as the notebook",
+    "output": "content/diagrams/neetcode-matrices/zeroes.en.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "Walk the grid, using only its own row 0 and column 0"
+    }
+  ],
+  "mainPath": [
+    "save",
+    "scan",
+    "inner",
+    "col0",
+    "row0",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "save",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "width": 320,
+      "label": "Save two flags before scanning",
+      "sublabel": "rowZero = true (row 0 has a zero); colZero = true (column 0 has a zero at (0,0))"
+    },
+    {
+      "id": "scan",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "width": 320,
+      "label": "Scan the whole grid, mark every zero",
+      "sublabel": "zeros at (0,0), (0,3): only write into row 0; column 0 unchanged so far"
+    },
+    {
+      "id": "inner",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "width": 320,
+      "label": "Zero the inside using row 0 / column 0 marks",
+      "sublabel": "column 3's mark zeros (1,3) and (2,3); everything else stays"
+    },
+    {
+      "id": "col0",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "width": 320,
+      "label": "colZero: zero all of column 0",
+      "sublabel": "(1,0): 3 → 0; (2,0): 1 → 0"
+    },
+    {
+      "id": "row0",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "width": 320,
+      "label": "rowZero: zero all of row 0",
+      "sublabel": "(0,1): 1 → 0; (0,2): 2 → 0"
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "width": 320,
+      "label": "Done, no second array allocated",
+      "sublabel": "result [[0,0,0,0],[0,4,5,0],[0,3,1,0]]"
+    }
+  ],
+  "edges": [
+    {
+      "from": "save",
+      "to": "scan",
+      "label": "before overwriting"
+    },
+    {
+      "from": "scan",
+      "to": "inner",
+      "label": "marks are in"
+    },
+    {
+      "from": "inner",
+      "to": "col0",
+      "label": "inside done"
+    },
+    {
+      "from": "col0",
+      "to": "row0",
+      "label": "column 0 done"
+    },
+    {
+      "from": "row0",
+      "to": "done",
+      "label": "row 0 done"
+    }
+  ]
+}

@@ -17,6 +17,7 @@ stations:
   - name: "Khoảng"
     concepts: ["Interval Overlap", "Interval Merging", "Earliest End First", "Sweep Line"]
   - name: "Ma trận"
+    concepts: ["In-Place Transpose", "Boundary Shrinking", "Marker Row And Column", "Axis-Aligned Square Counting"]
   - name: "Số học"
   - name: "Thao tác bit"
 ---

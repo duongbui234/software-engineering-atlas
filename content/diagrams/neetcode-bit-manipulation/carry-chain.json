@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Theo dấu số nhớ",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-bit-manipulation/carry-chain.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "trace",
+      "label": "Tổng tạm, số nhớ"
+    }
+  ],
+  "mainPath": [
+    "initial",
+    "first",
+    "second",
+    "third",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "initial",
+      "lane": "trace",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Đặt hai giá trị",
+      "sublabel": "0111, 0001",
+      "explanation": "Theo dõi 7 + 1 trên bốn bit. Mỗi cặp gồm tổng tạm và số nhớ còn phải cộng."
+    },
+    {
+      "id": "first",
+      "lane": "trace",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Chuyển nhớ từ bit 0",
+      "sublabel": "0110, 0010",
+      "explanation": "XOR giữ cột có đúng một bit 1. AND thấy hai bit 1 ở cột 0, rồi phép dịch chuyển số nhớ sang cột 1."
+    },
+    {
+      "id": "second",
+      "lane": "trace",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Chuyển nhớ từ bit 1",
+      "sublabel": "0100, 0100",
+      "explanation": "Bit 1 nhận hai bit 1. Dịch số nhớ mới sang cột 2."
+    },
+    {
+      "id": "third",
+      "lane": "trace",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Chuyển nhớ từ bit 2",
+      "sublabel": "0000, 1000",
+      "explanation": "Bit 2 nhận hai bit 1. Dịch số nhớ mới sang cột 3."
+    },
+    {
+      "id": "done",
+      "lane": "trace",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Đọc tổng",
+      "sublabel": "1000, 0000",
+      "explanation": "Lượt XOR cuối đưa bit 3 vào tổng. Số nhớ bằng 0 và mẫu bit biểu diễn 8."
+    }
+  ],
+  "edges": [
+    {
+      "from": "initial",
+      "to": "first"
+    },
+    {
+      "from": "first",
+      "to": "second"
+    },
+    {
+      "from": "second",
+      "to": "third"
+    },
+    {
+      "from": "third",
+      "to": "done"
+    }
+  ]
+}

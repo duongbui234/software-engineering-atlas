@@ -21,6 +21,7 @@ stations:
   - name: "Số học"
     concepts: ["Digit Decomposition", "Carry Propagation", "Digit-Square Cycle", "Binary Exponentiation", "Overflow Guard"]
   - name: "Thao tác bit"
+    concepts: ["XOR Cancellation", "Clear Lowest Set Bit", "Bit Count Recurrence", "Fixed-Width Bits", "Bitwise Carry"]
 ---
 
 ## Nếu bạn mới bắt đầu

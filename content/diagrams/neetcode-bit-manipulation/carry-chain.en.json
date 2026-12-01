@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Follow the carry",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-bit-manipulation/carry-chain.en.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "trace",
+      "label": "Sum, carry"
+    }
+  ],
+  "mainPath": [
+    "initial",
+    "first",
+    "second",
+    "third",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "initial",
+      "lane": "trace",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Load the two values",
+      "sublabel": "0111, 0001",
+      "explanation": "Trace 7 + 1 in four bits. Each pair shows the running sum and the carry still to add."
+    },
+    {
+      "id": "first",
+      "lane": "trace",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Carry from bit 0",
+      "sublabel": "0110, 0010",
+      "explanation": "XOR keeps the columns with exactly one 1. AND finds a double 1 in bit 0, and the shift moves that carry to bit 1."
+    },
+    {
+      "id": "second",
+      "lane": "trace",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Carry from bit 1",
+      "sublabel": "0100, 0100",
+      "explanation": "Bit 1 now has two 1s. Shift the new carry to bit 2."
+    },
+    {
+      "id": "third",
+      "lane": "trace",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Carry from bit 2",
+      "sublabel": "0000, 1000",
+      "explanation": "Bit 2 now has two 1s. Shift the new carry to bit 3."
+    },
+    {
+      "id": "done",
+      "lane": "trace",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Read the sum",
+      "sublabel": "1000, 0000",
+      "explanation": "The final XOR incorporates bit 3. No pending carry remains, and the word represents 8."
+    }
+  ],
+  "edges": [
+    {
+      "from": "initial",
+      "to": "first"
+    },
+    {
+      "from": "first",
+      "to": "second"
+    },
+    {
+      "from": "second",
+      "to": "third"
+    },
+    {
+      "from": "third",
+      "to": "done"
+    }
+  ]
+}

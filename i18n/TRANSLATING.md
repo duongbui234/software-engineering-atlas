@@ -657,6 +657,11 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 | chu trình tổng bình phương chữ số | digit-square cycle |
 | lũy thừa nhị phân, bình phương liên tiếp | binary exponentiation, repeated squaring |
 | kiểm tra trước khi tràn số | overflow guard |
+| triệt cặp bằng XOR | XOR cancellation |
+| bit 1 thấp nhất, xóa bit 1 thấp nhất | lowest set bit, clear the lowest set bit |
+| công thức đếm bit | bit count recurrence |
+| từ bit độ rộng cố định, bù hai | fixed-width word, two’s complement |
+| số nhớ trong phép cộng bit | bitwise carry |
 
 Program strings and printed output stay in Vietnamese (code is never changed); where the prose first mentions such a string, give its meaning in parentheses: `'Hết hàng'` ("sold out").
 

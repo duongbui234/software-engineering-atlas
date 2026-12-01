@@ -1,6 +1,6 @@
 ---
 title: "Tuyến NeetCode: Mảng và chuỗi"
-description: "Mười ga về mảng và chuỗi, từ tra cứu bằng hash đến sắp xếp và thiết kế cấu trúc dữ liệu."
+description: "Mười một ga về mảng và chuỗi, từ tra cứu bằng hash đến sắp xếp và thiết kế cấu trúc dữ liệu."
 series: neetcode-arr
 code: ARR
 region: Vùng Thuật toán
@@ -24,6 +24,7 @@ stations:
   - name: "Sắp xếp và đổi chỗ tại chỗ"
   - name: "Thiết kế bảng băm"
   - name: "Thiết kế stack và queue"
+  - name: "Quét mảng và chuỗi"
 ---
 
 ## Nếu bạn mới bắt đầu
@@ -42,6 +43,7 @@ Mỗi **ga** là một *pattern*, tức một kỹ thuật giải lặp lại �
 - **Ga 3** thay hash bằng mảng phụ: tích lũy từ trái và từ phải (tiền tố, hậu tố), và cách mã hóa một danh sách chuỗi thành một chuỗi.
 - **Ga 4–5** khai thác thứ tự: hai con trỏ đi từ hai đầu, rồi cửa sổ trượt co giãn một đoạn liên tiếp, thường dùng lại bảng đếm của ga 2.
 - **Ga 6–7** thêm ngăn xếp: khớp ngoặc, tính biểu thức, rồi ngăn xếp đơn điệu tìm "phần tử lớn hơn kế tiếp" trong O(n).
+- **Ga 11** luyện quét theo chỉ số: sao chép phần tử vào mảng kết quả và tìm vị trí khác nhau đầu tiên trong chuỗi.
 
 ## Phiên bản và nguồn
 

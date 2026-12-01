@@ -187,8 +187,8 @@ const NEETCODE_150_ROWS = [
 
 // 100 bài mở rộng, theo thứ tự danh sách NeetCode 250 chính thức.
 const EXPANSION_ROWS = [
-  [1929, "concatenation-of-array", "Concatenation of Array", "E", "Arrays & Hashing", A, 3],
-  [14, "longest-common-prefix", "Longest Common Prefix", "E", "Arrays & Hashing", A, 3],
+  [1929, "concatenation-of-array", "Concatenation of Array", "E", "Arrays & Hashing", A, 11],
+  [14, "longest-common-prefix", "Longest Common Prefix", "E", "Arrays & Hashing", A, 11],
   [27, "remove-element", "Remove Element", "E", "Arrays & Hashing", A, 4],
   [169, "majority-element", "Majority Element", "E", "Arrays & Hashing", A, 1],
   [705, "design-hashset", "Design HashSet", "E", "Arrays & Hashing", A, 9],
@@ -251,8 +251,8 @@ const EXPANSION_ROWS = [
   [140, "word-break-ii", "Word Break II", "H", "Backtracking", D, 4],
   [2707, "extra-characters-in-a-string", "Extra Characters in a String", "M", "Tries", L, 7],
   [463, "island-perimeter", "Island Perimeter", "E", "Graphs", G, 1],
-  [953, "verifying-an-alien-dictionary", "Verifying An Alien Dictionary", "E", "Graphs", G, 2],
-  [997, "find-the-town-judge", "Find the Town Judge", "E", "Graphs", G, 2],
+  [953, "verifying-an-alien-dictionary", "Verifying An Alien Dictionary", "E", "Graphs", G, 3],
+  [997, "find-the-town-judge", "Find the Town Judge", "E", "Graphs", G, 3],
   [752, "open-the-lock", "Open The Lock", "M", "Graphs", G, 2],
   [1462, "course-schedule-iv", "Course Schedule IV", "M", "Graphs", G, 3],
   [721, "accounts-merge", "Accounts Merge", "M", "Graphs", G, 4],
@@ -275,7 +275,7 @@ const EXPANSION_ROWS = [
   [860, "lemonade-change", "Lemonade Change", "E", "Greedy", M, 4],
   [918, "maximum-sum-circular-subarray", "Maximum Sum Circular Subarray", "M", "Greedy", M, 3],
   [978, "longest-turbulent-subarray", "Longest Turbulent Subarray", "M", "Greedy", M, 3],
-  [1871, "jump-game-vii", "Jump Game VII", "M", "Greedy", M, 3],
+  [1871, "jump-game-vii", "Jump Game VII", "M", "Greedy", A, 5],
   [649, "dota2-senate", "Dota2 Senate", "M", "Greedy", M, 4],
   [135, "candy", "Candy", "H", "Greedy", M, 4],
   [2402, "meeting-rooms-iii", "Meeting Rooms III", "H", "Intervals", S, 4],

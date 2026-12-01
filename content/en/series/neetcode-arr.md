@@ -1,6 +1,6 @@
 ---
 title: "The NeetCode Line: Arrays and Strings"
-description: "Ten stations covering arrays and strings, from hash lookup to sorting and data structure design."
+description: "Eleven stations covering arrays and strings, from hash lookup to sorting and data structure design."
 series: neetcode-arr
 code: ARR
 region: Algorithms Region
@@ -25,6 +25,7 @@ stations:
   - name: "Sorting and In-place Rearrangement"
   - name: "Hash Table Design"
   - name: "Stack and Queue Design"
+  - name: "Array and String Scans"
 ---
 
 ## If you are just starting
@@ -43,6 +44,7 @@ Each **station** is a *pattern*, a solving technique that repeats across several
 - **Station 3** swaps hashing for helper arrays: running products from the left and from the right (prefix, suffix), and a way to encode a list of strings as one string.
 - **Stations 4–5** exploit order: two pointers walking in from both ends, then a sliding window that grows and shrinks over a contiguous range, often reusing station 2's count table.
 - **Stations 6–7** add the stack: matching brackets, evaluating expressions, then the monotonic stack that finds the "next greater element" in O(n).
+- **Station 11** practices scanning by index: copying elements into an output array and finding the first mismatch in a string.
 
 ## Versions and sources
 

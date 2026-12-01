@@ -14,7 +14,7 @@ The rules for content live in `CLAUDE.md` and are not repeated here. Apply them 
 - **Writing conventions:** voice, the `learn` skeleton, sources, private code.
 - **archify embedding contract:** file layout, embed snippet, size budget.
 - **Bilingual site:** every post ships in Vietnamese and English in the same PR. The English edition follows `i18n/TRANSLATING.md` (step 7).
-- **NeetCode 150:** one post per pattern, one page per problem. A NeetCode log follows **NeetCode stations** below on top of steps 2–8.
+- **NeetCode 250:** one post per pattern, one page per problem. A NeetCode log follows **NeetCode stations** below on top of steps 2–8.
 
 `content/posts/2026-11-18-api-reliability.md` is the reference post. Match its shape and tone.
 
@@ -42,7 +42,7 @@ git switch main && git pull --ff-only && git switch -c post/<slug>
 
 ## NeetCode stations
 
-A NeetCode run publishes **one station**: its station post plus a problem page for **every** problem on that station. Never write one post per problem. The model is in `CLAUDE.md` (NeetCode 150); `plugins/atlas/dist/neetcode.js` is the source of truth for which problems sit on which line and station.
+A NeetCode run publishes **one station**: its station post plus a problem page for **every** problem on that station. Never write one post per problem. The model is in `CLAUDE.md` (NeetCode 250); `plugins/atlas/dist/neetcode.js` is the source of truth for which problems sit on which line and station.
 
 **Pick the station.** The argument names it (`ARR-03`, or a station name). `next` means, in line order ARR → SRCH → LINK → GRPH → DP → MISC:
 1. the first station whose post exists but some of whose problems have no page yet; finish it by writing only the missing problem pages and updating the station post if it mentions them;

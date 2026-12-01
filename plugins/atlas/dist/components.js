@@ -35,7 +35,7 @@ import {
   problemsByLc,
   seriesParts,
 } from "./shared.js"
-import { CATALOG, LINES, lcCode } from "./neetcode.js"
+import { CATALOG, LINES, NEETCODE_150_COUNT, lcCode } from "./neetcode.js"
 import { KnowledgeMap, sheetIndex } from "./map.js"
 
 const sym = (type, label) =>
@@ -717,6 +717,7 @@ export const ProblemSet = () => {
     const slug = fileData.slug
     const pages = problemsByLc(allFiles)
     const written = CATALOG.filter((p) => pages.has(p.lc)).length
+    const completed150 = CATALOG.slice(0, NEETCODE_150_COUNT).every((p) => pages.has(p.lc))
     const lineInfo = new Map(
       LINES.map((id) => {
         const hub = hubFor(allFiles, id)
@@ -733,7 +734,10 @@ export const ProblemSet = () => {
       h("div", { class: "ps-progress" }, [
         h("span", { class: "big" }, `${written}/${total}`),
         h("span", { class: "bar", "aria-hidden": "true", style: `--at: ${(written / total) * 100}%` }, h("b")),
-        h("span", { class: "lbl" }, S.problemsWritten(written, total)),
+        h("span", { class: "lbl" }, [
+          S.problemsWritten(written, total),
+          completed150 && ` · ${S.neetcode150Complete}`,
+        ]),
       ]),
       h("form", { class: "ps-filter", hidden: true }, [
         select(

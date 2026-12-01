@@ -1,6 +1,6 @@
 ---
 title: "Tuyến NeetCode: Kỹ thuật tổng hợp"
-description: "Backtracking, Greedy, Intervals, Math & Geometry và Bit Manipulation của NeetCode 150 gom thành 8 ga."
+description: "Chín ga về quay lui, tham lam, khoảng, số học, hình học và thao tác bit."
 series: neetcode-misc
 code: MISC
 region: Vùng Thuật toán
@@ -22,6 +22,7 @@ stations:
     concepts: ["Digit Decomposition", "Carry Propagation", "Digit-Square Cycle", "Binary Exponentiation", "Overflow Guard"]
   - name: "Thao tác bit"
     concepts: ["XOR Cancellation", "Clear Lowest Set Bit", "Bit Count Recurrence", "Fixed-Width Bits", "Bitwise Carry"]
+  - name: "Quay lui chia nhóm"
 ---
 
 ## Nếu bạn mới bắt đầu
@@ -30,7 +31,7 @@ Các ga trong tuyến này khá độc lập với nhau; quay lui dùng đệ qu
 
 ## Một ga, nhiều bài
 
-Mỗi **ga** là một *pattern*, tức một kỹ thuật giải lặp lại ở nhiều bài. Post của ga dạy kỹ thuật đó qua một bài neo, rồi chỉ ra từng bài còn lại dùng nó khác đi ở đâu. Mỗi bài LeetCode có **trang riêng** trong [[problems/index|kho bài NeetCode 150]], giải kỹ bằng bảy ngôn ngữ (TypeScript, Python, Go, Java, JavaScript, PHP, Rust), có độ phức tạp, phép đo và bẫy hay gặp.
+Mỗi **ga** là một *pattern*, tức một kỹ thuật giải lặp lại ở nhiều bài. Post của ga dạy kỹ thuật đó qua một bài neo, rồi chỉ ra từng bài còn lại dùng nó khác đi ở đâu. Mỗi bài đã viết có **trang riêng** trong [[problems/index|kho bài NeetCode 250]], giải kỹ bằng bảy ngôn ngữ (TypeScript, Python, Go, Java, JavaScript, PHP, Rust), có độ phức tạp, phép đo và bẫy hay gặp.
 
 ## Vì sao xếp theo thứ tự này
 
@@ -42,4 +43,4 @@ Mỗi **ga** là một *pattern*, tức một kỹ thuật giải lặp lại �
 
 Lời giải chạy thật trên **Node.js 24** (chạy thẳng file `.ts`), **Python 3.12**, **Go 1.25**, **Java 21** (`java File.java`, không cần `javac`), **PHP 8.2** và **Rust 1.99** (`rustc -O`, chỉ thư viện chuẩn). Vài bài LeetCode không mở Rust (bài dựa vào danh tính nút, như Clone Graph) nên trang bài đó có sáu ngôn ngữ. Số đo thời gian đổi theo máy và theo lần chạy; tỉ lệ giữa các cách thì ổn định.
 
-Đề bài thuộc về LeetCode; mỗi trang bài chỉ tóm tắt đề bằng lời của mình và dẫn link. Danh sách và nhóm bài lấy từ dữ liệu công khai của [NeetCode 150](https://neetcode.io/practice); cách gom bài thành ga là của mình. Lời giải, phép đo và sơ đồ là của mình.
+Đề bài thuộc về LeetCode; mỗi trang bài chỉ tóm tắt đề bằng lời của mình và dẫn link. Danh sách và nhóm bài lấy từ dữ liệu công khai của [NeetCode 250](https://neetcode.io/practice/practice/neetcode250); cách gom bài thành ga là của mình. Lời giải, phép đo và sơ đồ là của mình.

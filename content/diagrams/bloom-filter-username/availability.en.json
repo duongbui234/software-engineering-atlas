@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Two username availability checks",
+    "output": "content/diagrams/bloom-filter-username/availability.en.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "form",
+      "type": "frontend",
+      "label": "Signup form",
+      "sublabel": "Browser"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Name check",
+      "sublabel": "API + Bloom filter"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Main register",
+      "sublabel": "Database"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 264,
+      "label": "alan · A zero bit"
+    },
+    {
+      "from": 282,
+      "to": 484,
+      "label": "mike · All ones"
+    }
+  ],
+  "messages": [
+    {
+      "id": "ask-alan",
+      "from": "form",
+      "to": "api",
+      "y": 176,
+      "label": "Try alan",
+      "note": "Bits 8, 19, 42 → 0, 1, 1"
+    },
+    {
+      "id": "reply-alan",
+      "from": "api",
+      "to": "form",
+      "y": 242,
+      "label": "Available · Skip DB",
+      "variant": "return"
+    },
+    {
+      "id": "ask-mike",
+      "from": "form",
+      "to": "api",
+      "y": 308,
+      "label": "Try mike",
+      "note": "Bits 4, 27, 61 → 1, 1, 1"
+    },
+    {
+      "id": "lookup-mike",
+      "from": "api",
+      "to": "db",
+      "y": 374,
+      "label": "Look up mike",
+      "variant": "emphasis"
+    },
+    {
+      "id": "db-mike",
+      "from": "db",
+      "to": "api",
+      "y": 418,
+      "label": "Nobody has claimed it",
+      "variant": "return"
+    },
+    {
+      "id": "reply-mike",
+      "from": "api",
+      "to": "form",
+      "y": 462,
+      "label": "Available · Checked DB",
+      "variant": "return"
+    }
+  ]
+}

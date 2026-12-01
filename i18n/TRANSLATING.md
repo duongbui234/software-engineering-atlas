@@ -180,6 +180,9 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 | xác nhận (ack) | ack, acknowledgement |
 | bộ nhớ đệm, cache | cache |
 | trúng / trượt cache | cache hit / miss |
+| dương tính giả | false positive |
+| tên đã có chủ | taken name |
+| tên vừa nhả | recently released name |
 | hết hạn | expire, expiry |
 | làm mất hiệu lực | invalidate, invalidation |
 | bản cũ | stale data |

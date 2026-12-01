@@ -98,11 +98,20 @@ The figure below runs this template on Two Sum with `[3, 2, 4]` and target 6: at
 
 For each run start, the `while` loop walks on to `x + 1, x + 2, …` until the run ends. Every value belongs to exactly one run and every run has exactly one start, so the steps of all the `while` loops added together never exceed the number of distinct values. That only holds when you iterate over the **Set**: iterate over the original array and every *copy* of a run start walks the whole run again (measured below).
 
+### Additional NeetCode 250 problems
+
+A hash map can also answer “how often have I seen this value?” Both Majority Element problems use [[en/concepts/frequency-counting|frequency counting]] as a reference, then remove the map by canceling groups of distinct values.
+
+| Problem | Additional technique |
+|---|---|
+| [[en/problems/majority-element\|Majority Element]] | Cancel mismatched pairs. A value that appears more than half the time survives, so keep one candidate and one counter. |
+| [[en/problems/majority-element-ii\|Majority Element II]] | For a strict threshold of one third, keep at most two candidates. Count their actual occurrences in a second pass to eliminate those below the threshold. |
+
 ## Runnable example
 
 [TypeScript](../code/neetcode-hash-lookup/hash-lookup.ts) · [Python](../code/neetcode-hash-lookup/hash_lookup.py) · [Go](../code/neetcode-hash-lookup/hash_lookup.go) · [Java](../code/neetcode-hash-lookup/hash-lookup.java) · [JavaScript](../code/neetcode-hash-lookup/hash-lookup.js)
 
-Each file solves all three problems and runs its own 9 test cases.
+Each file solves all three original problems and runs its own 9 test cases.
 
 ```ts
 // 217 Contains Duplicate: ask about x itself; the table is a Set of values seen so far.

@@ -82,6 +82,15 @@ Cách còn lại là [[concepts/escaping|thoát ký tự]]: đổi `,` trong n�
 
 Cả hai chạy O(n) với một hay hai lượt quét. Thứ ghi trước có kích thước nhỏ: một con số mỗi vị trí.
 
+### Bài bổ sung từ NeetCode 250
+
+Hai bài sau dùng [[concepts/prefix-sum|prefix sum]] để đổi câu hỏi về một đoạn thành câu hỏi về các mốc tích lũy.
+
+| Bài | Thông tin lưu trước |
+|---|---|
+| [[problems/range-sum-query-2d-immutable\|Range Sum Query 2D - Immutable]] | Tổng từ góc trên trái tới mỗi mốc. Lấy bốn mốc để cộng trừ phần giao và trả mỗi truy vấn hình chữ nhật trong O(1). |
+| [[problems/subarray-sum-equals-k\|Subarray Sum Equals K]] | Tần suất của từng tổng tiền tố đã thấy. Nếu tổng hiện tại là `s`, cộng số lần gặp `s-k` trước khi ghi `s`. |
+
 ## Ví dụ chạy được
 
 [TypeScript](../code/neetcode-prefix-suffix-encoding/prefix-suffix-encoding.ts) · [Python](../code/neetcode-prefix-suffix-encoding/prefix_suffix_encoding.py) · [Go](../code/neetcode-prefix-suffix-encoding/prefix_suffix_encoding.go) · [Java](../code/neetcode-prefix-suffix-encoding/prefix-suffix-encoding.java) · [JavaScript](../code/neetcode-prefix-suffix-encoding/prefix-suffix-encoding.js)

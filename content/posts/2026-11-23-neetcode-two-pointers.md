@@ -99,11 +99,25 @@ Nước trên cột i là `min(L[i], R[i]) − h[i]`, với `L`, `R` là max ti�
 | Giữ được chỉ số gốc? | có | mất, nếu phải sắp xếp trước |
 | Đo Two Sum II, n = 10⁶ | 99,8 ms | 1,2 ms |
 
+### Bài bổ sung từ NeetCode 250
+
+Các bài gốc làm rõ cách thu hẹp đoạn từ hai đầu. Các bài bổ sung dùng thêm hai cách đặt con trỏ: một chỉ số đọc và một chỉ số ghi, hoặc một chỉ số trên mỗi đầu vào.
+
+| Bài | Cách đặt con trỏ |
+|---|---|
+| [[problems/remove-element\|Remove Element]] | Chỉ số ghi tiến khi giữ một phần tử. Tiền tố đã ghi là kết quả. |
+| [[problems/reverse-string\|Reverse String]] | Đổi hai vị trí đối xứng rồi tiến vào giữa. |
+| [[problems/valid-palindrome-ii\|Valid Palindrome II]] | Ở cặp không khớp đầu tiên, thử bỏ ký tự trái hoặc phải rồi kiểm đoạn còn lại. |
+| [[problems/merge-strings-alternately\|Merge Strings Alternately]] | Đọc mỗi chuỗi một ký tự trong một lượt. Nối nguyên phần còn dư sau khi một bên hết. |
+| [[problems/merge-sorted-array\|Merge Sorted Array]] | So hai đuôi và ghi giá trị lớn hơn từ cuối mảng đích để giữ dữ liệu chưa đọc. |
+| [[problems/remove-duplicates-from-sorted-array\|Remove Duplicates From Sorted Array]] | Chỉ ghi thêm khi gặp giá trị khác ô cuối của tiền tố kết quả. |
+| [[problems/4sum\|4Sum]] | Cố định hai neo rồi tìm cặp bằng hai đầu. Dùng kiểu đủ rộng để tính tổng bốn phần tử. |
+
 ## Ví dụ chạy được
 
 [TypeScript](../code/neetcode-two-pointers/two-pointers.ts) · [Python](../code/neetcode-two-pointers/two_pointers.py) · [Go](../code/neetcode-two-pointers/two_pointers.go) · [Java](../code/neetcode-two-pointers/two-pointers.java) · [JavaScript](../code/neetcode-two-pointers/two-pointers.js)
 
-Mỗi file giải cả năm bài bằng cùng một khuôn và tự chạy 11 ca. Dưới đây là ba bài cho thấy ba lý do bỏ khác nhau: thứ tự (167), công thức `min` (11), và giá trị mang theo (42).
+Mỗi file giải cả năm bài gốc bằng cùng một khuôn và tự chạy 11 ca. Dưới đây là ba bài cho thấy ba lý do bỏ khác nhau: thứ tự (167), công thức `min` (11), và giá trị mang theo (42).
 
 ```ts
 // 167: tổng nhỏ thì tăng i, tổng lớn thì giảm j. Chỉ số đếm từ 1.

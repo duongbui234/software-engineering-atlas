@@ -18,6 +18,7 @@ stations:
   - name: "Intervals"
     concepts: ["Interval Overlap", "Interval Merging", "Earliest End First", "Sweep Line"]
   - name: "Matrices"
+    concepts: ["In-Place Transpose", "Boundary Shrinking", "Marker Row And Column", "Axis-Aligned Square Counting"]
   - name: "Arithmetic"
   - name: "Bit Manipulation"
 ---

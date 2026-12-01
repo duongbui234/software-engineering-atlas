@@ -1,0 +1,109 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Set Matrix Zeroes trên [[0,1,2,0],[3,4,5,2],[1,3,1,5]]: dùng hàng 0 và cột 0 làm sổ ghi chú",
+    "output": "content/diagrams/neetcode-matrices/zeroes.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "Đi qua lưới, chỉ dùng hàng 0 và cột 0 của chính nó"
+    }
+  ],
+  "mainPath": [
+    "save",
+    "scan",
+    "inner",
+    "col0",
+    "row0",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "save",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "width": 320,
+      "label": "Lưu hai cờ trước khi quét",
+      "sublabel": "rowZero = true (hàng 0 có 0); colZero = true (cột 0 có 0 ở (0,0))"
+    },
+    {
+      "id": "scan",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "width": 320,
+      "label": "Quét cả lưới, gặp 0 thì đánh dấu",
+      "sublabel": "0 ở (0,0), (0,3): chỉ ghi vào hàng 0; cột 0 chưa đổi"
+    },
+    {
+      "id": "inner",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "width": 320,
+      "label": "Hoá 0 phần trong theo dấu hàng 0 / cột 0",
+      "sublabel": "dấu 0 ở cột 3 → (1,3), (2,3) thành 0; còn lại giữ nguyên"
+    },
+    {
+      "id": "col0",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "width": 320,
+      "label": "colZero: hoá 0 cả cột 0",
+      "sublabel": "(1,0): 3 → 0; (2,0): 1 → 0"
+    },
+    {
+      "id": "row0",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "width": 320,
+      "label": "rowZero: hoá 0 cả hàng 0",
+      "sublabel": "(0,1): 1 → 0; (0,2): 2 → 0"
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "width": 320,
+      "label": "Xong, không cấp phát mảng phụ",
+      "sublabel": "kết quả [[0,0,0,0],[0,4,5,0],[0,3,1,0]]"
+    }
+  ],
+  "edges": [
+    {
+      "from": "save",
+      "to": "scan",
+      "label": "trước khi ghi đè"
+    },
+    {
+      "from": "scan",
+      "to": "inner",
+      "label": "đã có dấu"
+    },
+    {
+      "from": "inner",
+      "to": "col0",
+      "label": "phần trong xong"
+    },
+    {
+      "from": "col0",
+      "to": "row0",
+      "label": "cột 0 xong"
+    },
+    {
+      "from": "row0",
+      "to": "done",
+      "label": "hàng 0 xong"
+    }
+  ]
+}

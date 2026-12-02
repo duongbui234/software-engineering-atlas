@@ -7,7 +7,7 @@ region: Vùng Thuật toán
 draft: false
 stations:
   - name: "Con trỏ trên danh sách liên kết"
-    concepts: [Linked List, Dummy Node, Fast and Slow Pointers, In-place Pointer Reversal]
+    concepts: [Linked List, Dummy Node, Fast and Slow Pointers, In-place Pointer Reversal, Euclidean Algorithm]
   - name: "Danh sách liên kết nâng cao"
     concepts: [Doubly Linked List, Node Interleaving, Carry Propagation, Divide-and-Conquer Merge]
   - name: "Đệ quy trên cây"

@@ -1,6 +1,6 @@
 ---
 title: "Con trỏ trên danh sách liên kết: Reverse Linked List, Merge Two Sorted Lists, Linked List Cycle, Reorder List và Remove Nth Node"
-description: "Ga 1, ga mở đầu tuyến NeetCode Cấu trúc liên kết: danh sách liên kết không có chỉ số, chỉ có con trỏ next, nên mọi bài của ga là sắp xếp lại vài con trỏ cho đúng thứ tự; bốn kỹ thuật đủ cho cả năm bài: lật con trỏ tại chỗ, nút giả, con trỏ chậm và nhanh, và hai con trỏ cách nhau n bước."
+description: "Ga 1 của tuyến NeetCode Cấu trúc liên kết, từ lật, ghép và dò vòng đến đảo một đoạn và chèn nút giữa các cặp gốc."
 date: 2026-11-24T01:30:00+07:00
 tags: [algorithms, neetcode, linked-list]
 type: learn
@@ -69,7 +69,7 @@ Reorder List dùng ba trong bốn cách cùng lúc: tìm giữa bằng chậm v�
 
 Trên mảng, các bài của ga này đều dễ: đảo chiều là đổi chỗ hai đầu, phần tử thứ n từ cuối là `a[len − n]`, phần tử giữa là `a[len / 2]`. Danh sách liên kết không có `len` cũng không có `a[i]`. Ta chỉ cầm `head`, và cách duy nhất để tới một nút là đi theo `next` từ đầu.
 
-Chép hết ra mảng rồi làm trên mảng thì luôn đúng, nhưng tốn O(n) bộ nhớ và bỏ qua đúng thứ các bài này dạy. Đề nào cũng có thể viết lại thành: **dùng O(1) bộ nhớ phụ, đổi con trỏ chứ không đổi giá trị**. Khó khăn khi đó chỉ còn hai thứ: không làm mất phần còn lại khi đổi một con trỏ, và không viết nhánh riêng cho nút đầu.
+Chép hết ra mảng rồi làm trên mảng thì luôn đúng, nhưng tốn O(n) bộ nhớ và bỏ qua đúng thứ các bài này dạy. Các cách tại chỗ của ga dùng O(1) bộ nhớ phụ. Mấu chốt là giữ được phần còn lại khi đổi liên kết và xử lý được cả nút đầu. Bài chèn GCD còn tạo các nút mới thuộc đầu ra.
 
 ## Cơ chế
 
@@ -117,7 +117,7 @@ Cùng một danh sách 10⁶ nút có vòng quay về nút giữa: hai con trỏ
 
 Remove Nth Node From End hỏi nút thứ n **tính từ cuối**, mà ta không biết danh sách dài bao nhiêu. Đếm độ dài rồi đi lại lần hai thì được, nhưng có cách một lượt: cho con trỏ `lead` đi trước n + 1 bước tính từ nút giả, rồi cho cả `lead` và `lag` cùng đi tới khi `lead` chạm `null`. Khoảng cách giữa chúng giữ nguyên n + 1, nên lúc đó `lag` đứng ngay **trước** nút cần xóa, và `lag.next = lag.next.next` gỡ nó ra. Đây là [[concepts/two-pointers|hai con trỏ]] cùng chiều, giống cửa sổ có độ rộng cố định.
 
-### Năm bài, bốn kỹ thuật
+### Bảy bài trong ga
 
 | Bài | Lật con trỏ | Nút giả | Chậm và nhanh | Cách n bước | Thời gian, bộ nhớ |
 |---|---|---|---|---|---|
@@ -126,6 +126,10 @@ Remove Nth Node From End hỏi nút thứ n **tính từ cuối**, mà ta không
 | [[problems/linked-list-cycle\|Linked List Cycle]] | | | có (gặp nhau) | | O(n), O(1) |
 | [[problems/reorder-list\|Reorder List]] | có (nửa sau) | | có (tìm giữa) | | O(n), O(1) |
 | [[problems/remove-nth-node-from-end-of-list\|Remove Nth Node From End]] | | có | | có | O(n), O(1) |
+| [[problems/reverse-linked-list-ii\|Reverse Linked List II]] | có (một đoạn) | có | | | O(right), O(1) |
+| [[problems/insert-greatest-common-divisors-in-linked-list\|Insert Greatest Common Divisors in Linked List]] | | | | | O(n(1 + log V)), O(1) ngoài đầu ra |
+
+Để đảo một đoạn, giữ nút trước đoạn và đuôi đang đảo. Để chèn, giữ nút phải trước khi đổi liên kết rồi đi thẳng tới nút phải. Giá trị mới lấy từ [[concepts/euclidean-algorithm|thuật toán Euclid]], với V là giá trị lớn nhất ban đầu. Hai trang bài có các bộ mã riêng.
 
 ### Bên dưới năm ngôn ngữ
 
@@ -140,7 +144,7 @@ Remove Nth Node From End hỏi nút thứ n **tính từ cuối**, mà ta không
 
 [TypeScript](../code/neetcode-linked-list/linked-list-station.ts) · [Python](../code/neetcode-linked-list/linked_list_station.py) · [Go](../code/neetcode-linked-list/linked_list_station.go) · [Java](../code/neetcode-linked-list/linked-list-station.java) · [JavaScript](../code/neetcode-linked-list/linked-list-station.js)
 
-Mỗi file giải cả năm bài và tự chạy 14 ca: hai ca Reverse Linked List, ba ca Merge Two Sorted Lists (ví dụ của đề, hai danh sách rỗng, một danh sách rỗng), ba ca Linked List Cycle (vòng về nút 1, vòng về nút 0, không vòng), ba ca Reorder List (số nút chẵn, lẻ, một nút) và ba ca Remove Nth Node (ví dụ của đề, xóa nút duy nhất, xóa nút đầu). Bản TypeScript còn đối chiếu Reorder List và Remove Nth Node với lời giải bằng mảng trên 2 000 danh sách ngẫu nhiên (sinh bằng mulberry32), và đo Linked List Cycle.
+Bộ mã dùng chung giải năm bài đầu trong bảng và tự chạy 14 ca: hai ca Reverse Linked List, ba ca Merge Two Sorted Lists (ví dụ của đề, hai danh sách rỗng, một danh sách rỗng), ba ca Linked List Cycle (vòng về nút 1, vòng về nút 0, không vòng), ba ca Reorder List (số nút chẵn, lẻ, một nút) và ba ca Remove Nth Node (ví dụ của đề, xóa nút duy nhất, xóa nút đầu). Bản TypeScript còn đối chiếu Reorder List và Remove Nth Node với lời giải bằng mảng trên 2 000 danh sách ngẫu nhiên (sinh bằng mulberry32), và đo Linked List Cycle.
 
 ```ts
 // 206: lật từng con trỏ, giữ next trước khi cắt.

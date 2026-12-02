@@ -20,10 +20,11 @@ sources:
 > - **[[en/concepts/two-heaps|Two heaps]]** (Find Median from Data Stream): the lower half in a max-heap, the upper half in a min-heap, the two tops side by side in the middle of the sequence. The median is read in O(1), a number is added in O(log n). Measured on 2·10⁵ numbers: 50.8 ms against 1,367.6 ms for inserting into a sorted array.
 > - **A heap and a queue** (Task Scheduler): each time unit runs the task with the most runs left; a task just run waits n units in a queue before going back to the heap. This problem also has an O(n) counting formula that needs no simulation.
 > - **[[en/concepts/k-way-merge|K-way merge]]** (Design Twitter): the news feed is the 10 newest tweets across k time-ordered lists. The heap holds exactly one newest untaken tweet per user; 10 takes and it is done. Measured on 1,000 users × 1,000 tweets: 0.20 ms against 266.17 ms for gathering everything and sorting.
+> - **Event-driven scheduling**: Single-Threaded CPU admits jobs from an arrival list into one heap. Meeting Rooms III separates free rooms from rooms with bookings in two heaps.
 > - This station closes the Search and Heaps line; [[en/series/neetcode-link|the Linked Structures Line]] reuses the k-way merge to merge k linked lists.
 
 > [!info] Context
-> Station 4, the last station of **The NeetCode Line: Search and Heaps**. [[en/posts/2026-11-23-neetcode-binary-search|Station 1]] and [[en/posts/2026-11-23-neetcode-binary-search-answer|station 2]] search ordered data; [[en/posts/2026-11-23-neetcode-heap-top-k|station 3]] built the [[en/concepts/heap|heap]] and the [[en/concepts/size-k-heap|size-k heap]] to know the front of unordered data. Here three design problems (the problem gives a class with a few methods, not a single function) use the heap as one part. You need to know what a heap is and how sifting up and down works ([[en/concepts/sift-up-sift-down|Sift Up and Sift Down]]); nothing else.
+> Station 4, the last station of **The NeetCode Line: Search and Heaps**. [[en/posts/2026-11-23-neetcode-binary-search|Station 1]] and [[en/posts/2026-11-23-neetcode-binary-search-answer|station 2]] search ordered data; [[en/posts/2026-11-23-neetcode-heap-top-k|station 3]] built the [[en/concepts/heap|heap]] and the [[en/concepts/size-k-heap|size-k heap]] to know the front of unordered data. The initial three examples pair a heap with another structure. Two scheduling problems extend that idea by advancing directly to the next event. You need to know what a heap is and how sifting up and down works ([[en/concepts/sift-up-sift-down|Sift Up and Sift Down]]); nothing else.
 
 > [!abstract]- Quick glossary for this post (click to open)
 > - **Heap, top**: a binary tree stored in an array, the highest-priority element in slot 0. Min-heap: smallest on top; max-heap: largest on top. See [[en/concepts/heap|Heap]].
@@ -137,13 +138,15 @@ The heap never holds more than k elements, so one `getNewsFeed` costs O(k + 10 l
 
 The gap grows with tweets per user: at 1,000 users × 1,000 tweets the k-way merge still takes about 0.2 ms because it touches only the 1,000 list heads and the 10 tweets taken, while gather-then-sort has to sort 10⁶ tweets.
 
-### Three problems, three pairings
+### Which structure does each problem pair with a heap?
 
 | Problem | Heap | Paired with | Per operation |
 |---|---|---|---|
 | [[en/problems/find-median-from-data-stream\|Find Median from Data Stream]] | max-heap lower half, min-heap upper half | a second heap | `addNum` O(log n), `findMedian` O(1) |
 | [[en/problems/task-scheduler\|Task Scheduler]] | max-heap on runs left | a cooldown queue | O(log 26) per time unit; or an O(number of tasks) counting formula |
 | [[en/problems/design-twitter\|Design Twitter]] | max-heap on time, one element per user | an index into each user's tweet list | `getNewsFeed` O(k + 10 log k), `postTweet` O(1) |
+| [[en/problems/single-threaded-cpu\|Single-Threaded CPU]] | min-heap on (duration, original index) | arrival-sorted list and pointer | O(n log n) for the schedule |
+| [[en/problems/meeting-rooms-iii\|Meeting Rooms III]] | min-heap on room number, min-heap on (release time, room number) | requests in original start order | O(log(n + 1)) per heap operation after sorting m meetings |
 
 ### Under the hood of the five languages
 
@@ -158,7 +161,7 @@ The gap grows with tweets per user: at 1,000 users × 1,000 tweets the k-way mer
 
 [TypeScript](../code/neetcode-two-heaps/two-heaps-station.ts) · [Python](../code/neetcode-two-heaps/two_heaps_station.py) · [Go](../code/neetcode-two-heaps/two_heaps_station.go) · [Java](../code/neetcode-two-heaps/two-heaps-station.java) · [JavaScript](../code/neetcode-two-heaps/two-heaps-station.js)
 
-Each file solves all three problems and runs 14 cases: five Task Scheduler cases (the three problem examples, `AAAAAABCDEFG` with n = 2, and n = 0), four Design Twitter cases (the problem example, 11 tweets returning only 10, following yourself without duplicates, three interleaved users) and five Find Median cases (the problem example, descending, negatives, duplicates, interleaved). The TypeScript and JavaScript versions also run the two Task Scheduler and Design Twitter measurements shown above.
+Each station file solves the three original examples and runs 14 cases: five Task Scheduler cases (the three problem examples, `AAAAAABCDEFG` with n = 2, and n = 0), four Design Twitter cases (the problem example, 11 tweets returning only 10, following yourself without duplicates, three interleaved users) and five Find Median cases (the problem example, descending, negatives, duplicates, interleaved). The TypeScript and JavaScript versions also run the two Task Scheduler and Design Twitter measurements shown above. For the CPU and the meeting room desk, the linked problem pages carry their own examples in seven languages.
 
 ```ts
 // 621: each time unit runs the task with the most runs left (a max-heap on runs left);

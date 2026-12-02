@@ -92,7 +92,7 @@ To keep the k largest numbers of a stream, the only question for each new number
 
 The other way round, the k **smallest** elements (the k points closest to the origin) need a k-slot **max**-heap: its top is the farthest point in the group, replaced when a closer one shows up. Picking the wrong heap direction is the most common mistake on this station; the problem 703 page runs the max-heap version and it passes 1/8 cases.
 
-### Four problems, two uses
+### Where the problems differ
 
 | Problem | Which heap | Holds | Each step |
 |---|---|---|---|
@@ -100,8 +100,13 @@ The other way round, the k **smallest** elements (the k points closest to the or
 | [[en/problems/last-stone-weight\|Last Stone Weight]] | max-heap of all n | every remaining stone | pop two tops y ≥ x; if y > x push y − x |
 | [[en/problems/k-closest-points-to-origin\|K Closest Points to Origin]] | k-slot max-heap by x² + y² | the k closest points seen | a new point closer than the top replaces it |
 | [[en/problems/kth-largest-element-in-an-array\|Kth Largest Element in an Array]] | k-slot min-heap, or quickselect | the k largest | like the stream problem, on an existing array |
+| [[en/problems/reorganize-string\|Reorganize String]] | max-heap by remaining count | letters other than the last one | take the most abundant letter, then restore the held letter |
+| [[en/problems/longest-happy-string\|Longest Happy String]] | max-heap or scan three counts | remaining letter stock | take the next letter when the top matches the last two |
+| [[en/problems/ipo\|IPO]] | max-heap by profit | affordable unfinished projects | unlock by required capital, select by profit |
 
-**Kth Largest Element in a Stream** is the anchor problem: exactly the k-slot heap template, and since it is a stream, nothing cheaper exists. **Last Stone Weight** uses the heap the first way: each turn needs the two heaviest stones, then may put back a smaller one. A max-heap makes each turn O(log n), O(n log n) in total; Python has no max-heap, so it negates. **K Closest Points to Origin** is a k-slot heap by distance, the opposite direction: a max-heap. Comparing x² + y² rather than the root is both faster and free of floating-point error. **Kth Largest Element in an Array** is like the stream problem, but the array is given up front, so there is one more option: [[en/concepts/quickselect|quickselect]].
+**Kth Largest Element in a Stream** is the anchor problem: exactly the k-slot heap template, and since it is a stream, nothing cheaper exists. **Last Stone Weight** uses the heap the first way: each turn needs the two heaviest stones, then may put back a smaller one. A max-heap makes each turn O(log n), O(n log n) in total; The Python example uses min-heap operations from `heapq` with negative keys. **K Closest Points to Origin** is a k-slot heap by distance, the opposite direction: a max-heap. Comparing x² + y² rather than the root is both faster and free of floating-point error. **Kth Largest Element in an Array** is like the stream problem, but the array is given up front, so there is one more option: [[en/concepts/quickselect|quickselect]].
+
+Three more problems take the best choice in the current state. The two letter problems restrict eligibility using the suffix. IPO expands the eligible set as capital grows. Each turn only needs the highest-priority option currently available.
 
 ### Heap, sorting or quickselect
 

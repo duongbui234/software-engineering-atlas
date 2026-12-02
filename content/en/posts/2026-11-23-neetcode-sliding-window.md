@@ -101,11 +101,19 @@ The two search directions are worth noticing:
 
 Each problem's page goes deeper: [[en/problems/longest-repeating-character-replacement|Longest Repeating Character Replacement]] keeps a [[en/concepts/non-shrinking-window|non-shrinking window]] and proves why `maxFreq` never needs to drop; [[en/problems/permutation-in-string|Permutation in String]] slides a fixed window of length \|s1\| and compares count tables, or counts matching cells; [[en/problems/minimum-window-substring|Minimum Window Substring]] measures the `missing` counter about 45 times faster than comparing the whole count table; [[en/problems/sliding-window-maximum|Sliding Window Maximum]] proves the monotonic deque is O(n) with aggregate analysis and measures JS `shift()` almost 900 times slower in the worst case.
 
+### Additional NeetCode 250 problems
+
+| Problem | Technique |
+|---|---|
+| [[en/problems/contains-duplicate-ii\|Contains Duplicate II]] | Keep the last index for each value, or maintain a set for the preceding k positions. |
+| [[en/problems/minimum-size-subarray-sum\|Minimum Size Subarray Sum]] | With positive values, shrink a qualifying window to try a shorter range. |
+| [[en/problems/jump-game-vii\|Jump Game VII]] | Count reachable positions in the predecessor window to decide whether the current index is reachable. |
+
 ## Runnable example
 
 [TypeScript](../code/neetcode-sliding-window/sliding-window.ts) · [Python](../code/neetcode-sliding-window/sliding_window.py) · [Go](../code/neetcode-sliding-window/sliding_window.go) · [Java](../code/neetcode-sliding-window/sliding-window.java) · [JavaScript](../code/neetcode-sliding-window/sliding-window.js)
 
-Each file solves all six problems and runs 12 cases, two per problem. Below are Longest Substring (find the longest) and Minimum Window Substring (find the shortest), the two directions of one template.
+Each file solves all six original problems and runs 12 cases, two per problem. Below are Longest Substring (find the longest) and Minimum Window Substring (find the shortest), the two directions of one template.
 
 ```ts
 // 3: invariant "no character repeats"; jump left past the previous sighting if it is inside the window.

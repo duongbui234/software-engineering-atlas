@@ -109,11 +109,21 @@ Comparing with `nums[lo]` instead of `nums[hi]` breaks it: the unrotated array `
 | Go | `lo + (hi-lo)/2` | `sort.Search`, `slices.BinarySearch` | `sort.Search` needs a function that flips from `false` to `true` exactly once, so it cannot be used directly on a rotated array |
 | Java | `lo + (hi - lo) / 2` | `Arrays.binarySearch` | `(lo + hi) / 2` overflows `int`; `Arrays.binarySearch` returns `-(insertion point) − 1` when absent, and its result is undefined on a rotated array |
 
+### Additional NeetCode 250 problems
+
+| Problem | Technique |
+|---|---|
+| [[en/problems/find-k-closest-elements\|Find K Closest Elements]] | Binary-search the start of a length-k window by comparing its competing boundaries. |
+| [[en/problems/search-insert-position\|Search Insert Position]] | Find the first index with a value at least the target, including the position after the last element. |
+| [[en/problems/guess-number-higher-or-lower\|Guess Number Higher or Lower]] | Use the API response sign to discard half of the closed interval containing the secret. |
+| [[en/problems/search-in-rotated-sorted-array-ii\|Search In Rotated Sorted Array II]] | Trim ambiguous duplicate boundaries to recover sorted-half information. The worst case can take linear time. |
+| [[en/problems/find-in-mountain-array\|Find in Mountain Array]] | Find the peak first, then search the ascending side before the descending side to preserve the smallest index. |
+
 ## Runnable example
 
 [TypeScript](../code/neetcode-binary-search/binary-search-station.ts) · [Python](../code/neetcode-binary-search/binary_search_station.py) · [Go](../code/neetcode-binary-search/binary_search_station.go) · [Java](../code/neetcode-binary-search/binary-search-station.java) · [JavaScript](../code/neetcode-binary-search/binary-search-station.js)
 
-Each file solves all four problems and runs 14 cases, including one-element arrays, the unrotated array `[11, 13, 15, 17]`, and the two-element arrays `[2, 1]` and `[3, 1]`.
+Each file solves all four original problems and runs 14 cases, including one-element arrays, the unrotated array `[11, 13, 15, 17]`, and the two-element arrays `[2, 1]` and `[3, 1]`.
 
 ```ts
 // 704: closed range [lo, hi], stop as soon as target is found.

@@ -1,6 +1,6 @@
 ---
 title: "Ngăn xếp đơn điệu: Daily Temperatures, Car Fleet và Largest Rectangle in Histogram"
-description: "Ga 7, ga cuối của tuyến NeetCode Mảng và chuỗi: giữ một ngăn xếp luôn xếp theo một chiều, để mỗi phần tử mới giải quyết ngay những phần tử cũ đang chờ nó; ba bài chỉ khác nhau ở chiều của ngăn xếp và việc làm khi lấy một phần tử ra."
+description: "Ga 7 của tuyến NeetCode Mảng và chuỗi: giữ một ngăn xếp luôn xếp theo một chiều, để mỗi phần tử mới giải quyết ngay những phần tử cũ đang chờ nó; ba bài chỉ khác nhau ở chiều của ngăn xếp và việc làm khi lấy một phần tử ra."
 date: 2026-11-23T20:30:00+07:00
 tags: [algorithms, neetcode, stack]
 type: learn
@@ -18,7 +18,7 @@ draft: false
 > - Ga này khép lại tuyến ARR: 7 ga, 27 bài.
 
 > [!info] Bối cảnh
-> Ga 7, ga cuối của **tuyến NeetCode: Mảng và chuỗi**. [[posts/2026-11-23-neetcode-stack|Ga 6, ngăn xếp]], giữ các việc dở dang theo thứ tự ngược lúc bắt đầu; ga này thêm một luật: các việc trên ngăn xếp luôn xếp theo một chiều. [[problems/sliding-window-maximum|Sliding Window Maximum]] ở ga 5 đã dùng cùng ý với một hàng đợi hai đầu ([[concepts/monotonic-deque|Monotonic Deque]]). Bạn chỉ cần biết vòng lặp, mảng và ngăn xếp.
+> Ga 7 của **tuyến NeetCode: Mảng và chuỗi**. [[posts/2026-11-23-neetcode-stack|Ga 6, ngăn xếp]], giữ các việc dở dang theo thứ tự ngược lúc bắt đầu; ga này thêm một luật: các việc trên ngăn xếp luôn xếp theo một chiều. [[problems/sliding-window-maximum|Sliding Window Maximum]] ở ga 5 đã dùng cùng ý với một hàng đợi hai đầu ([[concepts/monotonic-deque|Monotonic Deque]]). Bạn chỉ cần biết vòng lặp, mảng và ngăn xếp.
 
 > [!abstract]- Từ điển nhanh cho bài này (bấm để mở)
 > - **Đơn điệu (monotonic)**: luôn tăng hoặc luôn giảm theo một chiều.
@@ -90,11 +90,17 @@ Ba điểm làm khuôn này đúng:
 
 **Largest Rectangle** dùng cả hai biên. Khi cột j bị lấy ra vì cột i thấp hơn, i là cột thấp hơn gần nhất **bên phải** j, còn đỉnh mới (sau khi lấy j) là cột thấp hơn gần nhất **bên trái** j. Hình chữ nhật cao `h[j]` kéo dài đúng giữa hai cột đó. Một cột cao 0 thêm vào cuối làm [[concepts/sentinel-value|phần tử canh]]: nó thấp hơn mọi cột, nên dọn sạch ngăn xếp mà không cần vòng lặp riêng sau cùng.
 
+### Bài bổ sung từ NeetCode 250
+
+| Bài | Kỹ thuật áp dụng |
+|---|---|
+| [[problems/online-stock-span\|Online Stock Span]] | Đỉnh giữ cả giá và số ngày đại diện. Gộp khối có giá nhỏ hơn hoặc bằng giá hôm nay. |
+
 ## Ví dụ chạy được
 
 [TypeScript](../code/neetcode-monotonic-stack/monotonic-stack-station.ts) · [Python](../code/neetcode-monotonic-stack/monotonic_stack_station.py) · [Go](../code/neetcode-monotonic-stack/monotonic_stack_station.go) · [Java](../code/neetcode-monotonic-stack/monotonic-stack-station.java) · [JavaScript](../code/neetcode-monotonic-stack/monotonic-stack-station.js)
 
-Mỗi file giải cả ba bài và tự chạy 9 ca, gồm `[70, 70, 71]` (hai ngày bằng nhau) và `[2, 2, 2]` (các cột bằng nhau).
+Mỗi file giải cả ba bài gốc và tự chạy 9 ca, gồm `[70, 70, 71]` (hai ngày bằng nhau) và `[2, 2, 2]` (các cột bằng nhau).
 
 ```ts
 // 739: ngăn xếp chỉ số, nhiệt độ giảm dần; ngày ấm hơn đến thì pop và ghi khoảng cách.

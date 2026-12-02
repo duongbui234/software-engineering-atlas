@@ -1,6 +1,6 @@
 ---
 title: "Monotonic stack: Daily Temperatures, Car Fleet and Largest Rectangle in Histogram"
-description: "Station 7, the last station of the NeetCode Arrays and Strings line: keep a stack always ordered in one direction, so each new element immediately resolves the old elements waiting for it; the three problems differ only in the stack's direction and in what you do when an element comes off."
+description: "Station 7 of the NeetCode Arrays and Strings line: keep a stack always ordered in one direction, so each new element immediately resolves the old elements waiting for it; the three problems differ only in the stack's direction and in what you do when an element comes off."
 date: 2026-11-23T20:30:00+07:00
 tags: [algorithms, neetcode, stack]
 type: learn
@@ -19,7 +19,7 @@ lang: en
 > - This station closes the ARR line: 7 stations, 27 problems.
 
 > [!info] Context
-> Station 7, the last station of **the NeetCode line: Arrays and Strings**. [[en/posts/2026-11-23-neetcode-stack|Station 6, the stack]], keeps unfinished work in reverse order of when it started; this station adds one rule: the work on the stack is always ordered in one direction. [[en/problems/sliding-window-maximum|Sliding Window Maximum]] at station 5 already used the same idea with a double-ended queue ([[en/concepts/monotonic-deque|Monotonic Deque]]). All you need to know is loops, arrays and stacks.
+> Station 7 of **the NeetCode line: Arrays and Strings**. [[en/posts/2026-11-23-neetcode-stack|Station 6, the stack]], keeps unfinished work in reverse order of when it started; this station adds one rule: the work on the stack is always ordered in one direction. [[en/problems/sliding-window-maximum|Sliding Window Maximum]] at station 5 already used the same idea with a double-ended queue ([[en/concepts/monotonic-deque|Monotonic Deque]]). All you need to know is loops, arrays and stacks.
 
 > [!abstract]- Quick glossary for this post (click to open)
 > - **Monotonic**: always increasing or always decreasing in one direction.
@@ -91,11 +91,17 @@ Three things make this template correct:
 
 **Largest Rectangle** uses both edges. When bar j is popped because bar i is shorter, i is the nearest shorter bar to the **right** of j, and the new top (after popping j) is the nearest shorter bar to the **left** of j. The rectangle of height `h[j]` spans exactly between those two bars. A bar of height 0 added at the end acts as a [[en/concepts/sentinel-value|sentinel]]: it is shorter than every bar, so it empties the stack without a separate loop at the end.
 
+### Additional NeetCode 250 problems
+
+| Problem | Technique |
+|---|---|
+| [[en/problems/online-stock-span\|Online Stock Span]] | The top stores both a price and its span. Merge blocks priced at or below today’s price. |
+
 ## Runnable example
 
 [TypeScript](../code/neetcode-monotonic-stack/monotonic-stack-station.ts) · [Python](../code/neetcode-monotonic-stack/monotonic_stack_station.py) · [Go](../code/neetcode-monotonic-stack/monotonic_stack_station.go) · [Java](../code/neetcode-monotonic-stack/monotonic-stack-station.java) · [JavaScript](../code/neetcode-monotonic-stack/monotonic-stack-station.js)
 
-Each file solves all three problems and runs 9 cases, including `[70, 70, 71]` (two equal days) and `[2, 2, 2]` (equal bars).
+Each file solves all three original problems and runs 9 cases, including `[70, 70, 71]` (two equal days) and `[2, 2, 2]` (equal bars).
 
 ```ts
 // 739: a stack of indices, temperatures decreasing; a warmer day pops and records the distance.

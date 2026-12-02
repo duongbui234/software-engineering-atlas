@@ -88,11 +88,20 @@ Each element enters the stack once and leaves at most once, so the whole pass is
 
 **[[en/problems/generate-parentheses|Generate Parentheses]].** List every valid string of n bracket pairs. Add `(` while there are fewer than n openers, add `)` while there are fewer closers than openers. Each try is a `push` of one character onto the string being built, and finishing that try is a `pop`. Those two conditions guarantee only valid strings are produced, so there is no need to generate all 2²ⁿ strings and filter. The number of results is a Catalan number: 5 for n = 3, 14 for n = 4.
 
+### Additional NeetCode 250 problems
+
+| Problem | Technique |
+|---|---|
+| [[en/problems/baseball-game\|Baseball Game]] | Keep valid scores. A cancellation pops the most recent score. |
+| [[en/problems/asteroid-collision\|Asteroid Collision]] | Compare a new left-moving asteroid with the right-moving asteroids on top. |
+| [[en/problems/simplify-path\|Simplify Path]] | Keep resolved directory names. A double dot removes the last name when one exists. |
+| [[en/problems/decode-string\|Decode String]] | Save the multiplier and outer text at an opening bracket. At the closing bracket, pop them and append the repeated text. |
+
 ## Runnable example
 
 [TypeScript](../code/neetcode-stack/stack-station.ts) · [Python](../code/neetcode-stack/stack_station.py) · [Go](../code/neetcode-stack/stack_station.go) · [Java](../code/neetcode-stack/stack-station.java) · [JavaScript](../code/neetcode-stack/stack-station.js)
 
-Each file solves all four problems and runs 10 cases, including `"(("`, `["-7", "2", "/"]` and the number of strings for n = 4.
+Each file solves all four original problems and runs 10 cases, including `"(("`, `["-7", "2", "/"]` and the number of strings for n = 4.
 
 ```ts
 // 20: a closer must match the nearest unclosed opener, i.e. the top of the stack.

@@ -87,11 +87,20 @@ Mỗi phần tử vào ngăn xếp một lần và ra tối đa một lần, nê
 
 **[[problems/generate-parentheses|Generate Parentheses]].** Liệt kê mọi chuỗi n cặp ngoặc hợp lệ. Thêm `(` khi số ngoặc mở còn dưới n, thêm `)` khi số ngoặc đóng còn ít hơn số mở. Mỗi lần thử là `push` một ký tự vào chuỗi đang dựng, thử xong là `pop`. Hai điều kiện đó bảo đảm chỉ sinh chuỗi hợp lệ, nên không cần sinh cả 2²ⁿ chuỗi rồi lọc. Số kết quả là số Catalan: 5 với n = 3, 14 với n = 4.
 
+### Bài bổ sung từ NeetCode 250
+
+| Bài | Kỹ thuật áp dụng |
+|---|---|
+| [[problems/baseball-game\|Baseball Game]] | Giữ các điểm còn hiệu lực. Lệnh hủy lấy điểm trên đỉnh ra khỏi sổ. |
+| [[problems/asteroid-collision\|Asteroid Collision]] | So thiên thạch mới đi trái với các thiên thạch đi phải đang ở đỉnh. |
+| [[problems/simplify-path\|Simplify Path]] | Giữ các tên thư mục đã xử lý. Gặp hai chấm thì lùi một cấp nếu còn tên. |
+| [[problems/decode-string\|Decode String]] | Cất hệ số và chuỗi ngoài khi mở ngoặc. Khi đóng, lấy chúng ra để nối phần lặp. |
+
 ## Ví dụ chạy được
 
 [TypeScript](../code/neetcode-stack/stack-station.ts) · [Python](../code/neetcode-stack/stack_station.py) · [Go](../code/neetcode-stack/stack_station.go) · [Java](../code/neetcode-stack/stack-station.java) · [JavaScript](../code/neetcode-stack/stack-station.js)
 
-Mỗi file giải cả bốn bài và tự chạy 10 ca, gồm `"(("`, `["-7", "2", "/"]` và số chuỗi với n = 4.
+Mỗi file giải cả bốn bài gốc và tự chạy 10 ca, gồm `"(("`, `["-7", "2", "/"]` và số chuỗi với n = 4.
 
 ```ts
 // 20: ngoặc đóng phải khớp với ngoặc mở gần nhất chưa đóng, tức đỉnh ngăn xếp.

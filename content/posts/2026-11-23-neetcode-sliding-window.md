@@ -100,11 +100,19 @@ Hai hướng tìm khác nhau đáng để ý:
 
 Trang của từng bài đi sâu hơn: [[problems/longest-repeating-character-replacement|Longest Repeating Character Replacement]] giữ một [[concepts/non-shrinking-window|cửa sổ không co]] và chứng minh vì sao `maxFreq` không cần giảm; [[problems/permutation-in-string|Permutation in String]] trượt một cửa sổ cố định dài \|s1\| và so bảng đếm, hoặc đếm số ô khớp; [[problems/minimum-window-substring|Minimum Window Substring]] đo biến `missing` nhanh hơn so cả bảng đếm khoảng 45 lần; [[problems/sliding-window-maximum|Sliding Window Maximum]] chứng minh hàng đợi đơn điệu là O(n) bằng phân tích gộp và đo `shift()` của JS chậm gần 900 lần ở ca tệ nhất.
 
+### Bài bổ sung từ NeetCode 250
+
+| Bài | Kỹ thuật áp dụng |
+|---|---|
+| [[problems/contains-duplicate-ii\|Contains Duplicate II]] | Giữ chỉ số gần nhất của mỗi giá trị, hoặc giữ một tập cho đúng k vị trí trước. |
+| [[problems/minimum-size-subarray-sum\|Minimum Size Subarray Sum]] | Với số dương, co cửa sổ khi tổng đủ lớn để thử đoạn ngắn hơn. |
+| [[problems/jump-game-vii\|Jump Game VII]] | Đếm các vị trí tới được trong cửa sổ tiền nhiệm để biết có thể nhảy tới vị trí hiện tại. |
+
 ## Ví dụ chạy được
 
 [TypeScript](../code/neetcode-sliding-window/sliding-window.ts) · [Python](../code/neetcode-sliding-window/sliding_window.py) · [Go](../code/neetcode-sliding-window/sliding_window.go) · [Java](../code/neetcode-sliding-window/sliding-window.java) · [JavaScript](../code/neetcode-sliding-window/sliding-window.js)
 
-Mỗi file giải cả sáu bài và tự chạy 12 ca, hai ca mỗi bài. Dưới đây là Longest Substring (tìm dài nhất) và Minimum Window Substring (tìm ngắn nhất), hai hướng của cùng một khuôn.
+Mỗi file giải cả sáu bài gốc và tự chạy 12 ca, hai ca mỗi bài. Dưới đây là Longest Substring (tìm dài nhất) và Minimum Window Substring (tìm ngắn nhất), hai hướng của cùng một khuôn.
 
 ```ts
 // 3: bất biến "không ký tự nào lặp"; nhảy left qua lần gặp trước nếu nó nằm trong cửa sổ.

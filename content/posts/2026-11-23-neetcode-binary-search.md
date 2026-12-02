@@ -108,11 +108,21 @@ So với `nums[lo]` thay vì `nums[hi]` thì hỏng: mảng chưa xoay `[1, 2, 3
 | Go | `lo + (hi-lo)/2` | `sort.Search`, `slices.BinarySearch` | `sort.Search` cần hàm đổi từ `false` sang `true` đúng một lần, nên không dùng thẳng được cho mảng xoay |
 | Java | `lo + (hi - lo) / 2` | `Arrays.binarySearch` | `(lo + hi) / 2` tràn `int`; `Arrays.binarySearch` trả `-(vị trí chèn) − 1` khi không thấy, và kết quả không xác định trên mảng xoay |
 
+### Bài bổ sung từ NeetCode 250
+
+| Bài | Kỹ thuật áp dụng |
+|---|---|
+| [[problems/find-k-closest-elements\|Find K Closest Elements]] | Chia đôi vị trí bắt đầu của cửa sổ dài k bằng cách so hai biên cạnh tranh. |
+| [[problems/search-insert-position\|Search Insert Position]] | Tìm biên đầu tiên có giá trị lớn hơn hoặc bằng đích, kể cả vị trí sau phần tử cuối. |
+| [[problems/guess-number-higher-or-lower\|Guess Number Higher or Lower]] | Dùng dấu trả về của API để loại một nửa đoạn đóng còn chứa số bí mật. |
+| [[problems/search-in-rotated-sorted-array-ii\|Search In Rotated Sorted Array II]] | Bỏ biên trùng khi chúng che mất thông tin về nửa đã sắp. Ca xấu nhất có thể quét tuyến tính. |
+| [[problems/find-in-mountain-array\|Find in Mountain Array]] | Tìm đỉnh trước, rồi tìm trên nửa tăng trước nửa giảm để giữ chỉ số nhỏ nhất. |
+
 ## Ví dụ chạy được
 
 [TypeScript](../code/neetcode-binary-search/binary-search-station.ts) · [Python](../code/neetcode-binary-search/binary_search_station.py) · [Go](../code/neetcode-binary-search/binary_search_station.go) · [Java](../code/neetcode-binary-search/binary-search-station.java) · [JavaScript](../code/neetcode-binary-search/binary-search-station.js)
 
-Mỗi file giải cả bốn bài và tự chạy 14 ca, gồm mảng một phần tử, mảng chưa xoay `[11, 13, 15, 17]`, và mảng hai phần tử `[2, 1]`, `[3, 1]`.
+Mỗi file giải cả bốn bài gốc và tự chạy 14 ca, gồm mảng một phần tử, mảng chưa xoay `[11, 13, 15, 17]`, và mảng hai phần tử `[2, 1]`, `[3, 1]`.
 
 ```ts
 // 704: khoảng đóng [lo, hi], dừng ngay khi gặp target.

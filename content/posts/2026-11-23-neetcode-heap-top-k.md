@@ -91,7 +91,7 @@ Cây đầy đủ n phần tử cao ⌊log₂ n⌋, nên mỗi thao tác O(log n
 
 Ngược lại, k phần tử **nhỏ** nhất (k điểm gần gốc nhất) cần **max**-heap k chỗ: đỉnh là điểm xa nhất trong nhóm, bị thay khi gặp điểm gần hơn. Nhầm chiều heap là lỗi phổ biến nhất của ga này; trang bài 703 chạy bản max-heap và nó đúng 1/8 ca.
 
-### Bốn bài, hai cách dùng
+### Mỗi bài dùng heap khác nhau ở đâu
 
 | Bài | Heap gì | Chứa gì | Mỗi bước |
 |---|---|---|---|
@@ -99,8 +99,13 @@ Ngược lại, k phần tử **nhỏ** nhất (k điểm gần gốc nhất) c�
 | [[problems/last-stone-weight\|Last Stone Weight]] | max-heap cả n | mọi viên đá còn lại | lấy hai đỉnh y ≥ x; y > x thì thêm y − x |
 | [[problems/k-closest-points-to-origin\|K Closest Points to Origin]] | max-heap k chỗ theo x² + y² | k điểm gần nhất đã thấy | điểm mới gần hơn đỉnh thì thay đỉnh |
 | [[problems/kth-largest-element-in-an-array\|Kth Largest Element in an Array]] | min-heap k chỗ, hoặc quickselect | k số lớn nhất | như bài luồng, trên một mảng có sẵn |
+| [[problems/reorganize-string\|Reorganize String]] | max-heap theo số chữ còn lại | các chữ ngoài chữ vừa đặt | lấy chữ nhiều nhất rồi trả chữ giữ từ lượt trước |
+| [[problems/longest-happy-string\|Longest Happy String]] | max-heap hoặc quét ba số đếm | kho chữ còn lại | nếu đỉnh trùng hai chữ cuối thì lấy chữ kế |
+| [[problems/ipo\|IPO]] | max-heap theo lợi nhuận | dự án đủ vốn và chưa làm | mở bằng ngưỡng vốn, chọn bằng lợi nhuận |
 
-**Kth Largest Element in a Stream** là bài neo: đúng khuôn heap k chỗ, và vì là luồng nên không có cách nào rẻ hơn. **Last Stone Weight** dùng heap theo cách thứ nhất: mỗi lượt cần hai viên nặng nhất, rồi có thể thêm lại một viên nhỏ hơn. Max-heap cho mỗi lượt O(log n), tổng O(n log n); Python không có max-heap nên đảo dấu. **K Closest Points to Origin** là heap k chỗ theo khoảng cách, chiều ngược lại: max-heap. So x² + y² thay vì căn, vừa nhanh vừa tránh sai số số thực. **Kth Largest Element in an Array** giống bài luồng nhưng mảng có sẵn, nên có thêm lựa chọn: [[concepts/quickselect|quickselect]].
+**Kth Largest Element in a Stream** là bài neo: đúng khuôn heap k chỗ, và vì là luồng nên không có cách nào rẻ hơn. **Last Stone Weight** dùng heap theo cách thứ nhất: mỗi lượt cần hai viên nặng nhất, rồi có thể thêm lại một viên nhỏ hơn. Max-heap cho mỗi lượt O(log n), tổng O(n log n); Ví dụ Python dùng `heapq` chiều min với khóa đảo dấu. **K Closest Points to Origin** là heap k chỗ theo khoảng cách, chiều ngược lại: max-heap. So x² + y² thay vì căn, vừa nhanh vừa tránh sai số số thực. **Kth Largest Element in an Array** giống bài luồng nhưng mảng có sẵn, nên có thêm lựa chọn: [[concepts/quickselect|quickselect]].
+
+Ba bài thêm cùng lấy lựa chọn tốt nhất theo trạng thái hiện tại. Hai bài xếp chữ giữ chữ vừa dùng ngoài tập hợp lệ theo luật của hậu tố. IPO mở rộng tập hợp lệ mỗi khi vốn tăng. Mỗi lượt chỉ cần biết ứng viên tốt nhất đang chọn được.
 
 ### Heap, sắp xếp hay quickselect
 

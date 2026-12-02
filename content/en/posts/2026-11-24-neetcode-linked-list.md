@@ -1,6 +1,6 @@
 ---
 title: "Linked List Pointers: Reverse Linked List, Merge Two Sorted Lists, Linked List Cycle, Reorder List and Remove Nth Node"
-description: "Station 1, the opening station of the NeetCode Linked Structures line: a linked list has no indices, only next pointers, so every problem at this station rearranges a few pointers in the right order; four techniques cover all five problems: in-place pointer reversal, a dummy node, slow and fast pointers, and two pointers n steps apart."
+description: "Station 1 of the NeetCode Linked Structures line, from reversal, merging and cycle detection to reversing a segment and inserting nodes between original pairs."
 date: 2026-11-24T01:30:00+07:00
 tags: [algorithms, neetcode, linked-list]
 type: learn
@@ -70,7 +70,7 @@ Reorder List uses three of the four at once: find the middle with slow and fast,
 
 On an array, this station's problems are all easy: reversing swaps the two ends, the nth element from the end is `a[len − n]`, the middle is `a[len / 2]`. A linked list has neither `len` nor `a[i]`. We hold only `head`, and the only way to reach a node is to follow `next` from the front.
 
-Copying everything into an array and working there is always correct, but it costs O(n) memory and skips exactly what these problems teach. Each problem can be restated as: **use O(1) extra memory, change pointers rather than values**. The difficulty then comes down to two things: not losing the rest of the list when you change a pointer, and not writing a special branch for the head.
+Copying everything into an array and working there is always correct, but it costs O(n) memory and skips exactly what these problems teach. The in-place solutions here use O(1) auxiliary space. They preserve the rest of the list while updating links and handle changes at the head. Inserting GCDs also creates the new output nodes.
 
 ## How it works
 
@@ -118,7 +118,7 @@ On the same list of 10⁶ nodes whose cycle loops back to the middle node, the t
 
 Remove Nth Node From End asks for the nth node **from the end**, and we do not know how long the list is. Counting the length and walking a second time works, but there is a one-pass way: let a `lead` pointer go n + 1 steps ahead starting from the dummy node, then move `lead` and `lag` together until `lead` reaches `null`. The gap between them stays n + 1, so at that moment `lag` stands right **before** the node to remove, and `lag.next = lag.next.next` unlinks it. These are [[en/concepts/two-pointers|two pointers]] moving in the same direction, like a window of fixed width.
 
-### Five problems, four techniques
+### Seven problems at this station
 
 | Problem | Pointer reversal | Dummy node | Slow and fast | n steps apart | Time, memory |
 |---|---|---|---|---|---|
@@ -127,6 +127,10 @@ Remove Nth Node From End asks for the nth node **from the end**, and we do not k
 | [[en/problems/linked-list-cycle\|Linked List Cycle]] | | | yes (they meet) | | O(n), O(1) |
 | [[en/problems/reorder-list\|Reorder List]] | yes (second half) | | yes (find the middle) | | O(n), O(1) |
 | [[en/problems/remove-nth-node-from-end-of-list\|Remove Nth Node From End]] | | yes | | yes | O(n), O(1) |
+| [[en/problems/reverse-linked-list-ii\|Reverse Linked List II]] | yes (one segment) | yes | | | O(right), O(1) |
+| [[en/problems/insert-greatest-common-divisors-in-linked-list\|Insert Greatest Common Divisors in Linked List]] | | | | | O(n(1 + log V)), O(1) outside the output |
+
+To reverse a segment, keep its predecessor and the tail of the reversed part. To insert, save the right-hand node before changing the link and advance straight to that node. The new value comes from the [[en/concepts/euclidean-algorithm|Euclidean algorithm]], with V the largest original value. The two problem pages have their own runnable files.
 
 ### Under the hood of the five languages
 
@@ -141,7 +145,7 @@ Remove Nth Node From End asks for the nth node **from the end**, and we do not k
 
 [TypeScript](../code/neetcode-linked-list/linked-list-station.ts) · [Python](../code/neetcode-linked-list/linked_list_station.py) · [Go](../code/neetcode-linked-list/linked_list_station.go) · [Java](../code/neetcode-linked-list/linked-list-station.java) · [JavaScript](../code/neetcode-linked-list/linked-list-station.js)
 
-Each file solves all five problems and runs 14 cases on its own: two Reverse Linked List cases, three Merge Two Sorted Lists cases (the problem's example, two empty lists, one empty list), three Linked List Cycle cases (a cycle back to node 1, a cycle back to node 0, no cycle), three Reorder List cases (an even number of nodes, odd, a single node) and three Remove Nth Node cases (the problem's example, removing the only node, removing the head). The TypeScript version also cross-checks Reorder List and Remove Nth Node against an array solution on 2,000 random lists (generated with mulberry32), and measures Linked List Cycle.
+The shared examples solve the first five problems in the table and run 14 cases on their own: two Reverse Linked List cases, three Merge Two Sorted Lists cases (the problem's example, two empty lists, one empty list), three Linked List Cycle cases (a cycle back to node 1, a cycle back to node 0, no cycle), three Reorder List cases (an even number of nodes, odd, a single node) and three Remove Nth Node cases (the problem's example, removing the only node, removing the head). The TypeScript version also cross-checks Reorder List and Remove Nth Node against an array solution on 2,000 random lists (generated with mulberry32), and measures Linked List Cycle.
 
 ```ts
 // 206: flip each pointer, saving next before cutting.

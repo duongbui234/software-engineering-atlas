@@ -8,7 +8,7 @@ draft: false
 lang: en
 stations:
   - name: "Linked List Pointers"
-    concepts: [Linked List, Dummy Node, Fast and Slow Pointers, In-place Pointer Reversal]
+    concepts: [Linked List, Dummy Node, Fast and Slow Pointers, In-place Pointer Reversal, Euclidean Algorithm]
   - name: "Advanced Linked Lists"
     concepts: [Doubly Linked List, Node Interleaving, Carry Propagation, Divide-and-Conquer Merge]
   - name: "Tree Recursion"

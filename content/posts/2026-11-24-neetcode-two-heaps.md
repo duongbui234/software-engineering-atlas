@@ -19,10 +19,11 @@ sources:
 > - **[[concepts/two-heaps|Hai heap]]** (Find Median from Data Stream): nửa nhỏ trong max-heap, nửa lớn trong min-heap, hai đỉnh đứng sát nhau ở giữa dãy. Trung vị đọc trong O(1), thêm số trong O(log n). Đo 2·10⁵ số: 50,8 ms so với 1 367,6 ms khi chèn vào mảng đã sắp.
 > - **Heap và hàng chờ** (Task Scheduler): mỗi đơn vị thời gian chạy việc còn nhiều lần nhất; việc vừa chạy nghỉ trong hàng chờ n đơn vị rồi mới quay lại heap. Bài này còn có công thức đếm O(n) không cần mô phỏng.
 > - **[[concepts/k-way-merge|Trộn k đường]]** (Design Twitter): bảng tin là 10 tweet mới nhất trong k danh sách đã sắp theo thời gian. Heap chứa đúng một tweet mới nhất chưa lấy của mỗi người; 10 lần lấy là xong. Đo 1 000 người × 1 000 tweet: 0,20 ms so với 266,17 ms khi gom hết rồi sắp.
+> - **Lập lịch theo sự kiện**: Single-Threaded CPU nạp việc từ danh sách thời điểm đến vào một heap. Meeting Rooms III dùng hai heap để tách phòng trống khỏi phòng đã đặt.
 > - Ga này khép lại tuyến Tìm kiếm và heap; [[series/neetcode-link|tuyến Cấu trúc liên kết]] dùng lại trộn k đường cho bài gộp k danh sách liên kết.
 
 > [!info] Bối cảnh
-> Ga 4, ga cuối của **tuyến NeetCode: Tìm kiếm và heap**. [[posts/2026-11-23-neetcode-binary-search|Ga 1]] và [[posts/2026-11-23-neetcode-binary-search-answer|ga 2]] tìm kiếm trên dữ liệu có thứ tự; [[posts/2026-11-23-neetcode-heap-top-k|ga 3]] dựng [[concepts/heap|heap]] và [[concepts/size-k-heap|heap k chỗ]] để biết phần tử đứng đầu của dữ liệu không có thứ tự. Ở đây ba bài thiết kế (đề cho một lớp với vài phương thức, không phải một hàm) dùng heap như một bộ phận. Cần biết heap là gì và nổi lên, chìm xuống ra sao ([[concepts/sift-up-sift-down|Sift Up and Sift Down]]); không cần gì khác.
+> Ga 4, ga cuối của **tuyến NeetCode: Tìm kiếm và heap**. [[posts/2026-11-23-neetcode-binary-search|Ga 1]] và [[posts/2026-11-23-neetcode-binary-search-answer|ga 2]] tìm kiếm trên dữ liệu có thứ tự; [[posts/2026-11-23-neetcode-heap-top-k|ga 3]] dựng [[concepts/heap|heap]] và [[concepts/size-k-heap|heap k chỗ]] để biết phần tử đứng đầu của dữ liệu không có thứ tự. Ba ví dụ mở đầu ghép heap với cấu trúc khác. Hai bài lập lịch mở rộng cách làm bằng cách nhảy thẳng tới sự kiện tiếp theo. Cần biết heap là gì và nổi lên, chìm xuống ra sao ([[concepts/sift-up-sift-down|Sift Up and Sift Down]]); không cần gì khác.
 
 > [!abstract]- Từ điển nhanh cho bài này (bấm để mở)
 > - **Heap, đỉnh**: cây nhị phân lưu trong mảng, phần tử ưu tiên nhất ở ô 0. Min-heap: nhỏ nhất ở đỉnh; max-heap: lớn nhất ở đỉnh. Xem [[concepts/heap|Heap]].
@@ -136,13 +137,15 @@ Heap không bao giờ quá k phần tử, nên một lần `getNewsFeed` tốn O
 
 Khoảng cách tăng theo số tweet mỗi người: ở 1 000 người × 1 000 tweet, trộn k đường vẫn khoảng 0,2 ms vì chỉ đụng tới 1 000 tweet đầu danh sách và 10 tweet được lấy, còn gom rồi sắp phải sắp 10⁶ tweet.
 
-### Ba bài, ba cách ghép
+### Mỗi bài ghép heap với cấu trúc nào?
 
 | Bài | Heap | Ghép với | Mỗi thao tác |
 |---|---|---|---|
 | [[problems/find-median-from-data-stream\|Find Median from Data Stream]] | max-heap nửa nhỏ, min-heap nửa lớn | heap thứ hai | `addNum` O(log n), `findMedian` O(1) |
 | [[problems/task-scheduler\|Task Scheduler]] | max-heap số lần còn lại | hàng chờ thời gian nghỉ | O(log 26) mỗi đơn vị thời gian; hoặc công thức đếm O(số việc) |
 | [[problems/design-twitter\|Design Twitter]] | max-heap theo thời điểm, mỗi người một phần tử | chỉ số vào danh sách tweet của từng người | `getNewsFeed` O(k + 10 log k), `postTweet` O(1) |
+| [[problems/single-threaded-cpu\|Single-Threaded CPU]] | min-heap theo (thời lượng, chỉ số gốc) | danh sách thời điểm đến đã sắp và con trỏ | O(n log n) cho cả lịch |
+| [[problems/meeting-rooms-iii\|Meeting Rooms III]] | min-heap theo số phòng, min-heap theo (lúc rảnh, số phòng) | yêu cầu theo giờ bắt đầu gốc | O(log(n + 1)) mỗi thao tác heap sau khi sắp m cuộc họp |
 
 ### Bên dưới năm ngôn ngữ
 
@@ -157,7 +160,7 @@ Khoảng cách tăng theo số tweet mỗi người: ở 1 000 người × 1 000
 
 [TypeScript](../code/neetcode-two-heaps/two-heaps-station.ts) · [Python](../code/neetcode-two-heaps/two_heaps_station.py) · [Go](../code/neetcode-two-heaps/two_heaps_station.go) · [Java](../code/neetcode-two-heaps/two-heaps-station.java) · [JavaScript](../code/neetcode-two-heaps/two-heaps-station.js)
 
-Mỗi file giải cả ba bài và tự chạy 14 ca: năm ca Task Scheduler (ba ví dụ của đề, `AAAAAABCDEFG` với n = 2, và n = 0), bốn ca Design Twitter (ví dụ của đề, 11 tweet chỉ trả 10, tự theo dõi mình không bị trùng, ba người xen kẽ) và năm ca Find Median (ví dụ của đề, giảm dần, số âm, trùng nhau, xen kẽ). Bản TypeScript và JavaScript còn chạy hai phép đo của Task Scheduler và Design Twitter in ở trên.
+Mỗi file của ga giải ba ví dụ ban đầu và tự chạy 14 ca: năm ca Task Scheduler (ba ví dụ của đề, `AAAAAABCDEFG` với n = 2, và n = 0), bốn ca Design Twitter (ví dụ của đề, 11 tweet chỉ trả 10, tự theo dõi mình không bị trùng, ba người xen kẽ) và năm ca Find Median (ví dụ của đề, giảm dần, số âm, trùng nhau, xen kẽ). Bản TypeScript và JavaScript còn chạy hai phép đo của Task Scheduler và Design Twitter in ở trên. Hai trang bài CPU và đặt phòng có ví dụ riêng bằng bảy ngôn ngữ.
 
 ```ts
 // 621: mỗi đơn vị thời gian chạy việc còn nhiều lần nhất (max-heap theo số lần còn lại);

@@ -1,6 +1,6 @@
 ---
 title: "Tìm kiếm nhị phân trên đáp án: Koko Eating Bananas, Time Based Key-Value Store và Median of Two Sorted Arrays"
-description: "Ga 2 tuyến NeetCode Tìm kiếm và heap: khi không có mảng để tìm, vẫn chia đôi được trên khoảng các đáp án có thể có, miễn là có một câu hỏi có/không đổi chiều đúng một lần; ba bài dùng cùng ý đó trên tốc độ, trên mốc thời gian, và trên vị trí cắt hai mảng."
+description: "Ga 2 tuyến NeetCode Tìm kiếm và heap: khi không có mảng để tìm, vẫn chia đôi được trên khoảng các đáp án có thể có, miễn là có một câu hỏi có/không đổi chiều đúng một lần; sáu bài dùng ý đó trên tốc độ, mốc thời gian, vị trí cắt, căn nguyên và giới hạn tổng đoạn."
 date: 2026-11-23T22:30:00+07:00
 tags: [algorithms, neetcode, binary-search]
 type: learn
@@ -71,20 +71,23 @@ Nhưng câu trả lời của phép thử có thứ tự: tốc độ k kịp th
 
 Bốn câu hỏi, trả lời theo thứ tự này:
 
-1. **Đáp án nằm trong khoảng nào?** Tìm một `lo` chắc chắn không vượt đáp án và một `hi` chắc chắn thỏa. Koko: `lo = 1`, `hi = max(piles)` (mỗi đống 1 giờ, và đề hứa `h >= n`).
+1. **Đáp án nằm trong khoảng nào?** Chọn hai cận bao đáp án. Với bài tìm `true` đầu tiên, cận trên phải thỏa. Koko: `lo = 1`, `hi = max(piles)` (mỗi đống 1 giờ, và đề hứa `h >= n`).
 2. **Phép thử là gì, tốn bao nhiêu?** Koko: tổng ⌈p / k⌉ `<= h`, O(n).
 3. **Phép thử có đơn điệu không?** Chứng minh trong một câu. Koko: k' > k thì mỗi đống mất không nhiều giờ hơn. Nếu không chứng minh được, chia đôi vẫn chạy và trả **một** ranh giới nào đó, không báo lỗi gì.
-4. **Tìm `true` đầu tiên hay `false` cuối cùng?** "Nhỏ nhất sao cho được" là `true` đầu tiên: `hi = mid` khi thỏa. "Lớn nhất sao cho được" là `true` cuối cùng của dãy `true…true false…false`: `lo = mid` khi thỏa, và `mid` phải làm tròn **lên** để khỏi lặp mãi.
+4. **Tìm `true` đầu tiên hay `true` cuối cùng?** "Nhỏ nhất sao cho được" là `true` đầu tiên: `hi = mid` khi thỏa. "Lớn nhất sao cho được" là `true` cuối cùng của dãy `true…true false…false`: `lo = mid` khi thỏa, và `mid` phải làm tròn **lên** để khỏi lặp mãi.
 
 Chi phí là log₂(hi − lo) lần thử nhân chi phí một lần thử. Koko: O(n log max).
 
-### Ba bài, ba khoảng đáp án
+### Sáu bài và khoảng đáp án
 
 | Bài | Khoảng đáp án | Phép thử cho `mid` | Giữ nửa nào |
 |---|---|---|---|
 | [[problems/koko-eating-bananas\|Koko Eating Bananas]] | tốc độ `[1, max(piles)]` | tổng ⌈p / mid⌉ `<= h`? | kịp: `hi = mid`; trễ: `lo = mid + 1` |
 | [[problems/time-based-key-value-store\|Time Based Key-Value Store]] | chỉ số `[0, len)` trong các mốc của một khóa | `ts[mid] > t`? | đúng: `hi = mid`; sai: `lo = mid + 1`; trả ô `lo − 1` |
 | [[problems/median-of-two-sorted-arrays\|Median of Two Sorted Arrays]] | số phần tử `i` lấy từ mảng ngắn, `[0, m]` | `a[i − 1] > b[j]`, với `j = (m + n + 1) / 2 − i`? | đúng: lấy quá nhiều từ `a`, `hi = i − 1`; `b[j − 1] > a[i]`: lấy quá ít, `lo = i + 1` |
+| [[problems/sqrtx\|Sqrt(x)]] | cạnh nguyên `[0, x]` | `mid <= floor(x / mid)`? | vừa: `lo = mid`; vượt: `hi = mid − 1`; làm tròn điểm giữa lên |
+| [[problems/capacity-to-ship-packages-within-d-days\|Capacity To Ship Packages Within D Days]] | tải `[max(weights), sum(weights)]` | xếp đầy từng ngày có kịp hạn? | kịp: `hi = mid`; trễ: `lo = mid + 1` |
+| [[problems/split-array-largest-sum\|Split Array Largest Sum]] | trần `[max(nums), sum(nums)]` | quét tham lam có dùng tối đa `k` đoạn? | đủ: `hi = mid`; quá nhiều: `lo = mid + 1` |
 
 **Time Based Key-Value Store** lưu nhiều giá trị cho một khóa, mỗi giá trị kèm mốc thời gian, và `get(key, t)` trả giá trị có mốc **lớn nhất không vượt** `t`. Đề hứa mốc của các lần `set` tăng dần, nên chỉ cần nối thêm vào cuối danh sách là danh sách vẫn sắp. `get` là một lần chia đôi: tìm mốc đầu tiên `> t` (cận trên, `bisect_right`), rồi lùi một ô. Lùi tới trước ô 0 nghĩa là chưa có giá trị nào lúc `t`: trả chuỗi rỗng. Dễ sai ở dấu: dùng cận dưới (`bisect_left`, mốc đầu tiên `>= t`) rồi lùi một ô thì bỏ mất giá trị ghi **đúng** lúc `t`. Java có sẵn `TreeMap.floorEntry(t)`, trả đúng mục cần tìm.
 
@@ -103,7 +106,7 @@ Chi phí là log₂(hi − lo) lần thử nhân chi phí một lần thử. Kok
 
 [TypeScript](../code/neetcode-binary-search-answer/answer-search-station.ts) · [Python](../code/neetcode-binary-search-answer/answer_search_station.py) · [Go](../code/neetcode-binary-search-answer/answer_search_station.go) · [Java](../code/neetcode-binary-search-answer/answer-search-station.java) · [JavaScript](../code/neetcode-binary-search-answer/answer-search-station.js)
 
-Mỗi file giải cả ba bài và tự chạy 14 ca: ba ví dụ Koko của đề cùng một đống 10⁹; chuỗi lệnh của đề Time Map cùng hai ca "trước mốc đầu tiên" và "khóa chưa có"; năm ca Median, gồm một mảng rỗng, hai mảng toàn 0 và hai mảng không xen nhau.
+Mỗi file giải ba bài đầu trong bảng và tự chạy 14 ca: ba ví dụ Koko của đề cùng một đống 10⁹; chuỗi lệnh của đề Time Map cùng hai ca "trước mốc đầu tiên" và "khóa chưa có"; năm ca Median, gồm một mảng rỗng, hai mảng toàn 0 và hai mảng không xen nhau.
 
 ```ts
 // 875: tốc độ nhỏ nhất ăn hết trong h giờ. "Tốc độ k có kịp không?" sai rồi đúng đúng một lần khi k tăng.

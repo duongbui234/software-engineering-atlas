@@ -1,6 +1,6 @@
 ---
 title: "Binary Search on the Answer: Koko Eating Bananas, Time Based Key-Value Store and Median of Two Sorted Arrays"
-description: "Station 2 of the NeetCode Search and Heaps line: with no array to search, you can still halve the range of possible answers as long as some yes/no question flips exactly once; the three problems apply that idea to a speed, to a timestamp, and to the cut position between two arrays."
+description: "Station 2 of the NeetCode Search and Heaps line: with no array to search, you can still halve the range of possible answers as long as some yes/no question flips exactly once; six problems apply that idea to speed, timestamps, cut positions, integer square roots, and block sum limits."
 date: 2026-11-23T22:30:00+07:00
 tags: [algorithms, neetcode, binary-search]
 type: learn
@@ -72,20 +72,23 @@ But the check's answers are ordered: if speed k is in time, so is k + 1. Along k
 
 Four questions, answered in this order:
 
-1. **Which range holds the answer?** Find a `lo` that surely does not exceed the answer and a `hi` that surely passes. Koko: `lo = 1`, `hi = max(piles)` (one hour per pile, and the problem promises `h >= n`).
+1. **Which range holds the answer?** Choose bounds that contain the answer. For a first-`true` search, the upper bound must pass. Koko: `lo = 1`, `hi = max(piles)` (one hour per pile, and the problem promises `h >= n`).
 2. **What is the check, and what does it cost?** Koko: the sum of ⌈p / k⌉ `<= h`, O(n).
 3. **Is the check monotonic?** Prove it in one sentence. Koko: for k' > k, no pile takes more hours. If you cannot prove it, halving still runs and returns **some** boundary, with no error at all.
 4. **First `true` or last `true`?** "Smallest value that works" is the first `true`: `hi = mid` when it passes. "Largest value that works" is the last `true` of `true…true false…false`: `lo = mid` when it passes, and `mid` must round **up** to avoid looping forever.
 
 The cost is log₂(hi − lo) checks times the cost of one check. Koko: O(n log max).
 
-### Three problems, three answer ranges
+### Six problems and their answer ranges
 
 | Problem | Answer range | Check for `mid` | Which half to keep |
 |---|---|---|---|
 | [[en/problems/koko-eating-bananas\|Koko Eating Bananas]] | speed `[1, max(piles)]` | sum of ⌈p / mid⌉ `<= h`? | in time: `hi = mid`; too slow: `lo = mid + 1` |
 | [[en/problems/time-based-key-value-store\|Time Based Key-Value Store]] | index `[0, len)` among one key's timestamps | `ts[mid] > t`? | true: `hi = mid`; false: `lo = mid + 1`; return cell `lo − 1` |
 | [[en/problems/median-of-two-sorted-arrays\|Median of Two Sorted Arrays]] | number `i` of elements taken from the shorter array, `[0, m]` | `a[i − 1] > b[j]`, with `j = (m + n + 1) / 2 − i`? | true: took too many from `a`, `hi = i − 1`; `b[j − 1] > a[i]`: took too few, `lo = i + 1` |
+| [[en/problems/sqrtx\|Sqrt(x)]] | integer side `[0, x]` | `mid <= floor(x / mid)`? | fits: `lo = mid`; too large: `hi = mid − 1`; round midpoint up |
+| [[en/problems/capacity-to-ship-packages-within-d-days\|Capacity To Ship Packages Within D Days]] | capacity `[max(weights), sum(weights)]` | does packing each day full meet the deadline? | in time: `hi = mid`; too slow: `lo = mid + 1` |
+| [[en/problems/split-array-largest-sum\|Split Array Largest Sum]] | limit `[max(nums), sum(nums)]` | does greedy use at most `k` blocks? | yes: `hi = mid`; too many: `lo = mid + 1` |
 
 **Time Based Key-Value Store** stores several values per key, each with a timestamp, and `get(key, t)` returns the value with the **largest timestamp not exceeding** `t`. The problem promises the timestamps of `set` calls are increasing, so appending to the end keeps the list sorted. `get` is one halving: find the first timestamp `> t` (the upper bound, `bisect_right`), then step back one cell. Stepping back before cell 0 means no value existed at `t`: return the empty string. The easy mistake is the comparison: using the lower bound (`bisect_left`, the first timestamp `>= t`) and stepping back one cell loses the value written **exactly** at `t`. Java has `TreeMap.floorEntry(t)`, which returns exactly the entry needed.
 
@@ -104,7 +107,7 @@ The cost is log₂(hi − lo) checks times the cost of one check. Koko: O(n log 
 
 [TypeScript](../code/neetcode-binary-search-answer/answer-search-station.ts) · [Python](../code/neetcode-binary-search-answer/answer_search_station.py) · [Go](../code/neetcode-binary-search-answer/answer_search_station.go) · [Java](../code/neetcode-binary-search-answer/answer-search-station.java) · [JavaScript](../code/neetcode-binary-search-answer/answer-search-station.js)
 
-Each file solves all three problems and runs 14 cases: the three Koko examples from the problem plus a single pile of 10⁹; the Time Map command sequence from the problem plus "before the first timestamp" and "unknown key"; five Median cases, including an empty array, two arrays of zeros and two non-overlapping arrays.
+Each file solves the first three problems in the table and runs 14 cases: the three Koko examples from the problem plus a single pile of 10⁹; the Time Map command sequence from the problem plus "before the first timestamp" and "unknown key"; five Median cases, including an empty array, two arrays of zeros and two non-overlapping arrays.
 
 ```ts
 // 875: the slowest speed that finishes within h hours. "Is speed k in time?" goes false then true exactly once as k grows.

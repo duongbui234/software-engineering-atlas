@@ -72,8 +72,11 @@ Follow an unused edge and save the temporary walk on a stack. If the top has no 
 
 | Problem | What changes |
 |---|---|
-| [[en/problems/min-cost-to-connect-all-points|LC-1584]] | Edge weight is Manhattan distance. Choose edges by weight. |
-| [[en/problems/reconstruct-itinerary|LC-0332]] | Each ticket is directed. Use them all and prefer smaller codes where feasible. |
+| [[en/problems/min-cost-to-connect-all-points\|LC-1584]] | Edge weight is Manhattan distance. Choose edges by weight. |
+| [[en/problems/reconstruct-itinerary\|LC-0332]] | Each ticket is directed. Use them all and prefer smaller codes where feasible. |
+| [[en/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree\|LC-1489]] | Asks for each edge's role when several minimum spanning trees share a cost. Rerun Kruskal with each edge skipped and forced. |
+
+LC-1489 uses [[en/concepts/kruskals-algorithm|Kruskal]] rather than Prim, because it reruns the whole algorithm with one edge banned or forced in first. An edge in every best tree is critical; an edge in only some of them is pseudo-critical. The station's shared code only solves the first two problems in the table.
 
 ## Runnable example
 

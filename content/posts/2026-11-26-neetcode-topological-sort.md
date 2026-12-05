@@ -24,7 +24,7 @@ sources:
 > - Ghi mỗi luật thành một mũi tên X → Y. Ta được một đồ thị có hướng. Xếp được khi và chỉ khi đồ thị **không có vòng**, tức là một [[concepts/directed-acyclic-graph|DAG]].
 > - Cách dễ hiểu nhất là thuật toán Kahn. Đếm xem mỗi việc còn chờ mấy việc khác (đó là [[concepts/in-degree|bậc vào]]). Việc nào chờ 0 thì làm trước, xong thì gạch nó khỏi danh sách chờ của các việc sau. Nếu cuối cùng làm được ít hơn n việc thì có vòng.
 > - Cách thứ hai là DFS tô ba màu: trắng là chưa đụng tới, xám là đang đi dở, đen là đã xong. Gặp lại một đỉnh **xám** nghĩa là có vòng. Gặp một đỉnh **đen** thì không sao. Đây là chỗ [[concepts/three-color-dfs|DFS ba màu]] khác DFS thường.
-> - Ba bài trong ga dùng chung một khuôn. 207 chỉ hỏi "xếp được không". 210 đòi chính cái hàng. 269 không cho sẵn luật, mình phải tự rút [[concepts/precedence-constraint|ràng buộc thứ tự]] từ một danh sách từ đã xếp.
+> - Ba bài đầu của ga dùng chung một khuôn. 207 chỉ hỏi "xếp được không". 210 đòi chính cái hàng. 269 không cho sẵn luật, mình phải tự rút [[concepts/precedence-constraint|ràng buộc thứ tự]] từ một danh sách từ đã xếp.
 
 > [!info] Bối cảnh
 > Đây là ga 3 của [[series/neetcode-grph|tuyến NeetCode: Đồ thị]]. Ở [[posts/2026-11-26-neetcode-graph-bfs|ga 2]], cạnh đi được cả hai chiều và câu hỏi là "đi tới được đâu". Ở ga này, cạnh có **hướng** và nghĩa là "trước–sau". Bạn chỉ cần biết mảng, vòng lặp và hàng đợi. Mọi thứ khác được dựng lại từ một ví dụ bảy món đồ.
@@ -201,15 +201,22 @@ Hai cách so với nhau:
 | Bẫy | quên chiều cạnh | đệ quy quá sâu trên chuỗi dài (Python mặc định khoảng 1 000 tầng) |
 | Thời gian | O(V + E) | O(V + E) |
 
-Ba trang bài đều trình bày cả hai cách. Khi cần tự viết nhanh, mình chọn Kahn: không có đệ quy, và cách phát hiện vòng chỉ là một phép so.
+Ba trang bài đầu đều trình bày cả hai cách. Khi cần tự viết nhanh, mình chọn Kahn: không có đệ quy, và cách phát hiện vòng chỉ là một phép so.
 
-### Ba bài, một khuôn
+### Tám bài trong ga
 
 | Bài | Điểm khác |
 |---|---|
 | [[problems/course-schedule\|LC-0207 · Course Schedule]] | Chỉ hỏi có/không. Chạy Kahn và so số môn lấy ra được với `numCourses`. Nhớ đảo cặp `[a, b]` thành cạnh `b → a`. |
 | [[problems/course-schedule-ii\|LC-0210 · Course Schedule II]] | Trả về chính thứ tự Kahn lấy ra. Có vòng thì trả mảng rỗng. Mọi thứ tự đúng đều được chấp nhận. |
 | [[problems/alien-dictionary\|LC-0269 · Alien Dictionary]] | Luật không cho sẵn. So từng **cặp từ kề nhau**, chữ khác nhau đầu tiên cho một cạnh. Đỉnh là các chữ có xuất hiện. Từ dài đứng trước chính phần đầu của nó (`abc` trước `ab`) thì danh sách vô lý, trả `""`. |
+| [[problems/verifying-an-alien-dictionary\|LC-0953 · Verifying an Alien Dictionary]] | Chiều ngược của 269: bảng chữ cho sẵn, chỉ cần kiểm. So từng cặp từ kề nhau tới chữ khác nhau đầu tiên bằng một bảng hạng 26 ô. Từ dài đứng trước chính phần đầu của nó là sai. Không cần dựng đồ thị. |
+| [[problems/find-the-town-judge\|LC-0997 · Find the Town Judge]] | Không xếp hàng, chỉ đếm. Thẩm phán là đỉnh có bậc vào n − 1 và [[concepts/out-degree\|bậc ra]] 0. Hai điều kiện gộp được thành một điểm: bậc vào − bậc ra = n − 1. |
+| [[problems/course-schedule-iv\|LC-1462 · Course Schedule IV]] | Hỏi nhiều cặp "u có phải học trước v không", với cạnh `a → b` ngược chiều 207. Tính trước quan hệ tới-được cho mọi cặp môn (bao đóng bắc cầu), chẳng hạn đi theo thứ tự topo và gộp tập môn đứng trước. Sau đó mỗi câu hỏi tra trong O(1). |
+| [[problems/minimum-height-trees\|LC-0310 · Minimum Height Trees]] | Cây vô hướng, không có chiều trước–sau. Bóc các lá (bậc 1) từng lớp, giống Kahn nhưng đếm bậc thay cho bậc vào. Một hoặc hai đỉnh còn lại cuối cùng là các gốc cho cây thấp nhất. |
+| [[problems/build-a-matrix-with-conditions\|LC-2392 · Build a Matrix With Conditions]] | Hai bộ luật độc lập, một cho hàng và một cho cột. Chạy Kahn hai lần; lần nào gặp vòng thì trả ma trận rỗng. Số x nằm ở hàng bằng vị trí của x trong thứ tự hàng và cột bằng vị trí của x trong thứ tự cột. |
+
+Hai bài 953 và 997 dùng nguyên liệu của ga mà không chạy Kahn. 953 kiểm từng [[concepts/precedence-constraint|ràng buộc thứ tự]] với một bảng chữ có sẵn theo [[concepts/lexicographic-order|thứ tự từ điển]], còn 997 chỉ đếm bậc. Ba bài còn lại chạy Kahn theo ba kiểu: gộp thông tin dọc thứ tự topo (1462), bóc lá trên cây vô hướng (310), và chạy hai lần độc lập (2392). Mỗi trang bài có bộ mã riêng.
 
 ### Alien Dictionary: tự rút luật từ danh sách đã xếp
 
@@ -242,7 +249,7 @@ Mấy điều mình phải nghĩ kỹ:
 
 ## Ví dụ chạy được
 
-Mỗi file giải cả ba bài bằng chung hàm `kahn`, kèm cách DFS ba màu cho 207 và 210, rồi tự kiểm 14 ca:
+Bộ mã dùng chung giải ba bài đầu trong bảng bằng chung hàm `kahn`, kèm cách DFS ba màu cho 207 và 210, rồi tự kiểm 14 ca:
 
 - ví dụ bảy món đồ, vòng ba môn, chuỗi 2 000 môn, ví dụ bốn từ, bẫy tiền tố;
 - 300 đồ thị ngẫu nhiên đối chiếu Kahn với DFS. Trong đó có 205 đồ thị có vòng. Mọi thứ tự trả về đều được kiểm là đúng luật;

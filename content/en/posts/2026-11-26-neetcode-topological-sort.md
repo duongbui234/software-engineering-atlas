@@ -25,7 +25,7 @@ sources:
 > - Write each rule as an arrow X → Y. That gives a directed graph. A line-up exists if and only if the graph has **no loop**, that is, it is a [[en/concepts/directed-acyclic-graph|DAG]].
 > - The easiest way to understand is Kahn's algorithm. Count how many other tasks each task still waits for (its [[en/concepts/in-degree|in-degree]]). Do a task that waits for nothing, then cross it off the waiting lists of the tasks after it. If you end up doing fewer than n tasks, there is a loop.
 > - The second way is DFS with three colours: white means not touched yet, gray means in progress, black means done. Meeting a **gray** vertex again means a loop. Meeting a **black** one is fine. That is where [[en/concepts/three-color-dfs|three-color DFS]] differs from a plain DFS.
-> - The three problems on this station share one template. 207 only asks "can it be lined up". 210 wants the line itself. 269 gives no rules, so you have to pull the [[en/concepts/precedence-constraint|precedence constraints]] out of a sorted word list yourself.
+> - The first three problems on this station share one template. 207 only asks "can it be lined up". 210 wants the line itself. 269 gives no rules, so you have to pull the [[en/concepts/precedence-constraint|precedence constraints]] out of a sorted word list yourself.
 
 > [!info] Context
 > This is station 3 on the [[en/series/neetcode-grph|NeetCode Graphs line]]. On [[en/posts/2026-11-26-neetcode-graph-bfs|station 2]], edges went both ways and the question was "where can I get to". On this station edges have a **direction** and mean "before–after". You only need arrays, loops and a queue. Everything else is rebuilt from an example with seven items of clothing.
@@ -202,15 +202,22 @@ The two ways side by side:
 | Trap | getting the edge direction wrong | recursion too deep on a long chain (Python stops at about 1,000 levels by default) |
 | Time | O(V + E) | O(V + E) |
 
-All three problem pages show both ways. When I need to write one quickly, I pick Kahn: no recursion, and the loop check is a single comparison.
+The first three problem pages all show both ways. When I need to write one quickly, I pick Kahn: no recursion, and the loop check is a single comparison.
 
-### Three problems, one template
+### Eight problems on this station
 
 | Problem | What changes |
 |---|---|
 | [[en/problems/course-schedule\|LC-0207 · Course Schedule]] | Yes/no only. Run Kahn and compare the number of courses taken out with `numCourses`. Remember to turn the pair `[a, b]` into the edge `b → a`. |
 | [[en/problems/course-schedule-ii\|LC-0210 · Course Schedule II]] | Return the order Kahn takes out. With a loop, return an empty array. Any correct order is accepted. |
 | [[en/problems/alien-dictionary\|LC-0269 · Alien Dictionary]] | The rules are not given. Compare each **pair of adjacent words**; the first differing letter gives one edge. Vertices are the letters that appear. A long word placed before its own prefix (`abc` before `ab`) makes the list impossible, so return `""`. |
+| [[en/problems/verifying-an-alien-dictionary\|LC-0953 · Verifying an Alien Dictionary]] | The reverse of 269: the alphabet is given, you only check. Compare each pair of adjacent words up to the first differing letter with a 26-slot rank table. A long word placed before its own prefix is wrong. No graph needed. |
+| [[en/problems/find-the-town-judge\|LC-0997 · Find the Town Judge]] | No ordering, just counting. The judge is the vertex with in-degree n − 1 and [[en/concepts/out-degree\|out-degree]] 0. The two conditions fold into one score: in-degree − out-degree = n − 1. |
+| [[en/problems/course-schedule-iv\|LC-1462 · Course Schedule IV]] | Many questions of the form "must u be taken before v?", with the edge `a → b` pointing the opposite way from 207. Precompute reachability for every pair of courses (the transitive closure), for example by walking the topological order and merging the sets of earlier courses. Each question is then an O(1) lookup. |
+| [[en/problems/minimum-height-trees\|LC-0310 · Minimum Height Trees]] | An undirected tree, with no before–after direction. Peel off the leaves (degree 1) layer by layer, like Kahn but counting degree instead of in-degree. The one or two vertices left at the end are the roots of the shortest trees. |
+| [[en/problems/build-a-matrix-with-conditions\|LC-2392 · Build a Matrix With Conditions]] | Two independent rule sets, one for rows and one for columns. Run Kahn twice; if either run hits a cycle, return an empty matrix. Number x goes in the row given by its position in the row order and the column given by its position in the column order. |
+
+953 and 997 use the station's ingredients without running Kahn. 953 checks each [[en/concepts/precedence-constraint|precedence constraint]] against a given alphabet in [[en/concepts/lexicographic-order|lexicographic order]], and 997 only counts degrees. The other three run Kahn in three ways: carrying information along the topological order (1462), peeling leaves on an undirected tree (310), and running twice independently (2392). Each problem page has its own code.
 
 ### Alien Dictionary: pulling the rules out of a sorted list
 
@@ -243,7 +250,7 @@ This is the idea of a [[en/concepts/precedence-constraint|precedence constraint]
 
 ## Runnable example
 
-Each file solves all three problems with the same `kahn` function, adds the three-color DFS for 207 and 210, and checks 14 cases:
+The shared code solves the first three problems in the table with the same `kahn` function, adds the three-color DFS for 207 and 210, and checks 14 cases:
 
 - the seven-item clothing example, the three-course loop, a chain of 2,000 courses, the four-word example, the prefix trap;
 - 300 random graphs checked Kahn against DFS. 205 of them have a loop. Every order returned is checked against every rule;

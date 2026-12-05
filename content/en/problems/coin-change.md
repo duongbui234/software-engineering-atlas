@@ -38,7 +38,7 @@ The cashier has a drawer for each denomination and a ledger with the fewest coin
 | Empty tray for amount zero | Base case `dp[0] = 0` |
 | Add a coin of value `c` | Candidate `dp[s − c] + 1` |
 | Pull from the same drawer repeatedly | Unbounded knapsack |
-| Fill ledger entries in increasing order | [[en/concepts/knapsack-update-order|DP update order]] |
+| Fill ledger entries in increasing order | [[en/concepts/knapsack-update-order\|DP update order]] |
 
 ```mermaid
 flowchart TB

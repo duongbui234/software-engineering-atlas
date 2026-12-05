@@ -21,7 +21,7 @@ sources:
 > - [[en/concepts/disjoint-set-union|Disjoint Set Union]] puts each vertex in exactly one group. `find` gets the representative, and `union` merges distinct groups.
 > - [[en/concepts/union-by-size|Union by Size]] attaches the smaller tree below the larger root. [[en/concepts/path-compression|Path Compression]] shortens paths to roots during lookup.
 > - A successful merge removes one component. A failed merge means the new edge would close a cycle.
-> - The same operation answers three questions about undirected graphs. DFS still fits a graph with all its edges available when a single traversal suffices.
+> - The same operation answers the first three questions about undirected graphs. The other three must choose their own vertices (accounts, primes) or carry an extra number on each parent pointer. DFS still fits a graph with all its edges available when a single traversal suffices.
 
 > [!info] Context
 > This is station 4 on [[en/series/neetcode-grph|the NeetCode Graphs line]]. In [[en/posts/2026-11-26-neetcode-graph-bfs|station 2]], I used adjacency lists to visit vertices. Here, two-way edges arrive one by one, and a compact data structure answers whether two vertices are connected already. You only need arrays, loops, and undirected edges.
@@ -75,13 +75,18 @@ Together, the optimizations take O(V) to initialize and O(E α(V)) amortized tim
 <figcaption><span><b>Figure 1.</b> After two merges, the third edge shares a root at both ends, so it closes the cycle.</span><a href="../diagrams/neetcode-union-find/edge-trace.en.html" target="_blank" rel="noopener">Open full screen</a></figcaption>
 </figure>
 
-### One template, three answers
+### One template, six problems
 
 | Problem | Distinct decision |
 |---|---|
 | [[en/problems/redundant-connection\|684. Redundant Connection]] | Read in order and return the first edge with matching roots. Vertex labels start at 1. |
 | [[en/problems/number-of-connected-components-in-an-undirected-graph\|323. Number of Connected Components]] | Start with n groups and decrement once after each successful merge. |
 | [[en/problems/graph-valid-tree\|261. Graph Valid Tree]] | Require exactly n−1 edges and all merges to succeed. One component remains. |
+| [[en/problems/accounts-merge\|721. Accounts Merge]] | Vertices are account indices. A registry maps `email → first account`; a repeated email triggers a merge. Group emails by `find`, then sort. |
+| [[en/problems/evaluate-division\|399. Evaluate Division]] | Each parent pointer carries the ratio `x / parent`. Path compression must multiply ratios along. Two variables with the same root divide their two ratios. |
+| [[en/problems/greatest-common-divisor-traversal\|2709. Greatest Common Divisor Traversal]] | Merge each index with the prime factors of its value, found with a smallest-prime-factor sieve. True when every index shares one group. A single element is always true; a value of 1 with n > 1 makes it false. |
+
+The last three problems don't hand you numbered vertices. Accounts Merge takes accounts as vertices and lets emails act as bridges. Evaluate Division stores an extra number on each parent pointer; see [[en/concepts/weighted-union-find|Weighted Union-Find]]. GCD Traversal adds the primes as extra vertices, so two indices that share a prime factor land in the same group on their own. Each problem has its own code on its page.
 
 To compare against retraversal, I ran a sample with a path of 1,000 vertices followed by an edge joining its ends. DFS made 500,500 cumulative vertex visits. DSU attempted 1,000 merges. One DFS traversal remains useful on a static graph when the adjacency lists are available or when I need an actual path. Ordinary DSU maintains a partition, so deleting an edge that can split a group is a different problem.
 
@@ -89,7 +94,7 @@ To compare against retraversal, I ran a sample with a path of 1,000 vertices fol
 
 [TypeScript](../code/neetcode-union-find/solve.ts) · [Python](../code/neetcode-union-find/solve.py) · [Go](../code/neetcode-union-find/solve.go) · [Java](../code/neetcode-union-find/solve.java) · [JavaScript](../code/neetcode-union-find/solve.js) · [PHP](../code/neetcode-union-find/solve.php) · [Rust](../code/neetcode-union-find/solve.rs)
 
-Each file runs all three problems independently and cross-checks DSU against DFS. The excerpt keeps the DSU code so the three call sites are easy to compare.
+Each file runs the first three problems in the table independently and cross-checks DSU against DFS. The excerpt keeps the DSU code so the three call sites are easy to compare.
 
 ```ts
 import assert from "node:assert/strict";

@@ -70,8 +70,8 @@ Manacher lưu bán kính mỗi tâm. Trong palindrome có biên phải xa nhất
 
 | Bài | Điểm khác |
 |---|---|
-| [[problems/longest-palindromic-substring|LC-0005]] | Giữ tâm của bán kính lớn nhất rồi cắt đúng một đoạn. |
-| [[problems/palindromic-substrings|LC-0647]] | Mỗi tâm góp `⌊(r+1)/2⌋` đoạn. Cộng qua tất cả các tâm. |
+| [[problems/longest-palindromic-substring\|LC-0005]] | Giữ tâm của bán kính lớn nhất rồi cắt đúng một đoạn. |
+| [[problems/palindromic-substrings\|LC-0647]] | Mỗi tâm góp `⌊(r+1)/2⌋` đoạn. Cộng qua tất cả các tâm. |
 
 ## Ví dụ chạy được
 

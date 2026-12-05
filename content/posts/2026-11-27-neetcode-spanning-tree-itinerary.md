@@ -71,8 +71,11 @@ Mỗi tọa độ trong bài neo có thể nối vào mọi điểm khác. Quét
 
 | Bài | Điểm khác |
 |---|---|
-| [[problems/min-cost-to-connect-all-points|LC-1584]] | Giá cạnh là khoảng cách Manhattan. Chọn cạnh theo trọng số. |
-| [[problems/reconstruct-itinerary|LC-0332]] | Mỗi vé là một cạnh có hướng. Dùng tất cả và ưu tiên mã nhỏ khi có thể. |
+| [[problems/min-cost-to-connect-all-points\|LC-1584]] | Giá cạnh là khoảng cách Manhattan. Chọn cạnh theo trọng số. |
+| [[problems/reconstruct-itinerary\|LC-0332]] | Mỗi vé là một cạnh có hướng. Dùng tất cả và ưu tiên mã nhỏ khi có thể. |
+| [[problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree\|LC-1489]] | Hỏi vai trò của từng cạnh khi có nhiều cây khung nhỏ nhất cùng giá. Chạy lại Kruskal khi bỏ và khi ép từng cạnh. |
+
+LC-1489 dùng [[concepts/kruskals-algorithm|Kruskal]] thay cho Prim, vì cần chạy lại cả thuật toán với một cạnh bị cấm hoặc bị ép trước. Cạnh có mặt trong mọi cây tốt nhất là critical, cạnh chỉ có mặt trong một vài cây là pseudo-critical. Bộ mã chung của ga chỉ giải hai bài đầu trong bảng.
 
 ## Ví dụ chạy được
 

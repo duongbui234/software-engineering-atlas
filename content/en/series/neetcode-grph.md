@@ -12,13 +12,13 @@ stations:
   - name: "Graph Traversal and BFS"
     concepts: [Adjacency List, Clone Map, Reverse Reachability, Implicit Graph, Bidirectional BFS]
   - name: "Topological Sort"
-    concepts: [Directed Acyclic Graph, Topological Sort, In-degree, Three-Color DFS, Precedence Constraint]
+    concepts: [Directed Acyclic Graph, Topological Sort, In-degree, Three-Color DFS, Precedence Constraint, Out-degree, Lexicographic Order, Transitive Closure, Tree Center]
   - name: "Union-Find"
-    concepts: ["Disjoint Set Union", "Path Compression", "Union by Size"]
+    concepts: ["Disjoint Set Union", "Path Compression", "Union by Size", "Weighted Union-Find", "Smallest Prime Factor Sieve"]
   - name: "Shortest Paths"
     concepts: ["Dijkstra", "Minimax Path", "Edge-Layer Relaxation"]
   - name: "Spanning Trees and Itineraries"
-    concepts: ["Minimum Spanning Tree", "Cut Property", "Eulerian Trail", "Hierholzer's Algorithm"]
+    concepts: ["Minimum Spanning Tree", "Cut Property", "Eulerian Trail", "Hierholzer's Algorithm", "Kruskal's Algorithm"]
 ---
 
 ## If you are just starting

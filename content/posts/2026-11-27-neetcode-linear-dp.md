@@ -78,12 +78,12 @@ Mỗi lời gọi chỉ đọc chỉ số bé hơn. Vét cạn gặp lại `f(2)
 
 | Bài | Điểm khác |
 |---|---|
-| [[problems/climbing-stairs|Climbing Stairs]] | Cộng số dãy theo bước cuối. |
-| [[problems/min-cost-climbing-stairs|Min Cost Climbing Stairs]] | Chọn chi phí nhỏ nhất, phí thuộc bậc vừa rời. |
-| [[problems/house-robber|House Robber]] | Bỏ nhà i hoặc lấy nhà i và bỏ nhà kề. |
-| [[problems/house-robber-ii|House Robber II]] | Nhà đầu và cuối kề nhau. Chạy hai khoảng nửa mở, mỗi khoảng bỏ một đầu. |
-| [[problems/decode-ways|Decode Ways]] | Chỉ cộng nhánh nếu chữ số đơn hoặc cặp cuối hợp lệ. |
-| [[problems/maximum-product-subarray|Maximum Product Subarray]] | Giữ hai cực trị kết thúc ở i. Nhân số âm có thể đảo thứ tự. |
+| [[problems/climbing-stairs\|Climbing Stairs]] | Cộng số dãy theo bước cuối. |
+| [[problems/min-cost-climbing-stairs\|Min Cost Climbing Stairs]] | Chọn chi phí nhỏ nhất, phí thuộc bậc vừa rời. |
+| [[problems/house-robber\|House Robber]] | Bỏ nhà i hoặc lấy nhà i và bỏ nhà kề. |
+| [[problems/house-robber-ii\|House Robber II]] | Nhà đầu và cuối kề nhau. Chạy hai khoảng nửa mở, mỗi khoảng bỏ một đầu. |
+| [[problems/decode-ways\|Decode Ways]] | Chỉ cộng nhánh nếu chữ số đơn hoặc cặp cuối hợp lệ. |
+| [[problems/maximum-product-subarray\|Maximum Product Subarray]] | Giữ hai cực trị kết thúc ở i. Nhân số âm có thể đảo thứ tự. |
 
 ## Ví dụ chạy được
 

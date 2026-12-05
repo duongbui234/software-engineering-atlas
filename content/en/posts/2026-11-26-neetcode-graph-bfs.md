@@ -22,7 +22,7 @@ sources:
 > [!tldr] Quick read
 > - A **graph** is a set of vertices joined by edges. I write it down as an [[en/concepts/adjacency-list|adjacency list]]: each vertex keeps a list of the vertices right next to it.
 > - The [[en/concepts/breadth-first-search|BFS]] template has only three parts: a queue, a visited log, and a function "give me the neighbors of x". Writing a vertex in the log as soon as it is queued means each vertex enters the queue exactly once, for a total cost of O(V + E).
-> - The four problems on this station keep the template and change one thing: the visited log doubles as a [[en/concepts/clone-map|clone map]] (133); start at the target and [[en/concepts/reverse-reachability|walk backward]] (417); start from the edge of the board (130); generate neighbors by a rule in an [[en/concepts/implicit-graph|implicit graph]] (127).
+> - The first four problems on this station keep the template and change one thing: the visited log doubles as a [[en/concepts/clone-map|clone map]] (133); start at the target and [[en/concepts/reverse-reachability|walk backward]] (417); start from the edge of the board (130); generate neighbors by a rule in an [[en/concepts/implicit-graph|implicit graph]] (127). [[en/problems/open-the-lock|Open the Lock]] (752) is one more implicit graph: 10,000 lock combinations, each with 8 neighbors.
 > - BFS gives the fewest steps on a graph where every edge has the same length. [[en/concepts/bidirectional-bfs|Bidirectional BFS]] gives the same answer, but in my measurement it took out only 102 words instead of 4,293.
 
 > [!info] Context
@@ -41,7 +41,7 @@ sources:
 
 Picture a small town. Each **house** is a vertex, and each **road** joining two houses is an edge. In front of every house stands a **signpost** listing the houses right next door. A messenger sets out from the post office. They carry a **log** and follow a **waiting line**: a house they are about to visit goes into the log and to the back of the line. So they visit every house one road away from the post office before any house two roads away.
 
-The four problems on this station are four different jobs in that same town:
+The problems on this station are different jobs in that same town:
 
 | Everyday life | Concept |
 |---|---|
@@ -53,6 +53,7 @@ The four problems on this station are four different jobs in that same town:
 | Finding the houses that drain into both rivers: stand on the riverbank and walk uphill | [[en/concepts/reverse-reachability\|walk backward from the target]] (Pacific Atlantic Water Flow) |
 | Filling in the inner courtyards that have no way out to the town gate | start from the edge (Surrounded Regions) |
 | A town with no map, only the rule "next door means a house number that differs in exactly one letter" | [[en/concepts/implicit-graph\|implicit graph]] (Word Ladder) |
+| Houses numbered 0000–9999, next door means one digit off by one notch, a few houses sealed off | an implicit graph with removed vertices (Open the Lock) |
 | Two messengers start from both ends and meet in the middle | [[en/concepts/bidirectional-bfs\|bidirectional BFS]] |
 
 The messenger repeats one loop:
@@ -71,7 +72,7 @@ flowchart TB
 
 I used to think BFS was a grid thing: try four directions and you are done. It turns out "try four directions" is just **one way to answer the question "who are x's neighbors?"**. On a grid, the answer comes from coordinates. In a network of nodes with pointers, the answer already sits in the node's `neighbors` list. For English words there is no list at all: two words are neighbors if they differ in exactly one letter, and I have to generate them myself.
 
-The rest of BFS does not change. If I pull the "neighbors" function out of the loop, all four problems on this station share one template. The real difficulty is that each problem asks a slightly different question, and the naive question often costs many times more:
+The rest of BFS does not change. If I pull the "neighbors" function out of the loop, every problem on this station shares one template. The real difficulty is that each problem asks a slightly different question, and the naive question often costs many times more:
 
 - Copying a graph that has a cycle, without a log, never stops copying.
 - Asking each cell "does water from here reach the ocean?" runs one traversal per cell.
@@ -241,7 +242,7 @@ There are three ways to generate neighbors:
 
 The measurement in the Runnable example uses 5,000 six-letter words (built at random from the five letters a–e), from `aaaaaa` to `eeeeee`: all three ways find a chain of 8 words. Comparing every pair takes out 4,234 words and needs about 474 ms; pattern buckets take out 4,293 words in about 14 ms; bidirectional BFS takes out only 102 words in about 2 ms. See [[en/problems/word-ladder|LC-0127]] for why bidirectional BFS must expand a full layer per round.
 
-### Four problems, one template
+### Five problems, one template
 
 | Problem | What changes |
 |---|---|
@@ -249,17 +250,19 @@ The measurement in the Runnable example uses 5,000 six-letter words (built at ra
 | [[en/problems/pacific-atlantic-water-flow\|LC-0417 · Pacific Atlantic Water Flow]] | Two multi-source BFS runs from the two edges, stepping onto cells that are not lower; take the cells in both logs. |
 | [[en/problems/surrounded-regions\|LC-0130 · Surrounded Regions]] | BFS from the `O` cells on the edge; an `O` that never gets logged flips. |
 | [[en/problems/word-ladder\|LC-0127 · Word Ladder]] | An implicit graph: generate neighbors with pattern buckets or by replacing each letter; fewest steps means it has to be BFS. |
+| [[en/problems/open-the-lock\|LC-0752 · Open the Lock]] | An implicit graph of 10⁴ combinations whose neighbors turn one wheel up or down; deadends are removed vertices, and `0000` must be checked before starting. |
 
 ### Cost
 
 - Shared template: O(V + E) time, O(V) memory for the log and the queue.
 - Clone Graph: O(V + E), plus O(V) for the clone map.
 - Pacific Atlantic and Surrounded Regions: an R × C grid has V = R·C and E ≤ 4·R·C, so O(R·C).
+- Open the Lock: 10⁴ vertices with 8 edges each, so O(10⁴ · 8) plus O(D) to read D deadends. Bidirectional BFS only pays off clearly when the target is close; at the farthest target the two sides cover nearly all 10,000 states.
 - Word Ladder with pattern buckets: N words of length L. Building the buckets costs O(N·L²) because each pattern is a string of length L. BFS reads every bucket of every word, for O(N·L²) plus the number of neighbor pairs.
 
 ## Runnable example
 
-Each file solves all four problems with the same `bfs` function and checks 14 cases. Besides the examples in this post, three cases are random: 200 height maps and 200 `X/O` boards checked against brute force, and 200 word pairs checked across the three ways of generating neighbors. Download [TypeScript](../code/neetcode-graph-bfs/graph-bfs.ts), [Python](../code/neetcode-graph-bfs/graph_bfs.py), [Go](../code/neetcode-graph-bfs/graph_bfs.go), [Java](../code/neetcode-graph-bfs/graph-bfs.java) or [JavaScript](../code/neetcode-graph-bfs/graph-bfs.js). Run them with `node graph-bfs.ts`, `python3 graph_bfs.py`, `go run graph_bfs.go`, `java graph-bfs.java` or `node graph-bfs.js`. Below is the solution part; the checks sit at the end of each file.
+Each file solves the first four problems in the table with the same `bfs` function and checks 14 cases; Open the Lock has its own code on its problem page. Besides the examples in this post, three cases are random: 200 height maps and 200 `X/O` boards checked against brute force, and 200 word pairs checked across the three ways of generating neighbors. Download [TypeScript](../code/neetcode-graph-bfs/graph-bfs.ts), [Python](../code/neetcode-graph-bfs/graph_bfs.py), [Go](../code/neetcode-graph-bfs/graph_bfs.go), [Java](../code/neetcode-graph-bfs/graph-bfs.java) or [JavaScript](../code/neetcode-graph-bfs/graph-bfs.js). Run them with `node graph-bfs.ts`, `python3 graph_bfs.py`, `go run graph_bfs.go`, `java graph-bfs.java` or `node graph-bfs.js`. Below is the solution part; the checks sit at the end of each file.
 
 ```ts
 // Station GRPH-02: one BFS template for four graph problems.

@@ -37,7 +37,7 @@ Người trực quầy có ngăn riêng cho mỗi mệnh giá và một sổ ghi
 | Khay trống cho khoản 0 | Cơ sở `dp[0] = 0` |
 | Đặt thêm đồng `c` lên khay | Ứng viên `dp[s − c] + 1` |
 | Dùng cùng một ngăn nhiều lần | Unbounded knapsack |
-| Ghi sổ theo tổng tăng trong một lượt | [[concepts/knapsack-update-order|Thứ tự cập nhật DP]] |
+| Ghi sổ theo tổng tăng trong một lượt | [[concepts/knapsack-update-order\|Thứ tự cập nhật DP]] |
 
 ```mermaid
 flowchart TB

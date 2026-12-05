@@ -164,7 +164,7 @@ Mỗi vòng giữ `groupPrev`, nút đứng ngay trước khúc (ban đầu là 
 
 Mỗi nút được đi qua hai lần (đếm, rồi lật): O(n) thời gian, O(1) bộ nhớ.
 
-### Sáu bài, sáu kỹ thuật
+### Bảy bài trong ga
 
 | Bài | Ghép với | Kỹ thuật của ga 1 dùng lại | Thời gian, bộ nhớ thêm |
 |---|---|---|---|
@@ -174,6 +174,9 @@ Mỗi nút được đi qua hai lần (đếm, rồi lật): O(n) thời gian, O
 | [[problems/find-the-duplicate-number\|Find the Duplicate Number]] | mảng làm con trỏ | chậm và nhanh | O(n), O(1) |
 | [[problems/merge-k-sorted-lists\|Merge k Sorted Lists]] | heap hoặc chia để trị | trộn hai danh sách | O(N log k), O(k) cho mảng các đầu danh sách |
 | [[problems/reverse-nodes-in-k-group\|Reverse Nodes in k-Group]] | đếm trước k bước | lật con trỏ, nút giả | O(n), O(1) |
+| [[problems/lfu-cache\|LFU Cache]] | hash map và một danh sách cho mỗi tần suất | nút giả (mỗi ngăn một nút) | O(1) mỗi thao tác, O(sức chứa) |
+
+LFU Cache mở rộng LRU Cache thêm một tiêu chí: key bị đẩy ra là key ít dùng nhất, hòa thì key lâu chưa dùng nhất. Mỗi tần suất có một danh sách hai chiều riêng, gọi là [[concepts/frequency-buckets|ngăn tần suất]], cộng một biến `minFreq` chỉ ngăn nhỏ nhất. Trang bài có bộ mã riêng và so cách này với cách quét toàn cache.
 
 ### Bên dưới năm ngôn ngữ
 

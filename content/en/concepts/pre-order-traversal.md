@@ -16,3 +16,5 @@ Without recursion, pre-order uses a [[en/concepts/stack|stack]]: pop a node, han
 Read more in [[en/posts/2026-11-25-neetcode-level-order|station 5: Level Order and Carried State]].
 
 Read more in [[en/posts/2026-11-26-neetcode-tree-reconstruction|station 6: Building and Serializing Trees]].
+
+Three ways to walk in this order (recursion, an explicit stack and [[en/concepts/morris-traversal|Morris]]) are in [[en/problems/binary-tree-preorder-traversal|Binary Tree Preorder Traversal]].

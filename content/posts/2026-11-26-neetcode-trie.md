@@ -90,10 +90,13 @@ Xây trie cần O(S) lượt xử lý ký tự, với S là tổng độ dài t�
 | [[problems/implement-trie-prefix-tree\|LC-0208 · Implement Trie]] | Đi theo một chuỗi ký tự và chọn điều kiện hết từ hoặc còn đường. |
 | [[problems/design-add-and-search-words-data-structure\|LC-0211 · Design Add and Search Words]] | Khi gặp dấu chấm, thử các con đang tồn tại và giữ vị trí trong mẫu. |
 | [[problems/word-search-ii\|LC-0212 · Word Search II]] | Dò đường trên bảng, mang nút trie và khôi phục ô đã dùng lúc quay lui. |
+| [[problems/extra-characters-in-a-string\|LC-2707 · Extra Characters in a String]] | Từ mỗi vị trí, đi trie để liệt kê các từ bắt đầu ở đó, rồi lấy min trong bảng quy hoạch động theo hậu tố. |
+
+Bài 2707 dùng trie như một máy liệt kê từ: thiếu cạnh thì dừng vòng thử điểm kết thúc, gặp dấu hết từ thì cập nhật đáp án rồi đi tiếp. Phần chọn từ nào giao cho quy hoạch động, giống [[problems/word-break|Word Break]] ở tuyến DP. Trang bài có bộ mã riêng.
 
 ## Ví dụ chạy được
 
-Năm bản kiểm tra cùng 13 ca. Các ca gồm tiền tố tồn tại nhưng chưa là từ, thêm từ ngắn khi từ dài đã có, mẫu có dấu chấm, từ nằm chéo và từ đòi dùng lại ô. Bản bảng chữ dùng các chữ thường ASCII, giữ từ ở nút cuối và sắp xếp kết quả để dễ kiểm thử.
+Bộ mã dùng chung giải ba bài đầu trong bảng. Năm bản kiểm tra cùng 13 ca. Các ca gồm tiền tố tồn tại nhưng chưa là từ, thêm từ ngắn khi từ dài đã có, mẫu có dấu chấm, từ nằm chéo và từ đòi dùng lại ô. Bản bảng chữ dùng các chữ thường ASCII, giữ từ ở nút cuối và sắp xếp kết quả để dễ kiểm thử.
 
 Tải [TypeScript](../code/neetcode-trie/trie-station.ts), [Python](../code/neetcode-trie/trie_station.py), [Go](../code/neetcode-trie/trie_station.go), [Java](../code/neetcode-trie/trie-station.java) hoặc [JavaScript](../code/neetcode-trie/trie-station.js). Chạy bằng `node trie-station.ts`, `python3 trie_station.py`, `go run trie_station.go`, `java trie-station.java` hoặc `node trie-station.js`.
 

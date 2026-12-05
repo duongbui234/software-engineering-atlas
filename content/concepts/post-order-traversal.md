@@ -15,3 +15,5 @@ Không đệ quy thì hậu thứ tự cần một [[concepts/stack|ngăn xếp]
 Đọc thêm trong bài [[posts/2026-11-25-neetcode-tree-recursion|ga 3: Đệ quy trên cây]].
 
 Đọc thêm trong bài [[posts/2026-11-26-neetcode-tree-reconstruction|ga 6: Dựng và mã hóa cây]].
+
+Ba cách duyệt theo thứ tự này (đệ quy, ngăn xếp tự quản lý và [[concepts/morris-traversal|Morris]]) có ở bài [[problems/binary-tree-postorder-traversal|Binary Tree Postorder Traversal]].

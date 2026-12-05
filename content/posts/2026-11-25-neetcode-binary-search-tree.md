@@ -17,14 +17,14 @@ sources:
 ---
 
 > [!tldr] Đọc nhanh
-> - Pattern: một [[concepts/binary-search-tree|cây nhị phân tìm kiếm]] (BST) giữ một luật ở **mọi** nút: **cả** cây con trái nhỏ hơn nút, **cả** cây con phải lớn hơn. Ba bài của ga là ba cách đọc luật đó.
+> - Pattern: một [[concepts/binary-search-tree|cây nhị phân tìm kiếm]] (BST) giữ một luật ở **mọi** nút: **cả** cây con trái nhỏ hơn nút, **cả** cây con phải lớn hơn. Ba bài đầu của ga là ba cách đọc luật đó, hai bài thêm sau là hai cách ghi vào cây mà vẫn giữ luật.
 > - **Mang khoảng xuống** (Validate Binary Search Tree, bài neo): mỗi nút nhận một khoảng mở (lo, hi) từ mọi tổ tiên, rẽ trái hạ cận trên, rẽ phải nâng cận dưới. Chỉ so nút với cha thì sai: trên 238 cây hỏng, cách đó nhận nhầm 66 cây. Xem [[concepts/bounds-propagation|Bounds Propagation]].
 > - **Đi một đường** (Lowest Common Ancestor of a Binary Search Tree): cả hai giá trị nhỏ hơn nút thì sang trái, cả hai lớn hơn thì sang phải, còn lại là đáp án. O(h): 0,34 µs mỗi truy vấn trên cây 10⁶ nút, so với 10,9 ms khi bỏ qua thứ tự và đi cả cây.
 > - **Trung thứ tự là dãy tăng** (Kth Smallest Element in a BST): [[concepts/in-order-traversal|duyệt trung thứ tự]] bằng ngăn xếp và dừng ở nút thứ k, O(h + k): k = 10 mất 0,4 µs, gom cả cây ra mảng mất 23 ms.
 > - Mọi chi phí ở đây là **O(h), không phải O(log n)**: cây lệch thì h = n. Đề cho tới 10⁵ nút, đủ để đệ quy vỡ ở Python.
 
 > [!info] Bối cảnh
-> Ga 4 **tuyến NeetCode: Cấu trúc liên kết**. [[posts/2026-11-25-neetcode-tree-recursion|Ga 3]] làm việc với cây nhị phân bất kỳ: muốn biết gì về cây thì hỏi cả hai cây con. Ga này thêm một luật về **thứ tự giá trị**, và luật đó cho phép bỏ hẳn nửa cây sau mỗi phép so, giống [[concepts/binary-search|tìm kiếm nhị phân]] trên mảng đã sắp. Ba bài đều mức Medium. Bạn chỉ cần biết cây nhị phân, chiều cao và đệ quy ở mức ga 3; mọi thứ khác được giải thích trong bài.
+> Ga 4 **tuyến NeetCode: Cấu trúc liên kết**. [[posts/2026-11-25-neetcode-tree-recursion|Ga 3]] làm việc với cây nhị phân bất kỳ: muốn biết gì về cây thì hỏi cả hai cây con. Ga này thêm một luật về **thứ tự giá trị**, và luật đó cho phép bỏ hẳn nửa cây sau mỗi phép so, giống [[concepts/binary-search|tìm kiếm nhị phân]] trên mảng đã sắp. Cả năm bài đều mức Medium. Bạn chỉ cần biết cây nhị phân, chiều cao và đệ quy ở mức ga 3; mọi thứ khác được giải thích trong bài.
 
 > [!abstract]- Từ điển nhanh cho bài này (bấm để mở)
 > - **Nút, gốc, lá, cây con, chiều cao, mảng theo tầng**: xem [[posts/2026-11-25-neetcode-tree-recursion|ga 3]] và [[concepts/binary-tree|Binary Tree]].
@@ -85,7 +85,7 @@ Lỗi ngược lại cũng tốn: coi BST như một cây nhị phân bất kỳ
 
 ### Luật áp lên cả cây con, và ba cách đọc nó
 
-Với mọi nút x của một BST: mọi giá trị trong cây con trái của x **nhỏ hơn** `x.val`, mọi giá trị trong cây con phải **lớn hơn** `x.val`. Ba bài của LeetCode đều dùng định nghĩa ngặt, không có giá trị trùng.
+Với mọi nút x của một BST: mọi giá trị trong cây con trái của x **nhỏ hơn** `x.val`, mọi giá trị trong cây con phải **lớn hơn** `x.val`. Các bài LeetCode của ga đều dùng định nghĩa ngặt, không có giá trị trùng.
 
 Từ luật đó ra ba hệ quả, mỗi hệ quả là một khuôn:
 
@@ -155,13 +155,17 @@ Chi phí là O(h + k): xuống tới nút nhỏ nhất mất h bước, mỗi gi
 
 Câu hỏi thêm của đề: nếu cây bị chèn, xóa liên tục và câu hỏi "nhỏ thứ k" đến thường xuyên? Lúc đó mỗi nút lưu thêm **kích thước cây con** của nó. Ở một nút, nếu cây con trái có L nút thì: k ≤ L đi trái; k = L + 1 là nút này; còn lại đi phải với k − L − 1. Mỗi truy vấn còn O(h), và chèn hay xóa chỉ cần cập nhật kích thước trên một đường. Trang bài giải kỹ cách này.
 
-### Ba bài, một luật
+### Năm bài, một luật
 
 | Bài | Điểm khác | Đọc thứ tự kiểu gì | Thời gian, bộ nhớ thêm |
 |---|---|---|---|
 | [[problems/lowest-common-ancestor-of-a-binary-search-tree\|Lowest Common Ancestor of a Binary Search Tree]] | hai giá trị đi chung tới chỗ tách nhau | đi một đường từ gốc | O(h), O(1) |
 | [[problems/validate-binary-search-tree\|Validate Binary Search Tree]] | không được tin cây đúng luật, phải kiểm | mang khoảng (lo, hi) xuống, hoặc trung thứ tự tăng ngặt | O(n), O(h) |
 | [[problems/kth-smallest-element-in-a-bst\|Kth Smallest Element in a BST]] | hỏi theo thứ hạng, không theo giá trị | trung thứ tự bằng ngăn xếp, dừng ở k | O(h + k), O(h) |
+| [[problems/insert-into-a-binary-search-tree\|Insert into a Binary Search Tree]] | ghi vào cây: tìm ô trống để gắn lá mới | đi một đường từ gốc | O(h), O(1) |
+| [[problems/delete-node-in-a-bst\|Delete Node in a BST]] | ghi vào cây: nút hai con cần một nút thế chỗ | đi một đường, rồi tìm nút kế tiếp trung thứ tự | O(h), O(1) |
+
+Hai bài sau là hai thao tác ghi. Chèn luôn gắn lá mới vào ô trống ở cuối đường tìm, nên không nút cũ nào phải dời. Xóa một nút hai con thì thay nó bằng [[concepts/in-order-successor|nút kế tiếp trung thứ tự]], nút nhỏ nhất của cây con phải, vì nút đó không có con trái. Cả hai vẫn là O(h), nên cây lệch làm chúng chậm như ba bài đọc. Hai trang bài có các bộ mã riêng.
 
 ### O(h) không phải O(log n)
 
@@ -186,7 +190,7 @@ Giới hạn đệ quy của từng ngôn ngữ đã đo ở [[posts/2026-11-25-
 
 [TypeScript](../code/neetcode-binary-search-tree/bst.ts) · [Python](../code/neetcode-binary-search-tree/bst.py) · [Go](../code/neetcode-binary-search-tree/bst.go) · [Java](../code/neetcode-binary-search-tree/bst.java) · [JavaScript](../code/neetcode-binary-search-tree/bst.js)
 
-Mỗi file giải cả ba bài và chạy 14 ca chung: bốn ca tổ tiên chung trên cây mẫu `[20, 10, 30, 5, 15, 25, 35, null, null, 12, 17]` (có ca một nút là tổ tiên của nút kia), các ca kiểm BST (nút sâu vi phạm tổ tiên, giá trị trùng, giá trị bằng đúng 2³¹ − 1 và −2³¹), các ca nhỏ thứ k (cây chỉ có nhánh trái, chỉ có nhánh phải). Ca thứ 13 sinh 300 BST ngẫu nhiên bằng mulberry32: so 230 với dãy đã sắp ở mọi k, so 235 với một bản tìm tổ tiên chung không dùng thứ tự, kiểm 98 trên cây gốc rồi trên cây đã bị sửa bừa một nút. Ca cuối chạy 98 và 230 trên chuỗi lệch 10⁵ nút. Sau phần kiểm, mỗi file in các phép đo ở trên.
+Bộ mã dùng chung giải ba bài đầu trong bảng và chạy 14 ca chung: bốn ca tổ tiên chung trên cây mẫu `[20, 10, 30, 5, 15, 25, 35, null, null, 12, 17]` (có ca một nút là tổ tiên của nút kia), các ca kiểm BST (nút sâu vi phạm tổ tiên, giá trị trùng, giá trị bằng đúng 2³¹ − 1 và −2³¹), các ca nhỏ thứ k (cây chỉ có nhánh trái, chỉ có nhánh phải). Ca thứ 13 sinh 300 BST ngẫu nhiên bằng mulberry32: so 230 với dãy đã sắp ở mọi k, so 235 với một bản tìm tổ tiên chung không dùng thứ tự, kiểm 98 trên cây gốc rồi trên cây đã bị sửa bừa một nút. Ca cuối chạy 98 và 230 trên chuỗi lệch 10⁵ nút. Sau phần kiểm, mỗi file in các phép đo ở trên.
 
 Bài neo, hai cách: mang khoảng xuống, và trung thứ tự tăng ngặt.
 

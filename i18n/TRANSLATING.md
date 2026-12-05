@@ -489,6 +489,15 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 | chuỗi tăng, chuỗi lệch phải | increasing chain, right chain |
 | đệ quy đuôi | tail recursion |
 | sợi nối, sợi chỉ (Morris) | thread (Morris) |
+| nút kế tiếp trung thứ tự | in-order successor |
+| nút đứng trước (trung thứ tự), nút liền trước | in-order predecessor |
+| cây soi gương | mirrored tree |
+| quy hoạch động trên cây | tree DP |
+| cặp (lấy, bỏ) | (take, skip) pair |
+| ngăn tần suất | frequency bucket |
+| cây tứ phân | quadtree |
+| góc phần tư | quadrant |
+| gộp từ dưới lên | bottom-up merge |
 | dừng sớm | early stop |
 | kích thước cây con | subtree size |
 | cây thống kê thứ tự | order-statistic tree |

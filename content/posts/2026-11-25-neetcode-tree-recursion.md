@@ -25,7 +25,7 @@ sources:
 > - **Cây lệch làm vỡ call stack**: Python dừng ở 997 nút, Node khoảng 14 000, Java khoảng 39 000, còn Go chạy được 10⁶ tầng. Xem [[concepts/recursion-depth-limit|Recursion Depth Limit]].
 
 > [!info] Bối cảnh
-> Ga 3 **tuyến NeetCode: Cấu trúc liên kết**, ga đầu tiên về cây. [[posts/2026-11-24-neetcode-linked-list|Ga 1]] và [[posts/2026-11-24-neetcode-advanced-linked-list|ga 2]] làm việc với nút có **một** con trỏ `next`; nút ở ga này có **hai** con trỏ, `left` và `right`. Sáu bài đều mức Easy và đều giải bằng cùng một khuôn đệ quy. Bạn không cần biết trước gì về cây hay đệ quy; cả hai được giải thích ngay trong bài.
+> Ga 3 **tuyến NeetCode: Cấu trúc liên kết**, ga đầu tiên về cây. [[posts/2026-11-24-neetcode-linked-list|Ga 1]] và [[posts/2026-11-24-neetcode-advanced-linked-list|ga 2]] làm việc với nút có **một** con trỏ `next`; nút ở ga này có **hai** con trỏ, `left` và `right`. Mười một bài của ga (chín Easy, hai Medium) đều giải bằng cùng một khuôn đệ quy. Bạn không cần biết trước gì về cây hay đệ quy; cả hai được giải thích ngay trong bài.
 
 > [!abstract]- Từ điển nhanh cho bài này (bấm để mở)
 > - **Nút, con trỏ, `null`**: xem [[posts/2026-11-24-neetcode-linked-list|ga 1]].
@@ -136,7 +136,7 @@ Hàm cần trả lên hai thông tin: chiều cao, và "bên dưới có chỗ n
 
 [[problems/maximum-depth-of-binary-tree|Maximum Depth of Binary Tree]] là khuôn ở dạng gọn nhất: thứ trả lên cha chính là đáp án, `1 + max(trái, phải)`. Đây cũng là bài dễ viết lại không đệ quy nhất: một ngăn xếp giữ cặp (nút, độ sâu), thứ tự lấy ra không quan trọng.
 
-### Sáu bài, một khuôn
+### Mười một bài trong ga
 
 | Bài | Điểm khác | Trả lên cha | Ghi kỷ lục | Thời gian, bộ nhớ thêm |
 |---|---|---|---|---|
@@ -146,10 +146,17 @@ Hàm cần trả lên hai thông tin: chiều cao, và "bên dưới có chỗ n
 | [[problems/balanced-binary-tree\|Balanced Binary Tree]] | phải báo lỗi lên trên và dừng sớm | chiều cao hoặc -1 | không | O(n), O(h) |
 | [[problems/same-tree\|Same Tree]] | đi song song hai cây | đúng hoặc sai | không | O(min(m, n)), O(h) |
 | [[problems/subtree-of-another-tree\|Subtree of Another Tree]] | thử mọi nút làm gốc, mỗi lần gọi Same Tree | đúng hoặc sai | không | O(m · n), O(h); băm cây O(m + n) |
+| [[problems/binary-tree-inorder-traversal\|Binary Tree Inorder Traversal]] | ghi nút giữa hai con; bản lặp đi trái hết mức rồi lấy ra | không trả, ghi vào danh sách | không | O(n), O(h); Morris O(1) |
+| [[problems/binary-tree-preorder-traversal\|Binary Tree Preorder Traversal]] | ghi nút trước hai con; ngăn xếp đẩy con phải trước | không trả, ghi vào danh sách | không | O(n), O(h); Morris O(1) |
+| [[problems/binary-tree-postorder-traversal\|Binary Tree Postorder Traversal]] | ghi nút sau hai con; bản lặp nhớ nút vừa ghi | không trả, ghi vào danh sách | không | O(n), O(h); Morris O(1) |
+| [[problems/house-robber-iii\|House Robber III]] | mỗi nút chọn lấy hoặc bỏ, cha cần cả hai đáp án | cặp (lấy, bỏ) | không | O(n), O(h) |
+| [[problems/delete-leaves-with-a-given-value\|Delete Leaves With a Given Value]] | xóa sau khi xử lý hai con, vì cha có thể vừa thành lá | gốc mới của cây con, có thể rỗng | không | O(n), O(h) |
+
+Ba bài duyệt hỏi đúng câu "thăm nút theo thứ tự nào", và cách bỏ đệ quy khi cây quá sâu: [[concepts/stack|ngăn xếp]] tự quản lý thay call stack, còn [[concepts/morris-traversal|Morris]] mượn tạm con trỏ rỗng của cây để không cần cả ngăn xếp. House Robber III và Delete Leaves dùng nguyên khuôn hậu thứ tự của ga: House Robber III trả hai số lên cha thay vì một, còn Delete Leaves trả về chính cây con đã sửa để cha gắn lại. Năm trang bài có các bộ mã riêng.
 
 ### Khi cây quá sâu: giới hạn đệ quy của từng ngôn ngữ
 
-Đệ quy dùng call stack sâu bằng chiều cao cây. Cây cân bằng 10⁶ nút chỉ cao khoảng 20; cây ngẫu nhiên 10⁶ nút trong file đo cao 25. Nhưng cây **lệch**, mỗi nút một con, cao đúng bằng số nút. Ràng buộc của sáu bài đi từ 100 nút (226, 100) tới 5 000 (110), 2 000 (572) và 10⁴ nút (104, 543): ba bài sau đủ lớn để một cây lệch vượt giới hạn mặc định của Python. Đo `maxDepth` đệ quy trên chuỗi lệch:
+Đệ quy dùng call stack sâu bằng chiều cao cây. Cây cân bằng 10⁶ nút chỉ cao khoảng 20; cây ngẫu nhiên 10⁶ nút trong file đo cao 25. Nhưng cây **lệch**, mỗi nút một con, cao đúng bằng số nút. Ràng buộc của sáu bài đầu đi từ 100 nút (226, 100) tới 5 000 (110), 2 000 (572) và 10⁴ nút (104, 543): ba bài sau đủ lớn để một cây lệch vượt giới hạn mặc định của Python. Đo `maxDepth` đệ quy trên chuỗi lệch:
 
 | Ngôn ngữ | Giới hạn mặc định | Đo được | Vượt thì |
 |---|---|---|---|
@@ -184,7 +191,7 @@ Phần chậm thêm đến từ bảng băm nút → chiều cao và các bộ `
 
 [TypeScript](../code/neetcode-tree-recursion/tree-recursion.ts) · [Python](../code/neetcode-tree-recursion/tree_recursion.py) · [Go](../code/neetcode-tree-recursion/tree_recursion.go) · [Java](../code/neetcode-tree-recursion/tree-recursion.java) · [JavaScript](../code/neetcode-tree-recursion/tree-recursion.js)
 
-Mỗi file dựng cây từ mảng theo tầng, giải cả sáu bài và chạy 16 ca chung: ví dụ kiểu đề cho mỗi bài, cây rỗng (226), cây chỉ có nhánh phải (104), đường dài nhất không qua gốc (543), gốc cân nhưng con lệch (110), cùng giá trị khác hình (100), khớp đầu nhưng thừa nút dưới (572). Ca thứ 15 sinh 300 cây ngẫu nhiên bằng mulberry32 và so mỗi lời giải với một bản chậm làm chuẩn: đường kính và độ cân bằng tính lại chiều cao ở mọi nút, độ sâu đệ quy so với bản lặp, lật hai lần phải ra cây cũ, và một cây con chép ra từ chính cây phải được tìm thấy. Ca cuối chạy bản lặp trên chuỗi lệch 100 000 nút. Sau phần kiểm, mỗi file in các phép đo ở trên.
+Bộ mã dùng chung dựng cây từ mảng theo tầng, giải sáu bài đầu trong bảng và chạy 16 ca chung: ví dụ kiểu đề cho mỗi bài, cây rỗng (226), cây chỉ có nhánh phải (104), đường dài nhất không qua gốc (543), gốc cân nhưng con lệch (110), cùng giá trị khác hình (100), khớp đầu nhưng thừa nút dưới (572). Ca thứ 15 sinh 300 cây ngẫu nhiên bằng mulberry32 và so mỗi lời giải với một bản chậm làm chuẩn: đường kính và độ cân bằng tính lại chiều cao ở mọi nút, độ sâu đệ quy so với bản lặp, lật hai lần phải ra cây cũ, và một cây con chép ra từ chính cây phải được tìm thấy. Ca cuối chạy bản lặp trên chuỗi lệch 100 000 nút. Sau phần kiểm, mỗi file in các phép đo ở trên.
 
 Ba bài một cây: Invert Binary Tree, Maximum Depth of Binary Tree, Diameter of Binary Tree.
 

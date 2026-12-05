@@ -18,14 +18,14 @@ sources:
 ---
 
 > [!tldr] Quick read
-> - Pattern: a [[en/concepts/binary-search-tree|binary search tree]] (BST) keeps one rule at **every** node: the **whole** left subtree is smaller than the node, the **whole** right subtree is larger. The station's three problems are three ways of reading that rule.
+> - Pattern: a [[en/concepts/binary-search-tree|binary search tree]] (BST) keeps one rule at **every** node: the **whole** left subtree is smaller than the node, the **whole** right subtree is larger. The station's first three problems are three ways of reading that rule, and the two added later are two ways of writing to the tree while keeping it.
 > - **Carry the range down** (Validate Binary Search Tree, the anchor problem): each node receives an open range (lo, hi) from all its ancestors; going left lowers the upper bound, going right raises the lower bound. Comparing a node only with its parent is wrong: out of 238 broken trees, that check accepts 66. See [[en/concepts/bounds-propagation|Bounds Propagation]].
 > - **Walk one path** (Lowest Common Ancestor of a Binary Search Tree): if both values are smaller than the node, go left; if both are larger, go right; otherwise this is the answer. O(h): 0.34 µs per query on a 10⁶-node tree, against 10.9 ms when you ignore the order and walk the whole tree.
 > - **In-order is a sorted sequence** (Kth Smallest Element in a BST): an [[en/concepts/in-order-traversal|in-order traversal]] with a stack that stops at the k-th node, O(h + k): k = 10 takes 0.4 µs, collecting the whole tree into an array takes 23 ms.
 > - Every cost here is **O(h), not O(log n)**: on a skewed tree, h = n. The problems allow up to 10⁵ nodes, enough to break recursion in Python.
 
 > [!info] Context
-> Station 4 of **the NeetCode Line: Linked Structures**. [[en/posts/2026-11-25-neetcode-tree-recursion|Station 3]] works with arbitrary binary trees: to learn anything about the tree, you ask both subtrees. This station adds a rule about the **order of values**, and that rule lets you discard half the tree after every comparison, just like [[en/concepts/binary-search|binary search]] on a sorted array. All three problems are Medium. You only need binary trees, height and recursion at the level of station 3; everything else is explained in the post.
+> Station 4 of **the NeetCode Line: Linked Structures**. [[en/posts/2026-11-25-neetcode-tree-recursion|Station 3]] works with arbitrary binary trees: to learn anything about the tree, you ask both subtrees. This station adds a rule about the **order of values**, and that rule lets you discard half the tree after every comparison, just like [[en/concepts/binary-search|binary search]] on a sorted array. All five problems are Medium. You only need binary trees, height and recursion at the level of station 3; everything else is explained in the post.
 
 > [!abstract]- Quick glossary for this post (click to open)
 > - **Node, root, leaf, subtree, height, level-order array**: see [[en/posts/2026-11-25-neetcode-tree-recursion|station 3]] and [[en/concepts/binary-tree|Binary Tree]].
@@ -86,7 +86,7 @@ The opposite mistake costs too: treating a BST like any binary tree and ignoring
 
 ### The rule applies to whole subtrees, and three ways to read it
 
-For every node x of a BST: every value in x's left subtree is **smaller** than `x.val`, and every value in its right subtree is **larger** than `x.val`. All three LeetCode problems use the strict definition, with no duplicate values.
+For every node x of a BST: every value in x's left subtree is **smaller** than `x.val`, and every value in its right subtree is **larger** than `x.val`. All the LeetCode problems of this station use the strict definition, with no duplicate values.
 
 Three consequences follow from that rule, and each one is a template:
 
@@ -156,13 +156,17 @@ The cost is O(h + k): reaching the smallest node takes h steps, and each value a
 
 The problem's follow-up: what if the tree is modified by inserts and deletes all the time and "k-th smallest" queries come often? Then each node also stores the **size of its subtree**. At a node whose left subtree has L nodes: if k ≤ L, go left; if k = L + 1, it is this node; otherwise go right with k − L − 1. Each query drops to O(h), and an insert or delete only has to update sizes along one path. The problem page works this out in detail.
 
-### Three problems, one rule
+### Five problems, one rule
 
 | Problem | What differs | How it reads the order | Time, extra memory |
 |---|---|---|---|
 | [[en/problems/lowest-common-ancestor-of-a-binary-search-tree\|Lowest Common Ancestor of a Binary Search Tree]] | two values walk together until they split | walk one path from the root | O(h), O(1) |
 | [[en/problems/validate-binary-search-tree\|Validate Binary Search Tree]] | you may not trust the tree to follow the rule; you must check it | carry the range (lo, hi) down, or check that in-order is strictly increasing | O(n), O(h) |
 | [[en/problems/kth-smallest-element-in-a-bst\|Kth Smallest Element in a BST]] | asks by rank, not by value | in-order with a stack, stop at k | O(h + k), O(h) |
+| [[en/problems/insert-into-a-binary-search-tree\|Insert into a Binary Search Tree]] | writes to the tree: find an empty slot for the new leaf | walk one path from the root | O(h), O(1) |
+| [[en/problems/delete-node-in-a-bst\|Delete Node in a BST]] | writes to the tree: a two-child node needs a replacement | walk one path, then find the in-order successor | O(h), O(1) |
+
+The last two problems are the two write operations. Insertion always attaches a new leaf to the empty slot at the end of the search path, so no old node moves. Deleting a two-child node replaces it with its [[en/concepts/in-order-successor|in-order successor]], the smallest node of the right subtree, because that node has no left child. Both stay O(h), so a skewed tree slows them down just like the three reading problems. The two problem pages have their own code.
 
 ### O(h), not O(log n)
 
@@ -189,7 +193,7 @@ Each language's recursion limit was measured at [[en/posts/2026-11-25-neetcode-t
 
 [TypeScript](../code/neetcode-binary-search-tree/bst.ts) · [Python](../code/neetcode-binary-search-tree/bst.py) · [Go](../code/neetcode-binary-search-tree/bst.go) · [Java](../code/neetcode-binary-search-tree/bst.java) · [JavaScript](../code/neetcode-binary-search-tree/bst.js)
 
-Each file solves all three problems and runs 14 shared cases: four common-ancestor cases on the sample tree `[20, 10, 30, 5, 15, 25, 35, null, null, 12, 17]` (including one where a node is an ancestor of the other), the BST-checking cases (a deep node violating an ancestor, duplicate values, a value exactly 2³¹ − 1 and −2³¹), and the k-th smallest cases (a tree with only a left branch, only a right branch). Case 13 generates 300 random BSTs with mulberry32: it compares 230 with the sorted sequence for every k, compares 235 with a common-ancestor search that ignores the order, and checks 98 on the original tree and then on the tree with one node changed at random. The last case runs 98 and 230 on a skewed 10⁵-node chain. After the checks, each file prints the measurements above.
+The shared code solves the first three problems in the table and runs 14 shared cases: four common-ancestor cases on the sample tree `[20, 10, 30, 5, 15, 25, 35, null, null, 12, 17]` (including one where a node is an ancestor of the other), the BST-checking cases (a deep node violating an ancestor, duplicate values, a value exactly 2³¹ − 1 and −2³¹), and the k-th smallest cases (a tree with only a left branch, only a right branch). Case 13 generates 300 random BSTs with mulberry32: it compares 230 with the sorted sequence for every k, compares 235 with a common-ancestor search that ignores the order, and checks 98 on the original tree and then on the tree with one node changed at random. The last case runs 98 and 230 on a skewed 10⁵-node chain. After the checks, each file prints the measurements above.
 
 The anchor problem, two ways: carrying the range down, and a strictly increasing in-order sequence.
 

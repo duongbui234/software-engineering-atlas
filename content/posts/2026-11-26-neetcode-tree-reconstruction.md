@@ -93,6 +93,9 @@ Tại mỗi nút, dùng `max(0, gain(con))` để có quyền bỏ nhánh làm g
 | [[problems/construct-binary-tree-from-preorder-and-inorder-traversal\|LC-0105 · Construct Binary Tree]] | Đọc gốc theo preorder và dùng vị trí trong inorder để chia hai lời gọi. |
 | [[problems/binary-tree-maximum-path-sum\|LC-0124 · Binary Tree Maximum Path Sum]] | Đi theo hậu thứ tự, trả một nhánh và thử ghép hai nhánh vào đáp án. |
 | [[problems/serialize-and-deserialize-binary-tree\|LC-0297 · Serialize and Deserialize Binary Tree]] | Dùng dấu con trống để mỗi lời gọi bộ đọc biết lúc nào cây con kết thúc. |
+| [[problems/construct-quad-tree\|LC-0427 · Construct Quad Tree]] | Dựng cây từ một lưới: mỗi lời gọi nhận một vùng vuông và chia nó cho bốn lời gọi con. |
+
+Construct Quad Tree vẫn tách ở gốc, nhưng gốc là một vùng vuông của lưới và mỗi nút trong có bốn con. Vùng cùng giá trị thành lá của [[concepts/quadtree|cây tứ phân]]. Kiểm vùng bằng tổng tiền tố 2D hoặc gộp bốn lá từ dưới lên cho thời gian O(n²). Trang bài có bộ mã riêng.
 
 ## Ví dụ chạy được
 

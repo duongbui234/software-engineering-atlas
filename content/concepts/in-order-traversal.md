@@ -15,3 +15,5 @@ Bản không đệ quy dùng một [[concepts/stack|ngăn xếp]]: đi trái h�
 Đọc thêm trong bài [[posts/2026-11-25-neetcode-binary-search-tree|ga 4: Cây nhị phân tìm kiếm]].
 
 Đọc thêm trong bài [[posts/2026-11-26-neetcode-tree-reconstruction|ga 6: Dựng và mã hóa cây]].
+
+Ba cách duyệt theo thứ tự này (đệ quy, ngăn xếp tự quản lý và [[concepts/morris-traversal|Morris]]) có ở bài [[problems/binary-tree-inorder-traversal|Binary Tree Inorder Traversal]].

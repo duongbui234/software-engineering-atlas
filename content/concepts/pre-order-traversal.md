@@ -15,3 +15,5 @@ Không đệ quy, tiền thứ tự dùng một [[concepts/stack|ngăn xếp]]: 
 Đọc thêm trong bài [[posts/2026-11-25-neetcode-level-order|ga 5: Duyệt theo tầng và mang trạng thái]].
 
 Đọc thêm trong bài [[posts/2026-11-26-neetcode-tree-reconstruction|ga 6: Dựng và mã hóa cây]].
+
+Ba cách duyệt theo thứ tự này (đệ quy, ngăn xếp tự quản lý và [[concepts/morris-traversal|Morris]]) có ở bài [[problems/binary-tree-preorder-traversal|Binary Tree Preorder Traversal]].

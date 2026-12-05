@@ -11,13 +11,13 @@ stations:
   - name: "Duyệt đồ thị và BFS"
     concepts: [Adjacency List, Clone Map, Reverse Reachability, Implicit Graph, Bidirectional BFS]
   - name: "Sắp xếp topo"
-    concepts: [Directed Acyclic Graph, Topological Sort, In-degree, Three-Color DFS, Precedence Constraint]
+    concepts: [Directed Acyclic Graph, Topological Sort, In-degree, Three-Color DFS, Precedence Constraint, Out-degree, Lexicographic Order, Transitive Closure, Tree Center]
   - name: "Union-Find"
-    concepts: ["Disjoint Set Union", "Path Compression", "Union by Size"]
+    concepts: ["Disjoint Set Union", "Path Compression", "Union by Size", "Weighted Union-Find", "Smallest Prime Factor Sieve"]
   - name: "Đường đi ngắn nhất"
     concepts: ["Dijkstra", "Đường đi minimax", "Relaxation theo lớp cạnh"]
   - name: "Cây khung và hành trình"
-    concepts: ["Minimum Spanning Tree", "Cut Property", "Eulerian Trail", "Hierholzer's Algorithm"]
+    concepts: ["Minimum Spanning Tree", "Cut Property", "Eulerian Trail", "Hierholzer's Algorithm", "Kruskal's Algorithm"]
 ---
 
 ## Nếu bạn mới bắt đầu

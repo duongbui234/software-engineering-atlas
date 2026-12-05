@@ -20,7 +20,7 @@ sources:
 > - [[concepts/disjoint-set-union|Disjoint Set Union]] đặt mỗi đỉnh vào đúng một nhóm. `find` tìm đại diện, `union` gộp hai nhóm khác nhau.
 > - [[concepts/union-by-size|Union by Size]] gắn cây nhỏ dưới gốc cây lớn. [[concepts/path-compression|Path Compression]] rút ngắn đường lên gốc khi tra.
 > - Gộp thành công làm giảm một thành phần. Gộp thất bại nói rằng cạnh mới sẽ khép vòng.
-> - Cùng một thao tác giải ba câu hỏi trên đồ thị vô hướng. DFS vẫn phù hợp khi đồ thị đã có đủ cạnh và mình chỉ cần duyệt một lần.
+> - Cùng một thao tác giải ba câu hỏi đầu trên đồ thị vô hướng. Ba bài sau phải tự chọn đỉnh (tài khoản, số nguyên tố) hoặc mang thêm một con số trên mỗi con trỏ cha. DFS vẫn phù hợp khi đồ thị đã có đủ cạnh và mình chỉ cần duyệt một lần.
 
 > [!info] Bối cảnh
 > Đây là ga 4 của [[series/neetcode-grph|tuyến NeetCode: Đồ thị]]. Ở [[posts/2026-11-26-neetcode-graph-bfs|ga 2]], mình đã dùng danh sách kề để đi tới các đỉnh. Ga này theo dõi đường hai chiều đến dần, với một cấu trúc gọn để trả lời hai đỉnh đã nối với nhau hay chưa. Bạn cần mảng, vòng lặp và khái niệm cạnh vô hướng.
@@ -74,13 +74,18 @@ Kết hợp hai tối ưu, việc khởi tạo tốn O(V) và một dãy E thao 
 <figcaption><span><b>Hình 1.</b> Sau hai lần gộp, hai đầu cạnh thứ ba có chung gốc, nên cạnh đó khép chu trình.</span><a href="../diagrams/neetcode-union-find/edge-trace.html" target="_blank" rel="noopener">Mở toàn màn hình</a></figcaption>
 </figure>
 
-### Cùng một khuôn, ba đáp án
+### Cùng một khuôn, sáu bài
 
 | Bài | Quyết định riêng |
 |---|---|
 | [[problems/redundant-connection\|684. Redundant Connection]] | Đọc đúng thứ tự và trả cạnh đầu tiên có hai đầu cùng gốc. Nhãn đỉnh bắt đầu từ 1. |
 | [[problems/number-of-connected-components-in-an-undirected-graph\|323. Number of Connected Components]] | Bắt đầu với n nhóm, mỗi gộp thành công giảm đếm một lần. |
 | [[problems/graph-valid-tree\|261. Graph Valid Tree]] | Có đúng n−1 cạnh và mọi lần gộp thành công. Lúc đó còn đúng một thành phần. |
+| [[problems/accounts-merge\|721. Accounts Merge]] | Đỉnh là chỉ số tài khoản. Sổ `email → tài khoản đầu tiên`; email gặp lại thì gộp. Gom email theo `find` rồi sắp xếp. |
+| [[problems/evaluate-division\|399. Evaluate Division]] | Mỗi con trỏ cha mang tỉ số `x / cha`. Nén đường phải nhân dồn tỉ số. Hai biến cùng gốc thì chia hai tỉ số. |
+| [[problems/greatest-common-divisor-traversal\|2709. Greatest Common Divisor Traversal]] | Gộp mỗi chỉ số với các thừa số nguyên tố của giá trị, tìm bằng sàng ước nguyên tố nhỏ nhất. Đúng khi mọi chỉ số chung một nhóm. Một phần tử thì luôn đúng; có giá trị 1 khi n > 1 thì sai. |
+
+Ba bài sau không cho sẵn các đỉnh đánh số. Accounts Merge lấy tài khoản làm đỉnh và để email làm cầu nối. Evaluate Division giữ thêm một con số trên mỗi con trỏ cha, xem [[concepts/weighted-union-find|Weighted Union-Find]]. GCD Traversal thêm các số nguyên tố làm đỉnh phụ, nên hai chỉ số có chung một thừa số nguyên tố tự rơi vào cùng nhóm. Mỗi bài có bộ mã riêng trên trang của nó.
 
 Để so với cách đọc lại, mình chạy mẫu 1.000 đỉnh thành một đường dài rồi nối hai đầu. DFS thăm đỉnh 500.500 lần cộng dồn; DSU thử gộp 1.000 lần. DFS một lần vẫn hữu ích cho đồ thị cố định khi danh sách kề đã sẵn hoặc cần lấy đường đi. DSU thông thường chỉ duy trì phân hoạch, nên việc xóa một cạnh có thể tách cụm là bài toán khác.
 
@@ -88,7 +93,7 @@ Kết hợp hai tối ưu, việc khởi tạo tốn O(V) và một dãy E thao 
 
 [TypeScript](../code/neetcode-union-find/solve.ts) · [Python](../code/neetcode-union-find/solve.py) · [Go](../code/neetcode-union-find/solve.go) · [Java](../code/neetcode-union-find/solve.java) · [JavaScript](../code/neetcode-union-find/solve.js) · [PHP](../code/neetcode-union-find/solve.php) · [Rust](../code/neetcode-union-find/solve.rs)
 
-Mỗi file đứng riêng, chạy cả ba bài bằng DSU và DFS để đối chiếu. Đoạn dưới giữ phần DSU để dễ đối chiếu cách gọi ở ba bài.
+Mỗi file đứng riêng, chạy ba bài đầu trong bảng bằng DSU và DFS để đối chiếu. Đoạn dưới giữ phần DSU để dễ đối chiếu cách gọi ở ba bài.
 
 ```ts
 import assert from "node:assert/strict";

@@ -71,8 +71,8 @@ Manacher stores one radius per center. Within the palindrome with the farthest r
 
 | Problem | What changes |
 |---|---|
-| [[en/problems/longest-palindromic-substring|LC-0005]] | Keep the center with the largest radius and slice one span. |
-| [[en/problems/palindromic-substrings|LC-0647]] | Each center contributes `⌊(r+1)/2⌋` spans. Sum over every center. |
+| [[en/problems/longest-palindromic-substring\|LC-0005]] | Keep the center with the largest radius and slice one span. |
+| [[en/problems/palindromic-substrings\|LC-0647]] | Each center contributes `⌊(r+1)/2⌋` spans. Sum over every center. |
 
 ## Runnable example
 

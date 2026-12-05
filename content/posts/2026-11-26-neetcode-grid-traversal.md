@@ -113,6 +113,9 @@ Với R hàng và C cột, quét toàn lưới tốn O(RC). Mỗi ô hợp lệ 
 | [[problems/max-area-of-island\|LC-0695 · Max Area of Island]] | Giữ số ô lớn nhất của một lượt tô. |
 | [[problems/rotting-oranges\|LC-0994 · Rotting Oranges]] | Lấy phút lớn nhất của cam tươi, kiểm tra ô còn kẹt. |
 | [[problems/walls-and-gates\|LC-0286 · Walls and Gates]] | Ghi riêng khoảng cách ngắn nhất của từng phòng tới cổng. |
+| [[problems/island-perimeter\|LC-0463 · Island Perimeter]] | Đếm cạnh giáp nước thay vì đếm ô: 4 cạnh mỗi ô đất, trừ 2 cho mỗi cặp ô kề nhau. |
+
+Island Perimeter không cần lượt tô nào: chu vi là một tổng trên từng ô, nên một lượt quét là đủ. Lượt tô chỉ cần khi phải đếm riêng một đảo, và khi đó DFS đệ quy trên đảo hình rắn chạm [[concepts/recursion-depth-limit|giới hạn độ sâu đệ quy]] của Python. Trang bài có bộ mã riêng; bộ mã chung bên dưới giải bốn bài đầu trong bảng.
 
 ## Ví dụ chạy được
 

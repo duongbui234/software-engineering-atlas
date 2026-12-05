@@ -79,12 +79,12 @@ Each call reads only smaller indices. Brute force visits `f(2)` both through `f(
 
 | Problem | What changes |
 |---|---|
-| [[en/problems/climbing-stairs|Climbing Stairs]] | Add counts grouped by the last move. |
-| [[en/problems/min-cost-climbing-stairs|Min Cost Climbing Stairs]] | Minimize cost and charge for the departure stair. |
-| [[en/problems/house-robber|House Robber]] | Skip house i, or take it and skip its neighbor. |
-| [[en/problems/house-robber-ii|House Robber II]] | The endpoints are neighbors. Run two half-open ranges, each excluding an endpoint. |
-| [[en/problems/decode-ways|Decode Ways]] | Include a branch only when the last digit or pair is valid. |
-| [[en/problems/maximum-product-subarray|Maximum Product Subarray]] | Keep both extrema ending at i. Multiplication by a negative can reverse their order. |
+| [[en/problems/climbing-stairs\|Climbing Stairs]] | Add counts grouped by the last move. |
+| [[en/problems/min-cost-climbing-stairs\|Min Cost Climbing Stairs]] | Minimize cost and charge for the departure stair. |
+| [[en/problems/house-robber\|House Robber]] | Skip house i, or take it and skip its neighbor. |
+| [[en/problems/house-robber-ii\|House Robber II]] | The endpoints are neighbors. Run two half-open ranges, each excluding an endpoint. |
+| [[en/problems/decode-ways\|Decode Ways]] | Include a branch only when the last digit or pair is valid. |
+| [[en/problems/maximum-product-subarray\|Maximum Product Subarray]] | Keep both extrema ending at i. Multiplication by a negative can reverse their order. |
 
 ## Runnable example
 

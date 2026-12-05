@@ -79,8 +79,8 @@ Với `[4,8,1,6,9,2]`, mảng đuôi cuối là `[1,2,9]`, nhưng giá trị 2 �
 
 | Bài | Điểm khác |
 |---|---|
-| [[problems/word-break|Word Break]] | Một cờ cho mỗi mốc vì mọi đường tới cùng mốc có chung phần tiếp theo. |
-| [[problems/longest-increasing-subsequence|Longest Increasing Subsequence]] | Khi cùng độ dài, giữ đuôi nhỏ nhất vì nó nối được với ít nhất mọi số mà đuôi lớn có thể nối. |
+| [[problems/word-break\|Word Break]] | Một cờ cho mỗi mốc vì mọi đường tới cùng mốc có chung phần tiếp theo. |
+| [[problems/longest-increasing-subsequence\|Longest Increasing Subsequence]] | Khi cùng độ dài, giữ đuôi nhỏ nhất vì nó nối được với ít nhất mọi số mà đuôi lớn có thể nối. |
 
 ## Ví dụ chạy được
 

@@ -80,8 +80,8 @@ For `[4,8,1,6,9,2]`, the final tail array is `[1,2,9]`, but 2 occurs after 9. Ea
 
 | Problem | What changes |
 |---|---|
-| [[en/problems/word-break|Word Break]] | Keep one flag per boundary because every path to it has the same remaining choices. |
-| [[en/problems/longest-increasing-subsequence|Longest Increasing Subsequence]] | For a fixed length, preserve the smallest tail because it allows every extension a larger tail allows. |
+| [[en/problems/word-break\|Word Break]] | Keep one flag per boundary because every path to it has the same remaining choices. |
+| [[en/problems/longest-increasing-subsequence\|Longest Increasing Subsequence]] | For a fixed length, preserve the smallest tail because it allows every extension a larger tail allows. |
 
 ## Runnable example
 

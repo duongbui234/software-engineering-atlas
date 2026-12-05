@@ -101,11 +101,11 @@ Cái giá là mất bảng. Muốn in ra dãy chung hoặc dãy phép sửa, mì
 
 | Bài | Điểm khác |
 |---|---|
-| [[problems/unique-paths|Unique Paths]] | Lưới m×n, không có chuỗi. Viền toàn 1, mỗi ô bằng ô trên cộng ô trái. |
-| [[problems/longest-common-subsequence|Longest Common Subsequence]] | Bài neo. Khớp thì ô chéo + 1, lệch thì `max(trên, trái)`, viền 0. |
-| [[problems/interleaving-string|Interleaving String]] | Ô là đúng/sai: `s3[:i+j]` có trộn được từ `s1[:i]` và `s2[:j]` không. Ô trên dùng `s1[i-1]`, ô trái dùng `s2[j-1]`, cả hai phải bằng `s3[i+j-1]`, gộp bằng OR. Phải kiểm tra tổng độ dài trước. |
-| [[problems/distinct-subsequences|Distinct Subsequences]] | Đếm số cách `t[:j]` xuất hiện là dãy con của `s[:i]`. Luôn có ô trên (bỏ `s[i-1]`), cộng thêm ô chéo khi `s[i-1] == t[j-1]`. Cột 0 bằng 1, hàng 0 từ cột 1 bằng 0. |
-| [[problems/edit-distance|Edit Distance]] | Số phép sửa ít nhất. Khớp thì lấy ô chéo, không tốn gì. Lệch thì 1 + min của chéo (thay), trên (xóa), trái (chèn). Hàng 0 là j, cột 0 là i. |
+| [[problems/unique-paths\|Unique Paths]] | Lưới m×n, không có chuỗi. Viền toàn 1, mỗi ô bằng ô trên cộng ô trái. |
+| [[problems/longest-common-subsequence\|Longest Common Subsequence]] | Bài neo. Khớp thì ô chéo + 1, lệch thì `max(trên, trái)`, viền 0. |
+| [[problems/interleaving-string\|Interleaving String]] | Ô là đúng/sai: `s3[:i+j]` có trộn được từ `s1[:i]` và `s2[:j]` không. Ô trên dùng `s1[i-1]`, ô trái dùng `s2[j-1]`, cả hai phải bằng `s3[i+j-1]`, gộp bằng OR. Phải kiểm tra tổng độ dài trước. |
+| [[problems/distinct-subsequences\|Distinct Subsequences]] | Đếm số cách `t[:j]` xuất hiện là dãy con của `s[:i]`. Luôn có ô trên (bỏ `s[i-1]`), cộng thêm ô chéo khi `s[i-1] == t[j-1]`. Cột 0 bằng 1, hàng 0 từ cột 1 bằng 0. |
+| [[problems/edit-distance\|Edit Distance]] | Số phép sửa ít nhất. Khớp thì lấy ô chéo, không tốn gì. Lệch thì 1 + min của chéo (thay), trên (xóa), trái (chèn). Hàng 0 là j, cột 0 là i. |
 
 ## Ví dụ chạy được
 

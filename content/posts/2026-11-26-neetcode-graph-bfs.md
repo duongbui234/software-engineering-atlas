@@ -21,7 +21,7 @@ sources:
 > [!tldr] Đọc nhanh
 > - Một **đồ thị** là các đỉnh nối nhau bằng cạnh. Mình ghi nó thành [[concepts/adjacency-list|danh sách kề]]: mỗi đỉnh giữ danh sách các đỉnh sát bên.
 > - Khuôn [[concepts/breadth-first-search|BFS]] chỉ có ba món: một hàng đợi, một sổ đã thăm, và một hàm "cho tôi hàng xóm của x". Ghi sổ ngay lúc xếp hàng thì mỗi đỉnh vào hàng đúng một lần, tổng chi phí O(V + E).
-> - Bốn bài của ga này giữ nguyên khuôn, chỉ đổi một chỗ: sổ đã thăm kiêm luôn [[concepts/clone-map|bảng bản sao]] (133); xuất phát từ đích rồi [[concepts/reverse-reachability|đi ngược]] (417); xuất phát từ mép bảng (130); hàng xóm được sinh theo luật trong một [[concepts/implicit-graph|đồ thị ẩn]] (127).
+> - Bốn bài đầu của ga giữ nguyên khuôn, chỉ đổi một chỗ: sổ đã thăm kiêm luôn [[concepts/clone-map|bảng bản sao]] (133); xuất phát từ đích rồi [[concepts/reverse-reachability|đi ngược]] (417); xuất phát từ mép bảng (130); hàng xóm được sinh theo luật trong một [[concepts/implicit-graph|đồ thị ẩn]] (127). [[problems/open-the-lock|Open the Lock]] (752) là thêm một đồ thị ẩn: 10 000 tổ hợp khóa, mỗi tổ hợp 8 hàng xóm.
 > - BFS cho số bước ít nhất trên đồ thị mà mọi cạnh dài như nhau. [[concepts/bidirectional-bfs|BFS hai đầu]] cho cùng đáp án nhưng ở phép đo của mình chỉ lấy ra 102 từ thay vì 4 293.
 
 > [!info] Bối cảnh
@@ -40,7 +40,7 @@ sources:
 
 Hình dung một thị trấn nhỏ. Mỗi **nhà** là một đỉnh, mỗi **con đường** nối hai nhà là một cạnh. Trước cửa mỗi nhà có một **bảng chỉ đường** ghi tên các nhà sát bên. Một người đưa tin xuất phát từ bưu điện. Họ cầm một **sổ** và đi theo một **hàng chờ**: nhà nào sắp ghé thì ghi vào sổ rồi xếp cuối hàng. Vì vậy họ ghé hết các nhà cách bưu điện một đoạn đường, rồi mới tới các nhà cách hai đoạn.
 
-Bốn bài trong ga này là bốn việc khác nhau trong cùng thị trấn ấy:
+Các bài trong ga này là những việc khác nhau trong cùng thị trấn ấy:
 
 | Đời thường | Khái niệm |
 |---|---|
@@ -52,6 +52,7 @@ Bốn bài trong ga này là bốn việc khác nhau trong cùng thị trấn �
 | Tìm nhà thoát nước ra được cả hai con sông: đứng ở bờ sông, đi ngược lên dốc | [[concepts/reverse-reachability\|đi ngược từ đích]] (Pacific Atlantic Water Flow) |
 | Lấp những sân trong không thông ra cổng thành | đi từ mép vào (Surrounded Regions) |
 | Thị trấn không có bản đồ, chỉ có luật "nhà kề là nhà có biển số khác đúng một chữ" | [[concepts/implicit-graph\|đồ thị ẩn]] (Word Ladder) |
+| Nhà đánh số 0000–9999, nhà kề lệch một nấc ở một chữ số, vài nhà bị phong tỏa | đồ thị ẩn có đỉnh bị loại (Open the Lock) |
 | Hai người đưa tin đi từ hai đầu, gặp nhau ở giữa | [[concepts/bidirectional-bfs\|BFS hai đầu]] |
 
 Người đưa tin chỉ làm đi làm lại một vòng:
@@ -70,7 +71,7 @@ flowchart TB
 
 Mình từng nghĩ BFS là thứ của lưới ô vuông: cứ thử bốn hướng là xong. Hóa ra phần "thử bốn hướng" chỉ là **một cách trả lời câu hỏi "hàng xóm của x là ai"**. Trên lưới, câu trả lời tính được từ tọa độ. Trong một mạng nút có con trỏ, câu trả lời nằm sẵn trong danh sách `neighbors` của nút. Với các từ tiếng Anh, chẳng có danh sách nào cả: hai từ là hàng xóm nếu khác nhau đúng một chữ, và mình phải tự sinh ra chúng.
 
-Phần còn lại của BFS không đổi. Nếu mình tách được hàm "hàng xóm" ra khỏi vòng lặp, cả bốn bài trong ga này dùng chung một khuôn. Khó khăn thật sự nằm ở chỗ mỗi bài hỏi một câu hơi khác, và câu hỏi ngây thơ thường tốn gấp nhiều lần:
+Phần còn lại của BFS không đổi. Nếu mình tách được hàm "hàng xóm" ra khỏi vòng lặp, mọi bài trong ga này dùng chung một khuôn. Khó khăn thật sự nằm ở chỗ mỗi bài hỏi một câu hơi khác, và câu hỏi ngây thơ thường tốn gấp nhiều lần:
 
 - Sao chép một đồ thị có vòng mà không có sổ thì sao chép mãi không dừng.
 - Hỏi từng ô "nước từ đây có ra biển không" là chạy một lượt duyệt cho mỗi ô.
@@ -240,7 +241,7 @@ Có ba cách sinh hàng xóm:
 
 Phép đo trên 5 000 từ sáu chữ (dựng ngẫu nhiên từ năm chữ a–e), từ `aaaaaa` tới `eeeeee`, ở phần Ví dụ chạy được: cả ba cùng ra chuỗi 8 từ. So từng cặp lấy ra 4 234 từ và mất khoảng 474 ms; xô theo mẫu lấy ra 4 293 từ và mất khoảng 14 ms; BFS hai đầu chỉ lấy ra 102 từ và mất khoảng 2 ms. Xem [[problems/word-ladder|LC-0127]] để biết vì sao BFS hai đầu phải mở rộng trọn một lớp mỗi vòng.
 
-### Bốn bài, một khuôn
+### Năm bài, một khuôn
 
 | Bài | Điểm khác |
 |---|---|
@@ -248,17 +249,19 @@ Phép đo trên 5 000 từ sáu chữ (dựng ngẫu nhiên từ năm chữ a–
 | [[problems/pacific-atlantic-water-flow\|LC-0417 · Pacific Atlantic Water Flow]] | Hai lượt BFS đa nguồn từ hai mép, bước sang ô không thấp hơn; lấy giao hai sổ. |
 | [[problems/surrounded-regions\|LC-0130 · Surrounded Regions]] | BFS từ các ô `O` ở mép; ô `O` không được ghi sổ thì lật. |
 | [[problems/word-ladder\|LC-0127 · Word Ladder]] | Đồ thị ẩn: sinh hàng xóm bằng xô mẫu hoặc thay từng chữ; cần số bước ít nhất nên phải là BFS. |
+| [[problems/open-the-lock\|LC-0752 · Open the Lock]] | Đồ thị ẩn 10⁴ tổ hợp, hàng xóm là xoay một vòng lên hoặc xuống; ô chết là đỉnh bị loại, kiểm tra `0000` trước khi bắt đầu. |
 
 ### Chi phí
 
 - Khuôn chung: O(V + E) thời gian, O(V) bộ nhớ cho sổ và hàng.
 - Clone Graph: O(V + E), cộng O(V) cho bảng bản sao.
 - Pacific Atlantic và Surrounded Regions: lưới R × C có V = R·C và E ≤ 4·R·C, nên O(R·C).
+- Open the Lock: 10⁴ đỉnh, mỗi đỉnh 8 cạnh, nên O(10⁴ · 8) cộng O(D) để đọc D ô chết. BFS hai đầu chỉ lợi rõ khi đích gần; ở đích xa nhất hai phía phủ gần hết 10 000 trạng thái.
 - Word Ladder với xô mẫu: N từ dài L. Dựng xô tốn O(N·L²) vì mỗi mẫu là một chuỗi dài L. BFS đọc mỗi xô của mỗi từ, tổng cộng O(N·L²) cộng số cặp hàng xóm.
 
 ## Ví dụ chạy được
 
-Mỗi file giải cả bốn bài bằng chung hàm `bfs` và tự kiểm 14 ca. Ngoài các ví dụ trong bài, có ba ca ngẫu nhiên: 200 lưới độ cao và 200 bảng `X/O` đối chiếu với cách vét cạn, cùng 200 cặp từ đối chiếu ba cách sinh hàng xóm. Tải [TypeScript](../code/neetcode-graph-bfs/graph-bfs.ts), [Python](../code/neetcode-graph-bfs/graph_bfs.py), [Go](../code/neetcode-graph-bfs/graph_bfs.go), [Java](../code/neetcode-graph-bfs/graph-bfs.java) hoặc [JavaScript](../code/neetcode-graph-bfs/graph-bfs.js). Chạy với `node graph-bfs.ts`, `python3 graph_bfs.py`, `go run graph_bfs.go`, `java graph-bfs.java` hoặc `node graph-bfs.js`. Dưới đây là phần lời giải; phần kiểm tra nằm cuối mỗi file.
+Mỗi file giải bốn bài đầu trong bảng bằng chung hàm `bfs` và tự kiểm 14 ca; Open the Lock có bộ mã riêng trên trang bài. Ngoài các ví dụ trong bài, có ba ca ngẫu nhiên: 200 lưới độ cao và 200 bảng `X/O` đối chiếu với cách vét cạn, cùng 200 cặp từ đối chiếu ba cách sinh hàng xóm. Tải [TypeScript](../code/neetcode-graph-bfs/graph-bfs.ts), [Python](../code/neetcode-graph-bfs/graph_bfs.py), [Go](../code/neetcode-graph-bfs/graph_bfs.go), [Java](../code/neetcode-graph-bfs/graph-bfs.java) hoặc [JavaScript](../code/neetcode-graph-bfs/graph-bfs.js). Chạy với `node graph-bfs.ts`, `python3 graph_bfs.py`, `go run graph_bfs.go`, `java graph-bfs.java` hoặc `node graph-bfs.js`. Dưới đây là phần lời giải; phần kiểm tra nằm cuối mỗi file.
 
 ```ts
 // Ga GRPH-02: một khuôn BFS cho bốn bài đồ thị.

@@ -78,10 +78,10 @@ With coins `[2,3]` and target 5, there is one combination. Processing all uses o
 
 | Problem | What changes |
 |---|---|
-| [[en/problems/coin-change|Coin Change]] | Minimize the number of coins. Reuse each type and combine with min. |
-| [[en/problems/partition-equal-subset-sum|Partition Equal Subset Sum]] | Seek exactly half the total. Each position is used once and OR combines candidates. |
-| [[en/problems/coin-change-ii|Coin Change II]] | Count combinations. Denominations outside and ascending sums inside. |
-| [[en/problems/target-sum|Target Sum]] | Convert signs to a choice of positions. Sweep down and add counts. |
+| [[en/problems/coin-change\|Coin Change]] | Minimize the number of coins. Reuse each type and combine with min. |
+| [[en/problems/partition-equal-subset-sum\|Partition Equal Subset Sum]] | Seek exactly half the total. Each position is used once and OR combines candidates. |
+| [[en/problems/coin-change-ii\|Coin Change II]] | Count combinations. Denominations outside and ascending sums inside. |
+| [[en/problems/target-sum\|Target Sum]] | Convert signs to a choice of positions. Sweep down and add counts. |
 
 ### Costs and fixed-width boundaries
 

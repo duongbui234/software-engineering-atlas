@@ -1,6 +1,6 @@
 ---
 title: "One-Dimensional Recurrences: Define the State Before Optimizing"
-description: "Six DP-01 problems reuse results from a prefix or a subarray ending at i, from counting stair routes to tracking positive and negative products."
+description: "Eight DP-01 problems reuse results from a prefix or a subarray ending at i, from counting stair routes to tracking positive and negative products."
 date: 2026-11-27
 tags: [algorithms, neetcode, dynamic-programming]
 type: learn
@@ -23,7 +23,7 @@ sources:
 > - Before writing the loop, I describe the question answered by index i. That sentence determines the base cases, recurrence, and result.
 > - Use the final choice to express a larger answer through smaller answers. Memoization or an ordered table can compute each index once.
 > - Discard a value after its last read. Climbing Stairs keeps two neighboring counts. Maximum Product Subarray keeps both extrema ending at the same position.
-> - The six problems use three kinds of combination. Add disjoint counts, take the minimum cost, or take the maximum value.
+> - The eight problems use three kinds of combination. Add disjoint counts, take the minimum cost, or take the maximum value.
 
 > [!info] Context
 > This is the first station of [[en/series/neetcode-dp|the NeetCode Line: Dynamic Programming]]. I picture a warehouse worker climbing stairs and filling in a ledger. All you need is arrays, loops, and how recursion calls the same function again.
@@ -85,6 +85,10 @@ Each call reads only smaller indices. Brute force visits `f(2)` both through `f(
 | [[en/problems/house-robber-ii\|House Robber II]] | The endpoints are neighbors. Run two half-open ranges, each excluding an endpoint. |
 | [[en/problems/decode-ways\|Decode Ways]] | Include a branch only when the last digit or pair is valid. |
 | [[en/problems/maximum-product-subarray\|Maximum Product Subarray]] | Keep both extrema ending at i. Multiplication by a negative can reverse their order. |
+| [[en/problems/n-th-tribonacci-number\|N-th Tribonacci Number]] | Add three previous values instead of two. Roll three variables, adding before shifting. |
+| [[en/problems/integer-break\|Integer Break]] | Cell i reads every smaller cell: take the max over the first piece j, with the rest kept whole or cut further. |
+
+Tribonacci keeps the rolling template of Climbing Stairs, only one cell wider. Integer Break is different: cell i reads every smaller cell, so the whole table must stay, and `dp[i]` requires at least one cut, so the rest takes `max(i − j, dp[i − j])`. This problem also has a table-free solution that uses only pieces of 2 and 3. The two problem pages have their own code.
 
 ## Runnable example
 
@@ -160,7 +164,7 @@ fn count_stairs(n: usize) -> i32 {
 }
 ```
 
-The tabs show the anchor problem. Each downloadable file runs all six problems across 10 cases, including a single house, a product with zero, and a long digit string with an undecodable tail. The fixed-width implementations cap decoding sums at the signed 32-bit limit. The recurrence only adds nonnegative counts. The final answer is guaranteed to fit, so capping oversized prefixes preserves it. Python's integers extend beyond 32 bits.
+The tabs show the anchor problem. Each downloadable file runs the first six problems in the table across 10 cases, including a single house, a product with zero, and a long digit string with an undecodable tail. The fixed-width implementations cap decoding sums at the signed 32-bit limit. The recurrence only adds nonnegative counts. The final answer is guaranteed to fit, so capping oversized prefixes preserves it. Python's integers extend beyond 32 bits.
 
 ```text
 10/10 cases passed

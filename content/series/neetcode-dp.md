@@ -11,7 +11,7 @@ stations:
   - name: "Palindrome mở từ tâm"
     concepts: ["Palindrome Center", "Palindrome Radius"]
   - name: "Ba lô và đổi tiền"
-    concepts: ["Knapsack State", "Knapsack Update Order", "0/1 Knapsack", "Unbounded Knapsack", "Coin Combinations", "Signed Subset-Sum Reduction"]
+    concepts: ["Knapsack State", "Knapsack Update Order", "0/1 Knapsack", "Unbounded Knapsack", "Coin Combinations", "Signed Subset-Sum Reduction", "Four-Square Theorem"]
   - name: "Cắt chuỗi và dãy con tăng"
     concepts: ["Prefix Reachability", "Increasing Subsequence", "LIS Minimum Tail", "Lower Bound"]
   - name: "Lưới và hai chuỗi"

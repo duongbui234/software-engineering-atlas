@@ -521,6 +521,18 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 | union-find có trọng số | weighted union-find |
 | tỉ số so với gốc | ratio to the root |
 | nhân dồn tỉ số | multiply ratios along |
+| quấn vòng (khi tràn) | wrap around |
+| dãy có thứ tự | ordered sequence |
+| số chính phương | perfect square |
+| định lý bốn bình phương | four-square theorem |
+| tổng có dấu | signed sum |
+| kéo co | tug of war |
+| dãy bit | bitset |
+| mảnh (khi cắt số) | piece |
+| ô vật cản | obstacle |
+| độ phức tạp theo đầu ra | output-sensitive cost |
+| bước tăng | rise |
+| tay không (chưa giữ cổ phiếu) | empty-handed |
 | dừng sớm | early stop |
 | kích thước cây con | subtree size |
 | cây thống kê thứ tự | order-statistic tree |

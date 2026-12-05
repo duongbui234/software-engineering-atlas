@@ -131,12 +131,15 @@ Mỗi ô được tính đúng một lần và nhìn bốn ô kề, nên thời 
 
 Thứ tự mà đệ quy tìm ra cũng có thể dựng bằng vòng lặp. Mình đếm cho mỗi ô số ô kề lớn hơn nó. Ô nào đếm được 0 là "đỉnh mô": đường đi từ đó dài 1. Bóc cả lớp đỉnh mô, giảm số đếm của các ô kề thấp hơn, ô nào về 0 thành lớp tiếp theo. Số lớp bóc được chính là độ dài đường tăng dài nhất. Đây là thuật toán Kahn ở [[posts/2026-11-26-neetcode-topological-sort|ga Sắp xếp topo]], đi ngược chiều mũi tên. Cùng O(m·n), nhưng không phụ thuộc độ sâu ngăn xếp.
 
-### Hai bài trên cùng một ý
+### Ba bài trên cùng một ý
 
 | Bài | Điểm khác |
 |---|---|
 | [[problems/best-time-to-buy-and-sell-stock-with-cooldown\|Best Time to Buy and Sell Stock with Cooldown]] | Bài neo. Chỉ số ngày cộng ba nhãn `hold`, `sold`, `rest`, mỗi ngày cập nhật cả ba từ ba số của hôm qua. Ngày nghỉ là việc `hold` chỉ đọc `rest`, không đọc `sold`. |
 | [[problems/longest-increasing-path-in-a-matrix\|Longest Increasing Path in a Matrix]] | Trạng thái là ô, nhưng thứ tự tính không theo hàng. DFS có ghi nhớ đi tới ô cao hơn trước; giá trị tăng nghiêm ngặt nên không cần tập đã thăm. Bóc lớp topo cho cùng đáp án mà không đệ quy. |
+| [[problems/best-time-to-buy-and-sell-stock-ii\|Best Time to Buy and Sell Stock II]] | Bỏ ngày nghỉ, nên "vừa bán" và "tay không" gộp thành một nhãn: còn hai nhãn `hold`, `cash`. Vì không giới hạn số giao dịch, tổng mọi bước tăng giữa hai ngày liền nhau cũng cho đáp án. |
+
+Best Time to Buy and Sell Stock II là bài mua bán không có ngày nghỉ. Máy trạng thái chỉ còn hai nhãn, và lộ ra một lời giải [[concepts/greedy-choice|tham lam]]: một giao dịch lời đúng bằng tổng các bước thay đổi bên trong nó, nên không cách nào hơn tổng mọi bước tăng. Lập luận này gãy ngay khi có ngày nghỉ, phí hay giới hạn số lần, còn máy trạng thái thì vẫn mở rộng được.
 
 ## Ví dụ chạy được
 
@@ -241,7 +244,7 @@ fn max_profit_cooldown(prices: &[i32]) -> i32 {
 }
 ```
 
-Các tab trích hàm máy trạng thái của bài mua bán. Mỗi file còn có DFS có ghi nhớ và bản bóc lớp cho bài lưới, chạy 9 ca mua bán và 6 ca lưới (mỗi ca lưới kiểm cả hai cách).
+Các tab trích hàm máy trạng thái của bài mua bán có ngày nghỉ; bài 122 có bộ mã riêng trên trang bài. Mỗi file còn có DFS có ghi nhớ và bản bóc lớp cho bài lưới, chạy 9 ca mua bán và 6 ca lưới (mỗi ca lưới kiểm cả hai cách).
 
 ```text
 15/15 ca đúng

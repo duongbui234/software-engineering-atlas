@@ -20,10 +20,10 @@ sources:
 ---
 
 > [!tldr] Đọc nhanh
-> - Cả năm bài dùng một bảng `dp[i][j]`. Ô là một góc của lưới, hoặc là đáp án cho cặp tiền tố `a[:i]` và `b[:j]`.
+> - Cả bảy bài dùng một bảng `dp[i][j]`. Ô là một góc của lưới, hoặc là đáp án cho cặp tiền tố `a[:i]` và `b[:j]`.
 > - Mỗi ô chỉ đọc tối đa ba ô đã điền: ô trên, ô trái và ô chéo trên trái. Điền theo hàng từ trên xuống, trong hàng từ trái sang phải là đủ.
 > - Hàng 0 và cột 0 ứng với một tiền tố rỗng. Đặt sai giá trị ở đây thì cả bảng sai theo.
-> - Năm bài khác nhau ở phép gộp (cộng, max, OR, min) và ở việc hai ký tự khớp thì được đi chéo ra sao.
+> - Bảy bài khác nhau ở phép gộp (cộng, max, OR, min), ở ô vật cản và ở việc hai ký tự khớp thì được đi chéo ra sao.
 > - Chỉ cần độ dài hoặc số đếm thì giữ một hàng là đủ. Muốn in lại lời giải thì phải giữ cả bảng để lần ngược.
 
 > [!info] Bối cảnh
@@ -97,15 +97,19 @@ Hàng i chỉ đọc hàng i-1 và chính nó, nên có thể giữ một mảng
 
 Cái giá là mất bảng. Muốn in ra dãy chung hoặc dãy phép sửa, mình cần đi ngược từ `dp[m][n]`: ô chéo nếu khớp, nếu không thì đi về ô kề đã cho ra giá trị. Việc đó cần cả bảng, hoặc ít nhất một bảng ghi lựa chọn.
 
-### Năm bài trên cùng một khuôn
+### Bảy bài trên cùng một khuôn
 
 | Bài | Điểm khác |
 |---|---|
 | [[problems/unique-paths\|Unique Paths]] | Lưới m×n, không có chuỗi. Viền toàn 1, mỗi ô bằng ô trên cộng ô trái. |
+| [[problems/unique-paths-ii\|Unique Paths II]] | Có vật cản. Ô vật cản bằng 0, nên viền không còn toàn 1: sau vật cản đầu tiên, phần còn lại của hàng 0 hay cột 0 đều thành 0. Công thức tổ hợp không dùng được nữa. |
+| [[problems/minimum-path-sum\|Minimum Path Sum]] | Mỗi ô có chi phí. Gộp bằng `min` thay vì cộng: ô bằng chi phí của nó cộng `min(trên, trái)`. Viền là tổng dồn dọc hàng 0 và cột 0. |
 | [[problems/longest-common-subsequence\|Longest Common Subsequence]] | Bài neo. Khớp thì ô chéo + 1, lệch thì `max(trên, trái)`, viền 0. |
 | [[problems/interleaving-string\|Interleaving String]] | Ô là đúng/sai: `s3[:i+j]` có trộn được từ `s1[:i]` và `s2[:j]` không. Ô trên dùng `s1[i-1]`, ô trái dùng `s2[j-1]`, cả hai phải bằng `s3[i+j-1]`, gộp bằng OR. Phải kiểm tra tổng độ dài trước. |
 | [[problems/distinct-subsequences\|Distinct Subsequences]] | Đếm số cách `t[:j]` xuất hiện là dãy con của `s[:i]`. Luôn có ô trên (bỏ `s[i-1]`), cộng thêm ô chéo khi `s[i-1] == t[j-1]`. Cột 0 bằng 1, hàng 0 từ cột 1 bằng 0. |
 | [[problems/edit-distance\|Edit Distance]] | Số phép sửa ít nhất. Khớp thì lấy ô chéo, không tốn gì. Lệch thì 1 + min của chéo (thay), trên (xóa), trái (chèn). Hàng 0 là j, cột 0 là i. |
+
+Hai bài lưới sau cùng dùng đúng khuôn [[concepts/grid-path-dp|Grid Path DP]] của Unique Paths. Ô vật cản chỉ cần ghi 0. Với chi phí, chỉ đi xuống và sang phải nên lưới không có vòng, và thứ tự theo hàng đã là một thứ tự hợp lệ. Vì vậy không cần đến Dijkstra.
 
 ## Ví dụ chạy được
 
@@ -217,7 +221,7 @@ fn longest_common_subsequence(a: &str, b: &str) -> usize {
 }
 ```
 
-Các tab trích bảng LCS đầy đủ. Mỗi file tải về giải cả năm bài của ga: Unique Paths, Interleaving String, Distinct Subsequences và Edit Distance viết theo kiểu giữ một hàng, để thấy rõ ô nào bị ghi đè lúc nào. 17 ca gồm các ví dụ quen thuộc, chuỗi rỗng, tổng độ dài lệch ở Interleaving String và lưới 23×12.
+Các tab trích bảng LCS đầy đủ. Mỗi file tải về giải năm bài đầu của bảng: Unique Paths, Interleaving String, Distinct Subsequences và Edit Distance viết theo kiểu giữ một hàng, để thấy rõ ô nào bị ghi đè lúc nào. 17 ca gồm các ví dụ quen thuộc, chuỗi rỗng, tổng độ dài lệch ở Interleaving String và lưới 23×12. Unique Paths II và Minimum Path Sum có bộ mã riêng trên trang bài của chúng.
 
 ```text
 17/17 ca đúng
@@ -236,7 +240,7 @@ Chạy bằng `node tables.ts`, `python3 tables.py`, `go run tables.go`, `java t
 
 ## Câu hỏi tự kiểm tra
 
-> [!question]- Vì sao điền theo hàng từ trên xuống, trái sang phải là thứ tự hợp lệ cho cả năm bài?
+> [!question]- Vì sao điền theo hàng từ trên xuống, trái sang phải là thứ tự hợp lệ cho cả bảy bài?
 > Mọi ô chỉ đọc ô trên, ô trái và ô chéo trên trái. Cả ba đều có chỉ số hàng nhỏ hơn, hoặc cùng hàng mà cột nhỏ hơn, nên đã được điền trước.
 
 > [!question]- Trong LCS, khi hai ký tự cuối khớp, sao không cần xét ô trên và ô trái?

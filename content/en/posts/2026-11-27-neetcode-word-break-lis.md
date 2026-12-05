@@ -82,6 +82,9 @@ For `[4,8,1,6,9,2]`, the final tail array is `[1,2,9]`, but 2 occurs after 9. Ea
 |---|---|
 | [[en/problems/word-break\|Word Break]] | Keep one flag per boundary because every path to it has the same remaining choices. |
 | [[en/problems/longest-increasing-subsequence\|Longest Increasing Subsequence]] | For a fixed length, preserve the smallest tail because it allows every extension a larger tail allows. |
+| [[en/problems/word-break-ii\|Word Break II]] | List every sentence instead of answering yes or no. The Word Break flag runs backwards as `canFinish[i]` and acts as a gatekeeper: backtracking steps only onto boundaries that still reach the end, so the cost is proportional to the number of sentences. |
+
+Word Break II shows that the yes-or-no table still helps when the problem asks for a list: it does not build the answer, but it blocks every dead branch before the search steps into it. On a string of 19 `a`s followed by `b`, plain backtracking makes 521,984 calls, while the version with the check first makes none.
 
 ## Runnable example
 
@@ -196,7 +199,7 @@ fn word_break(s: &str, words: &[&str]) -> bool {
 }
 ```
 
-Each file runs both Word Break and LIS. The tabs show the loop that marks reachable boundaries. Download the full file for the Lower Bound version of LIS and the checks.
+Each file runs both Word Break and LIS; Word Break II has its own code on its problem page. The tabs show the loop that marks reachable boundaries. Download the full file for the Lower Bound version of LIS and the checks.
 
 ```text
 16/16 cases passed

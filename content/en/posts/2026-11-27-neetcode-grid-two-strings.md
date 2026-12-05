@@ -21,10 +21,10 @@ sources:
 ---
 
 > [!tldr] Quick read
-> - All five problems use one table `dp[i][j]`. A cell is a corner of the grid, or the answer for the prefix pair `a[:i]` and `b[:j]`.
+> - All seven problems use one table `dp[i][j]`. A cell is a corner of the grid, or the answer for the prefix pair `a[:i]` and `b[:j]`.
 > - Each cell reads at most three filled cells: the one above, the one to the left and the diagonal one above-left. Filling row by row from the top, left to right within a row, is enough.
 > - Row 0 and column 0 stand for an empty prefix. Get those values wrong and the whole table is wrong with them.
-> - The five problems differ in how they combine (sum, max, OR, min) and in what a matching pair of characters lets you do on the diagonal.
+> - The seven problems differ in how they combine (sum, max, OR, min), in blocked cells and in what a matching pair of characters lets you do on the diagonal.
 > - If you only need a length or a count, one row is enough. To print the solution itself, keep the whole table so you can trace back.
 
 > [!info] Context
@@ -98,15 +98,19 @@ The diagonal is not: the row-above value of `row[j-1]` was overwritten one step 
 
 The price is losing the table. To print the common subsequence or the sequence of edits, I have to walk back from `dp[m][n]`: diagonal on a match, otherwise to the neighbor that produced the value. That needs the whole table, or at least a table of recorded choices.
 
-### Five problems on one template
+### Seven problems on one template
 
 | Problem | What differs |
 |---|---|
 | [[en/problems/unique-paths\|Unique Paths]] | An m×n grid, no strings. The border is all 1, and each cell is the cell above plus the cell to the left. |
+| [[en/problems/unique-paths-ii\|Unique Paths II]] | Obstacles. A blocked cell is 0, so the border is no longer all 1: after the first obstacle, the rest of row 0 or column 0 becomes 0. The combinations formula no longer applies. |
+| [[en/problems/minimum-path-sum\|Minimum Path Sum]] | Each cell has a cost. Combine with `min` instead of a sum: a cell is its own cost plus `min(above, left)`. The border is a running sum along row 0 and column 0. |
 | [[en/problems/longest-common-subsequence\|Longest Common Subsequence]] | The anchor problem. A match takes the diagonal + 1, a mismatch takes `max(above, left)`, border 0. |
 | [[en/problems/interleaving-string\|Interleaving String]] | A cell is true/false: can `s3[:i+j]` be interleaved from `s1[:i]` and `s2[:j]`. The cell above uses `s1[i-1]`, the cell to the left uses `s2[j-1]`, either must equal `s3[i+j-1]`, combined with OR. Check the total length first. |
 | [[en/problems/distinct-subsequences\|Distinct Subsequences]] | Count how many ways `t[:j]` appears as a subsequence of `s[:i]`. Always take the cell above (skip `s[i-1]`), and add the diagonal when `s[i-1] == t[j-1]`. Column 0 is 1, row 0 from column 1 on is 0. |
 | [[en/problems/edit-distance\|Edit Distance]] | The fewest edits. A match takes the diagonal for free. A mismatch is 1 + min of diagonal (replace), above (delete), left (insert). Row 0 is j, column 0 is i. |
+
+The two last grid problems use the same [[en/concepts/grid-path-dp|Grid Path DP]] template as Unique Paths. A blocked cell only needs a 0. With costs, moves only go down and right, so the grid has no cycles and the row-by-row order is already a valid order. That is why Dijkstra is not needed.
 
 ## Runnable example
 
@@ -218,7 +222,7 @@ fn longest_common_subsequence(a: &str, b: &str) -> usize {
 }
 ```
 
-The tabs show the full LCS table. Each downloadable file solves all five problems of the station: Unique Paths, Interleaving String, Distinct Subsequences and Edit Distance are written in the one-row style, so you can see exactly which cell is overwritten when. The 17 cases include the familiar examples, empty strings, a length mismatch in Interleaving String and a 23×12 grid.
+The tabs show the full LCS table. Each downloadable file solves the first five problems in the table: Unique Paths, Interleaving String, Distinct Subsequences and Edit Distance are written in the one-row style, so you can see exactly which cell is overwritten when. The 17 cases include the familiar examples, empty strings, a length mismatch in Interleaving String and a 23×12 grid. Unique Paths II and Minimum Path Sum have their own code on their problem pages.
 
 ```text
 17/17 cases passed
@@ -239,7 +243,7 @@ Run it with `node tables.ts`, `python3 tables.py`, `go run tables.go`, `java tab
 
 ## Self-check questions
 
-> [!question]- Why is filling row by row from the top, left to right, a valid order for all five problems?
+> [!question]- Why is filling row by row from the top, left to right, a valid order for all seven problems?
 > Every cell only reads the cell above, the cell to the left and the diagonal above-left. All three have a smaller row index, or the same row with a smaller column, so they are already filled.
 
 > [!question]- In LCS, when the last two characters match, why is there no need to look at the cells above and to the left?

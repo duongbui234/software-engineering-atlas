@@ -1,6 +1,6 @@
 ---
 title: "Ba lô và đổi tiền"
-description: "Tách mục tiêu, số lần dùng mỗi món và thứ tự quét để chọn đúng công thức cho bốn bài DP-03."
+description: "Tách mục tiêu, số lần dùng mỗi món và thứ tự quét để chọn đúng công thức cho các bài DP-03."
 date: 2026-11-27T09:00:00+07:00
 tags: [algorithms, neetcode, dynamic-programming, knapsack]
 level: intermediate
@@ -17,7 +17,7 @@ sources:
 ---
 
 > [!tldr] Đọc nhanh
-> - Viết rõ ô DP hỏi gì về **đúng tổng s**. Bốn bài cùng đánh chỉ số theo tổng, nhưng dùng phép OR, min hoặc cộng để gộp.
+> - Viết rõ ô DP hỏi gì về **đúng tổng s**. Các bài của ga cùng đánh chỉ số theo tổng, nhưng dùng phép OR, min hoặc cộng để gộp.
 > - Khi một món chỉ dùng một lần, quét s giảm dần để đọc hàng cũ. Khi một loại dùng lại được, quét tăng để đọc cả kết quả của loại hiện tại.
 > - Khi đếm tổ hợp tiền, đặt vòng lặp mệnh giá bên ngoài. Mỗi tổ hợp được tạo theo đúng một thứ tự loại.
 > - Target Sum đổi tổng có dấu thành đếm tập con vị trí. Số 0 vẫn có hai lựa chọn độc lập.
@@ -81,6 +81,11 @@ Với tiền `[2,3]` và đích 5 có một tổ hợp. Xử lý hết loại 2 
 | [[problems/partition-equal-subset-sum\|Partition Equal Subset Sum]] | Tìm đúng một nửa tổng. Dùng mỗi vị trí một lần, gộp bằng OR. |
 | [[problems/coin-change-ii\|Coin Change II]] | Đếm tổ hợp. Mệnh giá ngoài, tổng tăng ở vòng trong. |
 | [[problems/target-sum\|Target Sum]] | Đổi dấu thành chọn vị trí. Tổng giảm và gộp bằng cộng. |
+| [[problems/combination-sum-iv\|Combination Sum IV]] | Đếm **dãy có thứ tự**. Vòng tổng ngoài, vòng số trong, gộp bằng cộng có chặn. |
+| [[problems/perfect-squares\|Perfect Squares]] | Coin Change với mệnh giá là các số chính phương. Định lý bốn bình phương đưa đáp án về 1 tới 4. |
+| [[problems/last-stone-weight-ii\|Last Stone Weight II]] | Chia đá thành hai đống lệch ít nhất. Tìm tổng con 0/1 lớn nhất không quá nửa tổng, đáp án là tổng trừ hai lần tổng đó. |
+
+Combination Sum IV dùng đúng thứ tự vòng lặp mà Coin Change II tránh, nên đếm cả `2 + 3` lẫn `3 + 2`. Perfect Squares cho thấy một định lý số học thay được cả bảng: [[concepts/four-square-theorem|định lý bốn bình phương]]. Last Stone Weight II trông như mô phỏng đập đá, nhưng mỗi viên rốt cuộc mang dấu cộng hoặc trừ, nên quy về [[concepts/signed-subset-sum|tổng có dấu]] như Target Sum.
 
 ### Chi phí và biên số nguyên
 
@@ -204,7 +209,7 @@ fn can_partition(nums: &[usize]) -> bool {
 }
 ```
 
-Các tab lấy phần tìm nửa tổng trong file của ga. Mỗi bản tải về chạy cả bốn bài và 10 ca. Ca khó gồm 299 mệnh giá chẵn từ 2 tới 598 cùng một đồng 4.999, đích 4.999. Chỉ đồng lẻ đạt đích, trong khi nhiều ô chẵn vượt giới hạn đếm 32 bit.
+Các tab lấy phần tìm nửa tổng trong file của ga. Mỗi bản tải về chạy bốn bài đầu trong bảng và 10 ca. Ca khó gồm 299 mệnh giá chẵn từ 2 tới 598 cùng một đồng 4.999, đích 4.999. Chỉ đồng lẻ đạt đích, trong khi nhiều ô chẵn vượt giới hạn đếm 32 bit.
 
 ```text
 10/10 ca đúng

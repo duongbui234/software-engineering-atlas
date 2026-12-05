@@ -81,6 +81,9 @@ Với `[4,8,1,6,9,2]`, mảng đuôi cuối là `[1,2,9]`, nhưng giá trị 2 �
 |---|---|
 | [[problems/word-break\|Word Break]] | Một cờ cho mỗi mốc vì mọi đường tới cùng mốc có chung phần tiếp theo. |
 | [[problems/longest-increasing-subsequence\|Longest Increasing Subsequence]] | Khi cùng độ dài, giữ đuôi nhỏ nhất vì nó nối được với ít nhất mọi số mà đuôi lớn có thể nối. |
+| [[problems/word-break-ii\|Word Break II]] | Liệt kê mọi câu thay vì hỏi có hay không. Cờ của Word Break chạy ngược thành `canFinish[i]` và làm người gác cổng: quay lui chỉ bước vào mốc còn đường tới cuối, nên chi phí tỉ lệ với số câu. |
+
+Word Break II cho thấy bảng có-hay-không vẫn có ích khi đề đòi liệt kê: nó không tạo ra đáp án, nhưng chặn mọi nhánh cụt trước khi đi vào. Trên chuỗi 19 chữ `a` rồi `b`, quay lui thuần gọi 521 984 lần, còn bản có kiểm tra trước không gọi lần nào.
 
 ## Ví dụ chạy được
 
@@ -195,7 +198,7 @@ fn word_break(s: &str, words: &[&str]) -> bool {
 }
 ```
 
-Mỗi file chạy cả Word Break và LIS. Các tab trích vòng lặp đánh dấu mốc của Word Break. Tải file để chạy cả bản Lower Bound của LIS cùng các ca kiểm tra.
+Mỗi file chạy cả Word Break và LIS; Word Break II có bộ mã riêng trên trang bài. Các tab trích vòng lặp đánh dấu mốc của Word Break. Tải file để chạy cả bản Lower Bound của LIS cùng các ca kiểm tra.
 
 ```text
 16/16 ca đúng

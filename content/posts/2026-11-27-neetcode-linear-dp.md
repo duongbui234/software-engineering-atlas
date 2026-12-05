@@ -1,6 +1,6 @@
 ---
 title: "Truy hồi một chiều: đặt trạng thái trước khi tối ưu"
-description: "Sáu bài DP-01 dùng lại kết quả của tiền tố hoặc đoạn kết thúc ở i, từ đếm cách leo cầu thang tới theo dõi tích âm và dương."
+description: "Tám bài DP-01 dùng lại kết quả của tiền tố hoặc đoạn kết thúc ở i, từ đếm cách leo cầu thang tới theo dõi tích âm và dương."
 date: 2026-11-27
 tags: [algorithms, neetcode, dynamic-programming]
 type: learn
@@ -22,7 +22,7 @@ sources:
 > - Trước khi viết vòng lặp, mình ghi thành câu giá trị ở chỉ số i trả lời câu hỏi nào. Câu đó quyết định điểm bắt đầu, công thức và kết quả cuối.
 > - Từ lựa chọn cuối, mô tả đáp án lớn hơn bằng những đáp án nhỏ hơn. Có thể tính mỗi chỉ số một lần bằng memoization hoặc bảng điền theo thứ tự.
 > - Chỉ xóa giá trị khi lượt sau đã dùng nó lần cuối. Climbing Stairs giữ hai số đi liền nhau, còn Maximum Product Subarray giữ cả cực đại lẫn cực tiểu kết thúc ở cùng một chỉ số.
-> - Sáu bài trong ga dùng ba phép gộp. Cộng để đếm nhóm tách nhau, lấy min để chọn đường rẻ, lấy max để chọn kết quả lớn.
+> - Tám bài trong ga dùng ba phép gộp. Cộng để đếm nhóm tách nhau, lấy min để chọn đường rẻ, lấy max để chọn kết quả lớn.
 
 > [!info] Bối cảnh
 > Đây là ga đầu của [[series/neetcode-dp|tuyến NeetCode: Quy hoạch động]]. Mình hình dung một nhân viên kho leo cầu thang và ghi sổ ở từng bậc. Bạn chỉ cần biết mảng, vòng lặp và cách một hàm đệ quy gọi lại chính nó.
@@ -84,6 +84,10 @@ Mỗi lời gọi chỉ đọc chỉ số bé hơn. Vét cạn gặp lại `f(2)
 | [[problems/house-robber-ii\|House Robber II]] | Nhà đầu và cuối kề nhau. Chạy hai khoảng nửa mở, mỗi khoảng bỏ một đầu. |
 | [[problems/decode-ways\|Decode Ways]] | Chỉ cộng nhánh nếu chữ số đơn hoặc cặp cuối hợp lệ. |
 | [[problems/maximum-product-subarray\|Maximum Product Subarray]] | Giữ hai cực trị kết thúc ở i. Nhân số âm có thể đảo thứ tự. |
+| [[problems/n-th-tribonacci-number\|N-th Tribonacci Number]] | Cộng ba số trước thay vì hai. Cuộn ba biến, tính tổng trước khi dịch. |
+| [[problems/integer-break\|Integer Break]] | Ô i đọc mọi ô nhỏ hơn: lấy max theo mảnh đầu j, phần còn lại giữ nguyên hoặc cắt tiếp. |
+
+Tribonacci giữ đúng khuôn cuộn của Climbing Stairs, chỉ rộng hơn một ô. Integer Break thì khác: ô i đọc mọi ô nhỏ hơn nên phải giữ cả bảng, và `dp[i]` buộc cắt ít nhất một lần, nên phần còn lại lấy `max(i − j, dp[i − j])`. Bài này còn có lời giải không cần bảng: chỉ dùng mảnh 2 và 3. Hai trang bài có các bộ mã riêng.
 
 ## Ví dụ chạy được
 
@@ -159,7 +163,7 @@ fn count_stairs(n: usize) -> i32 {
 }
 ```
 
-Đoạn tab là bài neo đếm cầu thang. Mỗi file tải về chạy cả sáu bài trên 10 ca, gồm nhà đơn, đoạn có 0 và chuỗi dài có đuôi không giải mã được. Ở bản kiểu số hữu hạn, phép cộng đếm giải mã được chặn ở giới hạn số nguyên có dấu 32 bit. Các phép cộng của bài chỉ gộp các số không âm. Giá trị cuối đã được đề bảo đảm nằm trong giới hạn, nên việc chặn các tiền tố quá lớn vẫn giữ đúng giá trị cuối. Python dùng số nguyên không giới hạn theo 32 bit.
+Đoạn tab là bài neo đếm cầu thang. Mỗi file tải về chạy sáu bài đầu trong bảng trên 10 ca, gồm nhà đơn, đoạn có 0 và chuỗi dài có đuôi không giải mã được. Ở bản kiểu số hữu hạn, phép cộng đếm giải mã được chặn ở giới hạn số nguyên có dấu 32 bit. Các phép cộng của bài chỉ gộp các số không âm. Giá trị cuối đã được đề bảo đảm nằm trong giới hạn, nên việc chặn các tiền tố quá lớn vẫn giữ đúng giá trị cuối. Python dùng số nguyên không giới hạn theo 32 bit.
 
 ```text
 10/10 ca đúng

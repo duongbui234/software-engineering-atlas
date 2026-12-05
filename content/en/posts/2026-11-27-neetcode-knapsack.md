@@ -1,6 +1,6 @@
 ---
 title: "Knapsack and Coin Change"
-description: "Separate the objective, reuse rules, and sweep order to choose the recurrence for four DP-03 problems."
+description: "Separate the objective, reuse rules, and sweep order to choose the recurrence for the DP-03 problems."
 date: 2026-11-27T09:00:00+07:00
 tags: [algorithms, neetcode, dynamic-programming, knapsack]
 level: intermediate
@@ -18,7 +18,7 @@ sources:
 ---
 
 > [!tldr] Quick read
-> - Define what the DP cell asks about **exact sum s**. These four problems share a sum index and combine states with OR, min, or addition.
+> - Define what the DP cell asks about **exact sum s**. The problems on this station share a sum index and combine states with OR, min, or addition.
 > - With one copy of an item, sweep s downward to read the old row. With reusable types, sweep upward to read the current type's results.
 > - When counting coin combinations, put the denomination loop on the outside. Each combination then has one construction order.
 > - Target Sum turns a signed total into a count of subsets of positions. A zero still offers two independent choices.
@@ -82,6 +82,11 @@ With coins `[2,3]` and target 5, there is one combination. Processing all uses o
 | [[en/problems/partition-equal-subset-sum\|Partition Equal Subset Sum]] | Seek exactly half the total. Each position is used once and OR combines candidates. |
 | [[en/problems/coin-change-ii\|Coin Change II]] | Count combinations. Denominations outside and ascending sums inside. |
 | [[en/problems/target-sum\|Target Sum]] | Convert signs to a choice of positions. Sweep down and add counts. |
+| [[en/problems/combination-sum-iv\|Combination Sum IV]] | Count **ordered sequences**. Sums outside, numbers inside, combined with capped addition. |
+| [[en/problems/perfect-squares\|Perfect Squares]] | Coin Change with perfect squares as denominations. The four-square theorem limits the answer to 1 through 4. |
+| [[en/problems/last-stone-weight-ii\|Last Stone Weight II]] | Split the stones into two piles with the smallest difference. Find the largest 0/1 subset sum not above half the total; the answer is the total minus twice that sum. |
+
+Combination Sum IV uses exactly the loop order that Coin Change II avoids, so it counts both `2 + 3` and `3 + 2`. Perfect Squares shows a number-theory result replacing the whole table: the [[en/concepts/four-square-theorem|four-square theorem]]. Last Stone Weight II looks like a smashing simulation, but each stone ends up with a plus or minus sign, so it reduces to a [[en/concepts/signed-subset-sum|signed sum]] like Target Sum.
 
 ### Costs and fixed-width boundaries
 
@@ -205,7 +210,7 @@ fn can_partition(nums: &[usize]) -> bool {
 }
 ```
 
-The tabs show the half-sum feasibility routine. Every download runs all four problems across 10 checks. A stress case has the 299 even denominations from 2 through 598 plus a coin of 4,999, with target 4,999. Only the odd coin reaches this target, while many even cells exceed the 32-bit count limit.
+The tabs show the half-sum feasibility routine. Every download runs the first four problems in the table across 10 checks. A stress case has the 299 even denominations from 2 through 598 plus a coin of 4,999, with target 4,999. Only the odd coin reaches this target, while many even cells exceed the 32-bit count limit.
 
 ```text
 10/10 cases passed

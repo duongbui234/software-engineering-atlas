@@ -132,12 +132,15 @@ Each cell is computed exactly once and looks at four neighbors, so time is O(m·
 
 The order that the recursion discovers can also be built with a loop. For each cell, count its neighbors that are larger. A cell with a count of 0 is a "hilltop": the path from it has length 1. Peel the whole layer of hilltops, decrement the counts of their lower neighbors, and every cell that drops to 0 forms the next layer. The number of layers peeled is exactly the length of the longest increasing path. This is Kahn's algorithm from [[en/posts/2026-11-26-neetcode-topological-sort|the Topological Sort station]], run against the direction of the arrows. Still O(m·n), but independent of stack depth.
 
-### Two problems on one idea
+### Three problems on one idea
 
 | Problem | What differs |
 |---|---|
 | [[en/problems/best-time-to-buy-and-sell-stock-with-cooldown\|Best Time to Buy and Sell Stock with Cooldown]] | The anchor. A day index plus three labels `hold`, `sold`, `rest`; each day updates all three from yesterday's three numbers. The cooldown is the fact that `hold` reads `rest`, not `sold`. |
 | [[en/problems/longest-increasing-path-in-a-matrix\|Longest Increasing Path in a Matrix]] | The state is a cell, but the order is not row by row. Memoized DFS visits higher cells first; values increase strictly, so no visited set is needed. Topological peeling gives the same answer without recursion. |
+| [[en/problems/best-time-to-buy-and-sell-stock-ii\|Best Time to Buy and Sell Stock II]] | No cooldown, so "just sold" and "empty-handed" merge into one label: only `hold` and `cash` remain. With no limit on the number of transactions, the sum of every rise between consecutive days also gives the answer. |
+
+Best Time to Buy and Sell Stock II is the trading problem without a cooldown. The state machine keeps only two labels, and a [[en/concepts/greedy-choice|greedy]] solution comes into view: a transaction earns exactly the sum of the day-to-day changes inside it, so nothing beats the sum of every rise. That argument breaks as soon as there is a cooldown, a fee or a limit on trades, while the state machine still extends.
 
 ## Runnable example
 
@@ -242,7 +245,7 @@ fn max_profit_cooldown(prices: &[i32]) -> i32 {
 }
 ```
 
-The tabs show the state-machine function for the trading problem. Each file also has the memoized DFS and the layer-peeling version for the grid problem, and runs 9 trading cases and 6 grid cases (each grid case checks both methods).
+The tabs show the state-machine function for the cooldown trading problem; problem 122 has its own code on its problem page. Each file also has the memoized DFS and the layer-peeling version for the grid problem, and runs 9 trading cases and 6 grid cases (each grid case checks both methods).
 
 ```text
 15/15 cases passed

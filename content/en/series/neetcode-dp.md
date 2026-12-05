@@ -12,7 +12,7 @@ stations:
   - name: "Expanding Palindromes"
     concepts: ["Palindrome Center", "Palindrome Radius"]
   - name: "Knapsack and Coin Change"
-    concepts: ["Knapsack State", "Knapsack Update Order", "0/1 Knapsack", "Unbounded Knapsack", "Coin Combinations", "Signed Subset-Sum Reduction"]
+    concepts: ["Knapsack State", "Knapsack Update Order", "0/1 Knapsack", "Unbounded Knapsack", "Coin Combinations", "Signed Subset-Sum Reduction", "Four-Square Theorem"]
   - name: "Word Break and Increasing Subsequences"
     concepts: ["Prefix Reachability", "Increasing Subsequence", "LIS Minimum Tail", "Lower Bound"]
   - name: "Grids and Two Strings"

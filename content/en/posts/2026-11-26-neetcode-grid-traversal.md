@@ -114,6 +114,9 @@ For R rows and C columns, scanning the board takes O(RC). Each eligible cell ent
 | [[en/problems/max-area-of-island\|LC-0695 · Max Area of Island]] | Keep the largest cell count among all fills. |
 | [[en/problems/rotting-oranges\|LC-0994 · Rotting Oranges]] | Read the last minute among fresh cells and detect unreachable ones. |
 | [[en/problems/walls-and-gates\|LC-0286 · Walls and Gates]] | Record each room's shortest distance to any gate. |
+| [[en/problems/island-perimeter\|LC-0463 · Island Perimeter]] | Count edges that face water instead of cells: 4 edges per land cell, minus 2 for each adjacent pair. |
+
+Island Perimeter needs no fill at all: the perimeter is a sum over cells, so one scan is enough. A fill is only needed to count a single island on its own, and then recursive DFS on a snake-shaped island hits Python's [[en/concepts/recursion-depth-limit|recursion depth limit]]. The problem page has its own code; the shared code below solves the first four problems in the table.
 
 ## Runnable example
 

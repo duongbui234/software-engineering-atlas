@@ -77,10 +77,10 @@ Với tiền `[2,3]` và đích 5 có một tổ hợp. Xử lý hết loại 2 
 
 | Bài | Điểm khác |
 |---|---|
-| [[problems/coin-change|Coin Change]] | Tối thiểu số đồng. Cho phép lặp loại, gộp bằng min. |
-| [[problems/partition-equal-subset-sum|Partition Equal Subset Sum]] | Tìm đúng một nửa tổng. Dùng mỗi vị trí một lần, gộp bằng OR. |
-| [[problems/coin-change-ii|Coin Change II]] | Đếm tổ hợp. Mệnh giá ngoài, tổng tăng ở vòng trong. |
-| [[problems/target-sum|Target Sum]] | Đổi dấu thành chọn vị trí. Tổng giảm và gộp bằng cộng. |
+| [[problems/coin-change\|Coin Change]] | Tối thiểu số đồng. Cho phép lặp loại, gộp bằng min. |
+| [[problems/partition-equal-subset-sum\|Partition Equal Subset Sum]] | Tìm đúng một nửa tổng. Dùng mỗi vị trí một lần, gộp bằng OR. |
+| [[problems/coin-change-ii\|Coin Change II]] | Đếm tổ hợp. Mệnh giá ngoài, tổng tăng ở vòng trong. |
+| [[problems/target-sum\|Target Sum]] | Đổi dấu thành chọn vị trí. Tổng giảm và gộp bằng cộng. |
 
 ### Chi phí và biên số nguyên
 

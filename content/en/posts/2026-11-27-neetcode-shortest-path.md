@@ -81,12 +81,15 @@ If a cost can fall when an edge is added, such as a negative additive edge, Dijk
 | [[en/problems/network-delay-time\|Network Delay Time]] | Add travel times. Take the maximum of the shortest distances after checking for unreachable stations. |
 | [[en/problems/swim-in-rising-water\|Swim in Rising Water]] | Take the highest elevation on the path. Start with the source elevation. |
 | [[en/problems/cheapest-flights-within-k-stops\|Cheapest Flights Within K Stops]] | Add fares with a budget of `k + 1` edges. Separate the layers when updating. |
+| [[en/problems/path-with-minimum-effort\|Path With Minimum Effort]] | Take the largest step between adjacent cells. The cost sits on edges, so the source costs 0. |
+
+Path With Minimum Effort is the station's second minimax path, but its cost sits on edges rather than cells. Its problem page also solves it two more ways: binary search on a threshold with BFS, and [[en/concepts/kruskals-algorithm|Kruskal]] stopping once the two corners share a group. The station's shared code only solves the first three problems in the table.
 
 ## Runnable example
 
 [TypeScript](../code/neetcode-shortest-path/weighted-route.ts) · [Python](../code/neetcode-shortest-path/weighted_route.py) · [Go](../code/neetcode-shortest-path/weighted_route.go) · [Java](../code/neetcode-shortest-path/weighted-route.java) · [JavaScript](../code/neetcode-shortest-path/weighted-route.js) · [PHP](../code/neetcode-shortest-path/weighted-route.php) · [Rust](../code/neetcode-shortest-path/weighted_route.rs)
 
-The tabs show the shared Dijkstra loop. Each standalone download also includes the grid adapter, the edge-budget loop, and five cases for each of the three problems. Run it with its language runtime. In Rust, compile with `rustc --edition 2021 -O` and run the binary.
+The tabs show the shared Dijkstra loop. Each standalone download also includes the grid adapter, the edge-budget loop, and five cases for each of the first three problems. Run it with its language runtime. In Rust, compile with `rustc --edition 2021 -O` and run the binary.
 
 ```ts
 function leastCosts(
@@ -263,7 +266,7 @@ fn least_costs(
 
 - **Finalize the first record pushed onto the heap.** Station 2 first has cost 9, but that cost can fall.
 - **Measure by step count.** Edge weights determine the cost in the signal problem.
-- **Use the same addition rule for all three.** Rising water only has to clear the tallest ledge, and the flight problem also tracks segments.
+- **Use the same addition rule for the first three.** Rising water only has to clear the tallest ledge, and the flight problem also tracks segments.
 
 ## Self-check questions
 

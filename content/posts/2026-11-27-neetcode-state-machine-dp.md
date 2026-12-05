@@ -135,8 +135,8 @@ Thứ tự mà đệ quy tìm ra cũng có thể dựng bằng vòng lặp. Mìn
 
 | Bài | Điểm khác |
 |---|---|
-| [[problems/best-time-to-buy-and-sell-stock-with-cooldown|Best Time to Buy and Sell Stock with Cooldown]] | Bài neo. Chỉ số ngày cộng ba nhãn `hold`, `sold`, `rest`, mỗi ngày cập nhật cả ba từ ba số của hôm qua. Ngày nghỉ là việc `hold` chỉ đọc `rest`, không đọc `sold`. |
-| [[problems/longest-increasing-path-in-a-matrix|Longest Increasing Path in a Matrix]] | Trạng thái là ô, nhưng thứ tự tính không theo hàng. DFS có ghi nhớ đi tới ô cao hơn trước; giá trị tăng nghiêm ngặt nên không cần tập đã thăm. Bóc lớp topo cho cùng đáp án mà không đệ quy. |
+| [[problems/best-time-to-buy-and-sell-stock-with-cooldown\|Best Time to Buy and Sell Stock with Cooldown]] | Bài neo. Chỉ số ngày cộng ba nhãn `hold`, `sold`, `rest`, mỗi ngày cập nhật cả ba từ ba số của hôm qua. Ngày nghỉ là việc `hold` chỉ đọc `rest`, không đọc `sold`. |
+| [[problems/longest-increasing-path-in-a-matrix\|Longest Increasing Path in a Matrix]] | Trạng thái là ô, nhưng thứ tự tính không theo hàng. DFS có ghi nhớ đi tới ô cao hơn trước; giá trị tăng nghiêm ngặt nên không cần tập đã thăm. Bóc lớp topo cho cùng đáp án mà không đệ quy. |
 
 ## Ví dụ chạy được
 

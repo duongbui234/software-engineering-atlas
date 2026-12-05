@@ -102,11 +102,11 @@ The price is losing the table. To print the common subsequence or the sequence o
 
 | Problem | What differs |
 |---|---|
-| [[en/problems/unique-paths|Unique Paths]] | An m×n grid, no strings. The border is all 1, and each cell is the cell above plus the cell to the left. |
-| [[en/problems/longest-common-subsequence|Longest Common Subsequence]] | The anchor problem. A match takes the diagonal + 1, a mismatch takes `max(above, left)`, border 0. |
-| [[en/problems/interleaving-string|Interleaving String]] | A cell is true/false: can `s3[:i+j]` be interleaved from `s1[:i]` and `s2[:j]`. The cell above uses `s1[i-1]`, the cell to the left uses `s2[j-1]`, either must equal `s3[i+j-1]`, combined with OR. Check the total length first. |
-| [[en/problems/distinct-subsequences|Distinct Subsequences]] | Count how many ways `t[:j]` appears as a subsequence of `s[:i]`. Always take the cell above (skip `s[i-1]`), and add the diagonal when `s[i-1] == t[j-1]`. Column 0 is 1, row 0 from column 1 on is 0. |
-| [[en/problems/edit-distance|Edit Distance]] | The fewest edits. A match takes the diagonal for free. A mismatch is 1 + min of diagonal (replace), above (delete), left (insert). Row 0 is j, column 0 is i. |
+| [[en/problems/unique-paths\|Unique Paths]] | An m×n grid, no strings. The border is all 1, and each cell is the cell above plus the cell to the left. |
+| [[en/problems/longest-common-subsequence\|Longest Common Subsequence]] | The anchor problem. A match takes the diagonal + 1, a mismatch takes `max(above, left)`, border 0. |
+| [[en/problems/interleaving-string\|Interleaving String]] | A cell is true/false: can `s3[:i+j]` be interleaved from `s1[:i]` and `s2[:j]`. The cell above uses `s1[i-1]`, the cell to the left uses `s2[j-1]`, either must equal `s3[i+j-1]`, combined with OR. Check the total length first. |
+| [[en/problems/distinct-subsequences\|Distinct Subsequences]] | Count how many ways `t[:j]` appears as a subsequence of `s[:i]`. Always take the cell above (skip `s[i-1]`), and add the diagonal when `s[i-1] == t[j-1]`. Column 0 is 1, row 0 from column 1 on is 0. |
+| [[en/problems/edit-distance\|Edit Distance]] | The fewest edits. A match takes the diagonal for free. A mismatch is 1 + min of diagonal (replace), above (delete), left (insert). Row 0 is j, column 0 is i. |
 
 ## Runnable example
 

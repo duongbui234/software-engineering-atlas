@@ -80,6 +80,9 @@ Nếu giá được phép giảm khi thêm cạnh, chẳng hạn cạnh có tr�
 | [[problems/network-delay-time\|Network Delay Time]] | Cộng thời gian. Lấy `max` các khoảng cách ngắn nhất sau khi đã loại trạm không tới được. |
 | [[problems/swim-in-rising-water\|Swim in Rising Water]] | Lấy độ cao lớn nhất trên đường. Giá bắt đầu là độ cao của ô nguồn. |
 | [[problems/cheapest-flights-within-k-stops\|Cheapest Flights Within K Stops]] | Cộng giá vé với ngân sách `k + 1` cạnh. Tách hai lớp khi cập nhật. |
+| [[problems/path-with-minimum-effort\|Path With Minimum Effort]] | Lấy bước chênh lớn nhất giữa hai ô kề. Giá nằm trên cạnh nên ô nguồn có giá 0. |
+
+Path With Minimum Effort là đường đi minimax thứ hai của ga, nhưng giá nằm trên cạnh chứ không trên ô. Trang bài giải nó thêm hai cách nữa: tìm nhị phân trên ngưỡng với BFS, và [[concepts/kruskals-algorithm|Kruskal]] dừng khi hai góc chung nhóm. Bộ mã chung của ga chỉ giải ba bài đầu trong bảng.
 
 ## Ví dụ chạy được
 
@@ -260,7 +263,7 @@ fn least_costs(
 
 - **Lấy bản ghi lần đầu đưa vào heap là kết quả.** Trạm 2 đã từng có giá 9, nhưng giá còn giảm.
 - **Đo độ dài đường bằng số bước.** Trọng số của từng cạnh mới quyết định giá của bài tín hiệu.
-- **Áp dụng cùng một phép cộng cho cả ba bài.** Đường nước dâng chỉ cần vượt bậc cao nhất, còn chuyến bay cần theo dõi cả chặng.
+- **Áp dụng cùng một phép cộng cho cả ba bài đầu.** Đường nước dâng chỉ cần vượt bậc cao nhất, còn chuyến bay cần theo dõi cả chặng.
 
 ## Câu hỏi tự kiểm tra
 

@@ -498,6 +498,29 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 | cây tứ phân | quadtree |
 | góc phần tư | quadrant |
 | gộp từ dưới lên | bottom-up merge |
+| ô chết | deadend |
+| xoay vòng (khóa số) | wrapping |
+| mã hóa số (trạng thái) | integer encoding |
+| chu vi | perimeter |
+| bảng hạng | rank table |
+| tiền tố thật | proper prefix |
+| bao đóng bắc cầu | transitive closure |
+| tâm cây | tree center |
+| bóc lá | peel leaves |
+| trạm trung chuyển (Floyd–Warshall) | relay |
+| tới được | reachable |
+| ma trận hoán vị | permutation matrix |
+| sàng ước nguyên tố nhỏ nhất | smallest prime factor sieve |
+| thừa số nguyên tố | prime factor |
+| hợp số | composite |
+| bước chênh | step (height difference) |
+| công sức (của đường) | effort |
+| ép cạnh, bỏ cạnh | force an edge, skip an edge |
+| cầu (đồ thị) | bridge |
+| chỉ số gốc | original index |
+| union-find có trọng số | weighted union-find |
+| tỉ số so với gốc | ratio to the root |
+| nhân dồn tỉ số | multiply ratios along |
 | dừng sớm | early stop |
 | kích thước cây con | subtree size |
 | cây thống kê thứ tự | order-statistic tree |

@@ -136,8 +136,8 @@ The order that the recursion discovers can also be built with a loop. For each c
 
 | Problem | What differs |
 |---|---|
-| [[en/problems/best-time-to-buy-and-sell-stock-with-cooldown|Best Time to Buy and Sell Stock with Cooldown]] | The anchor. A day index plus three labels `hold`, `sold`, `rest`; each day updates all three from yesterday's three numbers. The cooldown is the fact that `hold` reads `rest`, not `sold`. |
-| [[en/problems/longest-increasing-path-in-a-matrix|Longest Increasing Path in a Matrix]] | The state is a cell, but the order is not row by row. Memoized DFS visits higher cells first; values increase strictly, so no visited set is needed. Topological peeling gives the same answer without recursion. |
+| [[en/problems/best-time-to-buy-and-sell-stock-with-cooldown\|Best Time to Buy and Sell Stock with Cooldown]] | The anchor. A day index plus three labels `hold`, `sold`, `rest`; each day updates all three from yesterday's three numbers. The cooldown is the fact that `hold` reads `rest`, not `sold`. |
+| [[en/problems/longest-increasing-path-in-a-matrix\|Longest Increasing Path in a Matrix]] | The state is a cell, but the order is not row by row. Memoized DFS visits higher cells first; values increase strictly, so no visited set is needed. Topological peeling gives the same answer without recursion. |
 
 ## Runnable example
 

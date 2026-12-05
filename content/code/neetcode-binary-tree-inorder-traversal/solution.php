@@ -1,0 +1,115 @@
+<?php
+// LC 94 Binary Tree Inorder Traversal: đệ quy, ngăn xếp tự quản lý, Morris.
+// Chạy: php -d xdebug.mode=off solution.php
+
+class TreeNode {
+    public function __construct(
+        public int $val = 0,
+        public ?TreeNode $left = null,
+        public ?TreeNode $right = null,
+    ) {}
+}
+
+// Cách 1: đệ quy. O(n) thời gian, O(h) ngăn xếp gọi hàm.
+function inorderRecursive(?TreeNode $root): array {
+    $out = [];
+    $walk = function (?TreeNode $node) use (&$walk, &$out): void {
+        if ($node === null) return;
+        $walk($node->left);
+        $out[] = $node->val;
+        $walk($node->right);
+    };
+    $walk($root);
+    return $out;
+}
+
+// Cách 2: ngăn xếp tự quản lý. Đi trái hết mức, lấy nút ra, sang phải.
+function inorderStack(?TreeNode $root): array {
+    $out = [];
+    $stack = [];
+    $cur = $root;
+    while ($cur !== null || $stack) {
+        while ($cur !== null) {
+            $stack[] = $cur;
+            $cur = $cur->left;
+        }
+        $node = array_pop($stack);
+        $out[] = $node->val;
+        $cur = $node->right;
+    }
+    return $out;
+}
+
+// Cách 3: Morris. Mượn con trỏ right rỗng của nút liền trước làm đường về, O(1) bộ nhớ phụ.
+function inorderMorris(?TreeNode $root): array {
+    $out = [];
+    $cur = $root;
+    while ($cur !== null) {
+        if ($cur->left === null) {
+            $out[] = $cur->val;
+            $cur = $cur->right;
+            continue;
+        }
+        $pred = $cur->left;
+        while ($pred->right !== null && $pred->right !== $cur) $pred = $pred->right;
+        if ($pred->right === null) {
+            $pred->right = $cur; // lần đầu tới: bắc cầu về rồi đi trái
+            $cur = $cur->left;
+        } else {
+            $pred->right = null; // lần hai: gỡ cầu, thăm nút, sang phải
+            $out[] = $cur->val;
+            $cur = $cur->right;
+        }
+    }
+    return $out;
+}
+
+// build dựng cây từ mảng theo tầng kiểu LeetCode (null là chỗ trống).
+function build(array $level): ?TreeNode {
+    if (!$level || $level[0] === null) return null;
+    $root = new TreeNode($level[0]);
+    $queue = new SplQueue();
+    $queue->enqueue($root);
+    for ($i = 1; $i < count($level); ) {
+        $node = $queue->dequeue();
+        if ($level[$i] !== null) $queue->enqueue($node->left = new TreeNode($level[$i]));
+        $i++;
+        if ($i < count($level) && $level[$i] !== null) $queue->enqueue($node->right = new TreeNode($level[$i]));
+        $i++;
+    }
+    return $root;
+}
+
+// chain dựng cây lệch n nút, giá trị 1..n từ gốc xuống.
+function chain(int $n, bool $left): ?TreeNode {
+    $root = null;
+    for ($v = $n; $v >= 1; $v--) $root = $left ? new TreeNode($v, $root) : new TreeNode($v, null, $root);
+    return $root;
+}
+
+// shape ghi lại hình cây (có # cho chỗ trống) để kiểm Morris đã trả cây về như cũ.
+function shape(?TreeNode $node): string {
+    return $node === null ? '#' : "{$node->val}(" . shape($node->left) . ',' . shape($node->right) . ')';
+}
+
+$cases = [
+    [fn() => build([5, 3, 8, null, 4, 7]), [3, 4, 5, 7, 8]],
+    [fn() => build([]), []],
+    [fn() => build([1]), [1]],
+    [fn() => build([2, 1, 3]), [1, 2, 3]],
+    [fn() => build([0, -100, 100, -100, null, null, 0]), [-100, -100, 0, 100, 0]],
+    [fn() => chain(100, true), range(100, 1)],
+    [fn() => chain(100, false), range(1, 100)],
+];
+
+$ok = 0;
+foreach ($cases as [$make, $want]) {
+    $root = $make();
+    $before = shape($root);
+    $got = [inorderRecursive($root), inorderStack($root), inorderMorris($root)];
+    $same = shape($root) === $before;
+    foreach ($got as $g) $same = $same && $g === $want;
+    if ($same) $ok++;
+    else echo 'sai: ', json_encode([$want, $got]), "\n";
+}
+echo "$ok/" . count($cases) . " ca đúng\n";

@@ -16,3 +16,5 @@ Without recursion, post-order needs an explicit [[en/concepts/stack|stack]], and
 Read more in [[en/posts/2026-11-25-neetcode-tree-recursion|station 3: Tree Recursion]].
 
 Read more in [[en/posts/2026-11-26-neetcode-tree-reconstruction|station 6: Building and Serializing Trees]].
+
+Three ways to walk in this order (recursion, an explicit stack and [[en/concepts/morris-traversal|Morris]]) are in [[en/problems/binary-tree-postorder-traversal|Binary Tree Postorder Traversal]].

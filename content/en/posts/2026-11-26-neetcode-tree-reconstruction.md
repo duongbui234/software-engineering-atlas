@@ -94,6 +94,9 @@ At each node, use `max(0, gain(child))` so a child branch that reduces the sum c
 | [[en/problems/construct-binary-tree-from-preorder-and-inorder-traversal\|LC-0105 · Construct Binary Tree]] | Read the root in preorder and use its inorder position to split the two calls. |
 | [[en/problems/binary-tree-maximum-path-sum\|LC-0124 · Binary Tree Maximum Path Sum]] | Traverse in postorder, return one branch, and try combining both branches in the answer. |
 | [[en/problems/serialize-and-deserialize-binary-tree\|LC-0297 · Serialize and Deserialize Binary Tree]] | Use a null marker so each reader call knows when a subtree ends. |
+| [[en/problems/construct-quad-tree\|LC-0427 · Construct Quad Tree]] | Build a tree from a grid: each call takes a square region and splits it among four child calls. |
+
+Construct Quad Tree still splits at the root, but the root is a square region of the grid and each internal node has four children. A uniform region becomes a leaf of a [[en/concepts/quadtree|quadtree]]. Checking regions with a 2D prefix sum, or merging four leaves bottom-up, gives O(n²) time. The problem page has its own code.
 
 ## Runnable example
 

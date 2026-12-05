@@ -10,15 +10,15 @@ stations:
   - name: "Linked List Pointers"
     concepts: [Linked List, Dummy Node, Fast and Slow Pointers, In-place Pointer Reversal, Euclidean Algorithm]
   - name: "Advanced Linked Lists"
-    concepts: [Doubly Linked List, Node Interleaving, Carry Propagation, Divide-and-Conquer Merge]
+    concepts: [Doubly Linked List, Node Interleaving, Carry Propagation, Divide-and-Conquer Merge, Frequency Buckets]
   - name: "Tree Recursion"
-    concepts: [Binary Tree, Post-order Traversal, Recursion Depth Limit, Tree Hashing]
+    concepts: [Binary Tree, Post-order Traversal, Recursion Depth Limit, Tree Hashing, Morris Traversal, Tree DP]
   - name: "Binary Search Trees"
-    concepts: [Binary Search Tree, In-order Traversal, Bounds Propagation, Lowest Common Ancestor]
+    concepts: [Binary Search Tree, In-order Traversal, Bounds Propagation, Lowest Common Ancestor, In-order Successor]
   - name: "Level Order and Carried State"
     concepts: [Breadth-First Search, Level Size Snapshot, Pre-order Traversal, Path State]
   - name: "Building and Serializing Trees"
-    concepts: [Tree Reconstruction, Inorder Interval, Null Marker, Tree Serialization, Downward Path Gain]
+    concepts: [Tree Reconstruction, Inorder Interval, Null Marker, Tree Serialization, Downward Path Gain, Quadtree]
   - name: "Tries"
     concepts: [Trie, Terminal Marker, Wildcard Branching, Trie Prefix Pruning, Sparse Trie Children]
 ---

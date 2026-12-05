@@ -16,3 +16,5 @@ The non-recursive version uses a [[en/concepts/stack|stack]]: go left as far as 
 Read more in [[en/posts/2026-11-25-neetcode-binary-search-tree|station 4: Binary Search Trees]].
 
 Read more in [[en/posts/2026-11-26-neetcode-tree-reconstruction|station 6: Building and Serializing Trees]].
+
+Three ways to walk in this order (recursion, an explicit stack and [[en/concepts/morris-traversal|Morris]]) are in [[en/problems/binary-tree-inorder-traversal|Binary Tree Inorder Traversal]].

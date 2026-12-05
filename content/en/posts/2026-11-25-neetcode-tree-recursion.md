@@ -26,7 +26,7 @@ sources:
 > - **Skewed trees break the call stack**: Python stops at 997 nodes, Node at about 14,000, Java at about 39,000, while Go runs 10⁶ levels. See [[en/concepts/recursion-depth-limit|Recursion Depth Limit]].
 
 > [!info] Context
-> Station 3 of **the NeetCode Line: Linked Structures**, the first station about trees. [[en/posts/2026-11-24-neetcode-linked-list|Station 1]] and [[en/posts/2026-11-24-neetcode-advanced-linked-list|station 2]] work with nodes that have **one** pointer, `next`; the nodes at this station have **two**, `left` and `right`. All six problems are Easy and all are solved with the same recursive template. You need no prior knowledge of trees or recursion; both are explained right in the post.
+> Station 3 of **the NeetCode Line: Linked Structures**, the first station about trees. [[en/posts/2026-11-24-neetcode-linked-list|Station 1]] and [[en/posts/2026-11-24-neetcode-advanced-linked-list|station 2]] work with nodes that have **one** pointer, `next`; the nodes at this station have **two**, `left` and `right`. All eleven problems on the station (nine Easy, two Medium) are solved with the same recursive template. You need no prior knowledge of trees or recursion; both are explained right in the post.
 
 > [!abstract]- Quick glossary for this post (click to open)
 > - **Node, pointer, `null`**: see [[en/posts/2026-11-24-neetcode-linked-list|station 1]].
@@ -137,7 +137,7 @@ The function has to send two pieces of information upward: the height, and "is a
 
 [[en/problems/maximum-depth-of-binary-tree|Maximum Depth of Binary Tree]] is the template in its tightest form: what goes up to the parent is the answer itself, `1 + max(left, right)`. It is also the easiest one to rewrite without recursion: a stack holds (node, depth) pairs, and the order they come out in does not matter.
 
-### Six problems, one template
+### Eleven problems on this station
 
 | Problem | What differs | Returned to the parent | Running best | Time, extra memory |
 |---|---|---|---|---|
@@ -147,10 +147,17 @@ The function has to send two pieces of information upward: the height, and "is a
 | [[en/problems/balanced-binary-tree\|Balanced Binary Tree]] | must report failure upward and stop early | height or -1 | no | O(n), O(h) |
 | [[en/problems/same-tree\|Same Tree]] | walks two trees side by side | true or false | no | O(min(m, n)), O(h) |
 | [[en/problems/subtree-of-another-tree\|Subtree of Another Tree]] | tries every node as a root, calling Same Tree each time | true or false | no | O(m · n), O(h); tree hashing O(m + n) |
+| [[en/problems/binary-tree-inorder-traversal\|Binary Tree Inorder Traversal]] | records the node between its children; the loop goes left as far as possible, then pops | nothing, appends to a list | no | O(n), O(h); Morris O(1) |
+| [[en/problems/binary-tree-preorder-traversal\|Binary Tree Preorder Traversal]] | records the node before its children; the stack pushes the right child first | nothing, appends to a list | no | O(n), O(h); Morris O(1) |
+| [[en/problems/binary-tree-postorder-traversal\|Binary Tree Postorder Traversal]] | records the node after its children; the loop remembers the last recorded node | nothing, appends to a list | no | O(n), O(h); Morris O(1) |
+| [[en/problems/house-robber-iii\|House Robber III]] | each node is taken or skipped, and the parent needs both answers | a pair (take, skip) | no | O(n), O(h) |
+| [[en/problems/delete-leaves-with-a-given-value\|Delete Leaves With a Given Value]] | deletes after handling both children, because the parent may have just become a leaf | the new root of the subtree, possibly empty | no | O(n), O(h) |
+
+The three traversal problems ask exactly "in which order are nodes visited", and how to drop recursion when the tree is too deep: an explicit [[en/concepts/stack|stack]] replaces the call stack, and [[en/concepts/morris-traversal|Morris]] borrows the tree's empty pointers for a while so it needs no stack at all. House Robber III and Delete Leaves use the station's post-order template unchanged: House Robber III returns two numbers to the parent instead of one, and Delete Leaves returns the repaired subtree itself for the parent to reattach. The five problem pages have their own code.
 
 ### When the tree is too deep: each language's recursion limit
 
-Recursion uses a call stack as deep as the tree is tall. A balanced tree of 10⁶ nodes is only about 20 tall; the random 10⁶-node tree in the measurement file is 25 tall. But a **skewed** tree, one child per node, is exactly as tall as its node count. The six problems' constraints range from 100 nodes (226, 100) to 5,000 (110), 2,000 (572) and 10⁴ nodes (104, 543): the last three are large enough for a skewed tree to exceed Python's default limit. Measuring recursive `maxDepth` on a skewed chain:
+Recursion uses a call stack as deep as the tree is tall. A balanced tree of 10⁶ nodes is only about 20 tall; the random 10⁶-node tree in the measurement file is 25 tall. But a **skewed** tree, one child per node, is exactly as tall as its node count. The first six problems' constraints range from 100 nodes (226, 100) to 5,000 (110), 2,000 (572) and 10⁴ nodes (104, 543): the last three are large enough for a skewed tree to exceed Python's default limit. Measuring recursive `maxDepth` on a skewed chain:
 
 | Language | Default limit | Measured | Past the limit |
 |---|---|---|---|
@@ -185,7 +192,7 @@ The extra time comes from the node → height hash map and the `(node, flag)` tu
 
 [TypeScript](../code/neetcode-tree-recursion/tree-recursion.ts) · [Python](../code/neetcode-tree-recursion/tree_recursion.py) · [Go](../code/neetcode-tree-recursion/tree_recursion.go) · [Java](../code/neetcode-tree-recursion/tree-recursion.java) · [JavaScript](../code/neetcode-tree-recursion/tree-recursion.js)
 
-Each file builds trees from level-order arrays, solves all six problems and runs 16 shared cases: a problem-style example for each problem, an empty tree (226), a tree with only a right branch (104), a longest path not through the root (543), a balanced root with unbalanced children (110), same values in a different shape (100), and a head that matches with extra nodes below (572). Case 15 generates 300 random trees with mulberry32 and checks each solution against a slow reference: diameter and balance recompute the height at every node, recursive depth is compared with the iterative one, inverting twice must give back the original tree, and a subtree copied out of the tree itself must be found. The last case runs the iterative version on a 100,000-node skewed chain. After the checks, each file prints the measurements above.
+The shared code builds trees from level-order arrays, solves the first six problems in the table and runs 16 shared cases: a problem-style example for each problem, an empty tree (226), a tree with only a right branch (104), a longest path not through the root (543), a balanced root with unbalanced children (110), same values in a different shape (100), and a head that matches with extra nodes below (572). Case 15 generates 300 random trees with mulberry32 and checks each solution against a slow reference: diameter and balance recompute the height at every node, recursive depth is compared with the iterative one, inverting twice must give back the original tree, and a subtree copied out of the tree itself must be found. The last case runs the iterative version on a 100,000-node skewed chain. After the checks, each file prints the measurements above.
 
 The three single-tree problems: Invert Binary Tree, Maximum Depth of Binary Tree, Diameter of Binary Tree.
 

@@ -91,10 +91,13 @@ Building the trie processes O(S) characters, where S is the total word length. F
 | [[en/problems/implement-trie-prefix-tree\|LC-0208 · Implement Trie]] | Follow a string and choose between a terminal check and a path check. |
 | [[en/problems/design-add-and-search-words-data-structure\|LC-0211 · Design Add and Search Words]] | At a dot, try the existing children and carry the pattern position. |
 | [[en/problems/word-search-ii\|LC-0212 · Word Search II]] | Search board paths, carry a trie node, and restore cells during backtracking. |
+| [[en/problems/extra-characters-in-a-string\|LC-2707 · Extra Characters in a String]] | From each position, walk the trie to list the words starting there, then take the minimum in a DP table over suffixes. |
+
+Problem 2707 uses the trie as a word lister: a missing edge stops the loop over end points, and a terminal marker updates the answer before the walk continues. Choosing which word to take is left to dynamic programming, as in [[en/problems/word-break|Word Break]] on the DP line. The problem page has its own code files.
 
 ## Runnable example
 
-All five versions check the same 13 cases. These cover an existing prefix that has not been stored as a word, adding a short word after a longer one, wildcard patterns, diagonal moves, and attempted cell reuse. The board example uses lowercase ASCII letters, stores words at terminal nodes, and sorts the results to make the tests easy to compare.
+The shared code solves the first three problems in the table. All five versions check the same 13 cases. These cover an existing prefix that has not been stored as a word, adding a short word after a longer one, wildcard patterns, diagonal moves, and attempted cell reuse. The board example uses lowercase ASCII letters, stores words at terminal nodes, and sorts the results to make the tests easy to compare.
 
 Download [TypeScript](../code/neetcode-trie/trie-station.ts), [Python](../code/neetcode-trie/trie_station.py), [Go](../code/neetcode-trie/trie_station.go), [Java](../code/neetcode-trie/trie-station.java), or [JavaScript](../code/neetcode-trie/trie-station.js). Run with `node trie-station.ts`, `python3 trie_station.py`, `go run trie_station.go`, `java trie-station.java`, or `node trie-station.js`.
 

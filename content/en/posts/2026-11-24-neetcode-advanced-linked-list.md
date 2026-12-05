@@ -165,7 +165,7 @@ Each round keeps `groupPrev`, the node right before the block (the dummy node at
 
 Each node is visited twice (count, then reverse): O(n) time, O(1) memory.
 
-### Six problems, six techniques
+### Seven problems on this station
 
 | Problem | Paired with | Station 1 technique reused | Time, extra memory |
 |---|---|---|---|
@@ -175,6 +175,9 @@ Each node is visited twice (count, then reverse): O(n) time, O(1) memory.
 | [[en/problems/find-the-duplicate-number\|Find the Duplicate Number]] | the array as pointers | fast and slow | O(n), O(1) |
 | [[en/problems/merge-k-sorted-lists\|Merge k Sorted Lists]] | heap or divide and conquer | two-list merge | O(N log k), O(k) for the array of list heads |
 | [[en/problems/reverse-nodes-in-k-group\|Reverse Nodes in k-Group]] | counting k steps ahead | pointer reversal, dummy node | O(n), O(1) |
+| [[en/problems/lfu-cache\|LFU Cache]] | hash map and one list per frequency | dummy node (one per bucket) | O(1) per operation, O(capacity) |
+
+LFU Cache extends LRU Cache with one more criterion: the evicted key is the least frequently used one, and on a tie the least recently used. Each frequency gets its own doubly linked list, called a [[en/concepts/frequency-buckets|frequency bucket]], plus a `minFreq` variable pointing at the lowest one. The problem page has its own code and compares this with scanning the whole cache.
 
 ### Under the hood in five languages
 

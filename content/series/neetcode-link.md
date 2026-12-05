@@ -9,15 +9,15 @@ stations:
   - name: "Con trỏ trên danh sách liên kết"
     concepts: [Linked List, Dummy Node, Fast and Slow Pointers, In-place Pointer Reversal, Euclidean Algorithm]
   - name: "Danh sách liên kết nâng cao"
-    concepts: [Doubly Linked List, Node Interleaving, Carry Propagation, Divide-and-Conquer Merge]
+    concepts: [Doubly Linked List, Node Interleaving, Carry Propagation, Divide-and-Conquer Merge, Frequency Buckets]
   - name: "Đệ quy trên cây"
-    concepts: [Binary Tree, Post-order Traversal, Recursion Depth Limit, Tree Hashing]
+    concepts: [Binary Tree, Post-order Traversal, Recursion Depth Limit, Tree Hashing, Morris Traversal, Tree DP]
   - name: "Cây nhị phân tìm kiếm"
-    concepts: [Binary Search Tree, In-order Traversal, Bounds Propagation, Lowest Common Ancestor]
+    concepts: [Binary Search Tree, In-order Traversal, Bounds Propagation, Lowest Common Ancestor, In-order Successor]
   - name: "Duyệt theo tầng và mang trạng thái"
     concepts: [Breadth-First Search, Level Size Snapshot, Pre-order Traversal, Path State]
   - name: "Dựng và mã hóa cây"
-    concepts: [Tree Reconstruction, Inorder Interval, Null Marker, Tree Serialization, Downward Path Gain]
+    concepts: [Tree Reconstruction, Inorder Interval, Null Marker, Tree Serialization, Downward Path Gain, Quadtree]
   - name: "Trie"
     concepts: [Trie, Terminal Marker, Wildcard Branching, Trie Prefix Pruning, Sparse Trie Children]
 ---

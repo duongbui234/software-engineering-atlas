@@ -26,7 +26,7 @@ sources:
 > - Knob three: **skipping duplicates**. Sort, then at the same level skip a value equal to the sibling just before it. Once sorted, you can also cut the whole rest of a branch as soon as the current number exceeds the remainder.
 
 > [!info] Context
-> This is the first station of [[en/series/neetcode-misc|the NeetCode Line: Mixed Techniques]], the line that gathers NeetCode 150's remaining groups: backtracking, greedy, intervals, matrices, math and bit manipulation. I met backtracking once already, in Generate Parentheses at [[en/posts/2026-11-23-neetcode-stack|station ARR-06: Stack]]. This station turns it into one reusable template for five problems. You only need arrays, loops and recursive functions.
+> This is the first station of [[en/series/neetcode-misc|the NeetCode Line: Mixed Techniques]], the line that gathers NeetCode 150's remaining groups: backtracking, greedy, intervals, matrices, math and bit manipulation. I met backtracking once already, in Generate Parentheses at [[en/posts/2026-11-23-neetcode-stack|station ARR-06: Stack]]. This station turns it into one reusable template for seven problems. You only need arrays, loops and recursive functions.
 
 > [!abstract]- Quick glossary for this post (click to open)
 > - [[en/concepts/backtracking|Backtracking]] means trying one choice, going on, then undoing it to try another.
@@ -125,7 +125,7 @@ For the two sum problems, a sorted array gives one more right: if `nums[i]` alre
 
 The number of tree nodes is the cost. Subsets has 2ⁿ nodes, and each copies a `path` of length at most n, so O(n·2ⁿ). Letter Combinations has at most 4ⁿ leaves for n digits (keys 7 and 9 carry four letters). Combination Sum has no neat formula in n; the tree is at most `target / min` levels deep, and pruning keeps it far below that bound.
 
-### Five problems at one station
+### Seven problems at one station
 
 | Problem | What differs |
 |---|---|
@@ -134,6 +134,10 @@ The number of tree nodes is the cost. Subsets has 2ⁿ nodes, and each copies a 
 | [[en/problems/combination-sum\|Combination Sum]] | Record when the remainder is 0; the child starts again at `i` because reuse is allowed; `break` once a number exceeds the remainder. |
 | [[en/problems/combination-sum-ii\|Combination Sum II]] | Each number is used once (`i + 1`) and the array has repeats, so it needs both same-level duplicate skipping and `break`. |
 | [[en/problems/letter-combinations-of-a-phone-number\|Letter Combinations of a Phone Number]] | A level is a digit position and there is no `start`; each level picks one letter of that key and records at the leaves. An empty string gives an empty list. |
+| [[en/problems/sum-of-all-subset-xor-totals\|Sum of All Subset XOR Totals]] | The Subsets tree, but each node adds a number (the subset's XOR) instead of copying `path`. Counting bit by bit also gives the formula `OR · 2ⁿ⁻¹`. |
+| [[en/problems/combinations\|Combinations]] | The numbers are 1..n, and it records only when `path` holds k numbers; it prunes when too few numbers remain behind (`i ≤ n − need + 1`). |
+
+The two new problems sit at the two ends of the first knob. Sum of All Subset XOR Totals records at every node like Subsets, and since the partial solution is just a number passed by value, it needs no undo step. Combinations records only at level k, and that is exactly what lets it prune every branch that can no longer collect enough numbers: the tree keeps exactly C(n + 1, k) nodes. Both problem pages have their own code.
 
 ## Runnable example
 
@@ -257,7 +261,7 @@ fn subsets(nums: &[i32]) -> Vec<Vec<i32>> {
 }
 ```
 
-The tabs show the Subsets template. Each file also has the other four functions and runs 17 cases, compared without regard to order: sort inside each combination, then sort the whole list. Four large cases check only the count and that no combination repeats: 1024 subsets of 10 numbers, 16 distinct subsets of `[4, 4, 1, 4, 2]`, 18 combinations of `[2, 3, 5, 7]` summing to 20, and 256 strings for `7979`. The expected answers were computed beforehand by an independent brute force with `itertools`.
+The tabs show the Subsets template. Each file also has the other four functions, covering the first five problems in the table, and runs 17 cases, compared without regard to order: sort inside each combination, then sort the whole list. Four large cases check only the count and that no combination repeats: 1024 subsets of 10 numbers, 16 distinct subsets of `[4, 4, 1, 4, 2]`, 18 combinations of `[2, 3, 5, 7]` summing to 20, and 256 strings for `7979`. The expected answers were computed beforehand by an independent brute force with `itertools`.
 
 ```text
 17/17 cases passed

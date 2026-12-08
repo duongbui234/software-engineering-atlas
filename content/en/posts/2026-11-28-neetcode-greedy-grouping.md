@@ -1,6 +1,6 @@
 ---
 title: "Greedy Grouping"
-description: "Four problems have to decide which elements go together, and in each one some element or candidate is forced into exactly one choice, so the greedy needs no guessing, only the eye to spot that forced choice."
+description: "Eight problems have to decide which elements go together, and in each one some element or candidate is forced into exactly one choice, so the greedy needs no guessing, only the eye to spot that forced choice."
 date: 2026-11-28T17:00:00+07:00
 tags: [algorithms, neetcode, greedy]
 type: learn
@@ -19,6 +19,7 @@ sources:
 > [!tldr] Quick read
 > - The previous station ([[en/posts/2026-11-28-neetcode-greedy-array|MISC-03]]) walked the array once and dropped whatever was surely useless. This station asks a different question: **which element has to share a group with which?** The trick is to find the element whose choice is **forced**, not the choice that looks best.
 > - Four forced rules: the smallest remaining card can only *open* a group (Hand of Straights); a triplet that overshoots the target at any position can never be used (Merge Triplets); a part must reach the last occurrence of every letter in it (Partition Labels); the possible counts of open brackets always form a range `[lo, hi]` (Valid Parenthesis String).
+> - The four added problems ask the same "who is forced?": the heaviest person (Boats to Save People), the customer paying with a ten (Lemonade Change), whoever moves first (Dota2 Senate), the rule with each neighbor (Candy). The first two still leave one real choice, so they also need an [[en/concepts/exchange-argument|exchange argument]].
 > - The safety argument here is stronger than an exchange: **every valid answer has to do exactly what the greedy does**, so doing it first loses nothing; and when the greedy says "impossible", no grouping works.
 > - Opening a group at an arbitrary card is wrong: with `[1, 2, 3, 4]` and groups of 2, opening at card 2 gives `{2, 3}` and leaves 1 and 4 stranded, while `{1, 2}, {3, 4}` works.
 
@@ -139,7 +140,7 @@ flowchart TB
 
 At the `)` step, the value −1 is ruled out because the reading "both stars are `)`" has closed too much. One O(n) pass, O(1) memory. Another approach is dynamic programming over substrings ([[en/concepts/interval-dp|Interval DP]]), which costs O(n³) time and O(n²) memory.
 
-### Four problems at one station
+### Eight problems at one station
 
 | Problem | What differs |
 |---|---|
@@ -147,6 +148,12 @@ At the `)` step, the value −1 is ruled out because the reading "both stars are
 | [[en/problems/merge-triplets-to-form-target-triplet\|Merge Triplets to Form Target Triplet]] | No sorting needed. Filter out the overshooting triplets, then three flags are enough: has each position been hit exactly by a safe triplet. |
 | [[en/problems/partition-labels\|Partition Labels]] | Returns the part lengths, not true/false. Keep `end` as the max of `last` over the open part; cut when `i == end`. |
 | [[en/problems/valid-parenthesis-string\|Valid Parenthesis String]] | The groups here are bracket pairs. Keep the range `[lo, hi]`; `hi < 0` fails at once, `lo` is clamped to 0, and the end needs `lo == 0`. |
+| [[en/problems/boats-to-save-people\|Boats to Save People]] | Groups of at most two, under a weight limit. Sort, two pointers: the heaviest person always boards, the lightest rides along if they fit. |
+| [[en/problems/lemonade-change\|Lemonade Change]] | No sorting needed. Count fives and tens; a ten forces one five as change, a twenty prefers `10 + 5` because a five can do every job a ten can. |
+| [[en/problems/dota2-senate\|Dota2 Senate]] | Two queues of indices, one per party. Whoever comes first bans the nearest opponent, then rejoins the back of the queue with index `i + n`. |
+| [[en/problems/candy\|Candy]] | Two passes: left to right for the rule with the left neighbor, right to left for the right neighbor; each child takes the max of the two passes. |
+
+The four added problems ask the same question, "who is forced?", in four ways. In Boats to Save People, the heaviest person has only two options: ride with the lightest or ride alone, and an [[en/concepts/exchange-argument|exchange argument]] shows that pairing them costs no extra boat. In Lemonade Change, a ten has only one way to be changed, while a twenty has two and `10 + 5` never loses. Dota2 Senate and Candy do not split into groups but take turns: whoever moves first bans the nearest opponent at once, and each child gets the fewest candies that satisfy the rule with both neighbors. The problem pages have their own code.
 
 ## Runnable example
 

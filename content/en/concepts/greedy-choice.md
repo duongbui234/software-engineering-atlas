@@ -12,3 +12,5 @@ Greedy means that at each step I take what looks best right now and move on, wit
 Read more in [[en/posts/2026-11-28-neetcode-greedy-array|MISC-03]].
 
 Sometimes greedy is right and provable: [[en/problems/integer-break|Integer Break]] cuts only into pieces of 3 (plus one or two pieces of 2), and [[en/problems/best-time-to-buy-and-sell-stock-ii|Best Time to Buy and Sell Stock II]] adds up every rise between two consecutive days.
+
+The usual proof is an [[en/concepts/exchange-argument|exchange argument]], as in [[en/problems/boats-to-save-people|Boats to Save People]] and [[en/problems/lemonade-change|Lemonade Change]]. [[en/problems/candy|Candy]] gives each child exactly its lower bound from two scans, and [[en/problems/dota2-senate|Dota2 Senate]] bans the opponent who acts soonest.

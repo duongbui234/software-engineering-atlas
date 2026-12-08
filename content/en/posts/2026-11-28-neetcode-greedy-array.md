@@ -1,6 +1,6 @@
 ---
 title: "Greedy on Arrays"
-description: "Four problems need only one left-to-right pass over the array with a couple of numbers in hand, and the part worth learning is why dropping a prefix or a candidate can never lose the best answer."
+description: "Six problems need only one left-to-right pass over the array with a couple of numbers in hand, and the part worth learning is why dropping a prefix or a candidate can never lose the best answer."
 date: 2026-11-28T16:00:00+07:00
 tags: [algorithms, neetcode, greedy]
 type: learn
@@ -20,8 +20,8 @@ sources:
 
 > [!tldr] Quick read
 > - The two previous stations ([[en/posts/2026-11-28-neetcode-subsets-combinations|MISC-01]], [[en/posts/2026-11-28-neetcode-permutations-search|MISC-02]]) tried every choice and then undid it. This station does the opposite: **walk the array once from left to right, keep one or two numbers, and at each cell decide right away by a local rule**, never going back.
-> - The four problems differ only in the number they keep: the running sum `run` (Maximum Subarray), the farthest reach `reach` (Jump Game), the layer end `end` plus `far` (Jump Game II), the tank `tank` (Gas Station).
-> - A local rule is only trustworthy when it comes with a reason. In all four problems the reason has the same shape: **what gets dropped (a negative prefix, a starting station) surely does not hold a better answer**.
+> - The six problems differ only in the number they keep: the running sum `run` (Maximum Subarray), the farthest reach `reach` (Jump Game), the layer end `end` plus `far` (Jump Game II), the tank `tank` (Gas Station), a pair of largest and smallest sums (Maximum Sum Circular Subarray), the start `start` of the live segment (Longest Turbulent Subarray).
+> - A local rule is only trustworthy when it comes with a reason. In all six problems the reason has the same shape: **what gets dropped (a negative prefix, a starting station) surely does not hold a better answer**.
 > - Greedy is not always right. Making change for `6` with coins `{1, 3, 4}` by "take the biggest coin first" uses 3 coins, while `3 + 3` needs only 2.
 
 > [!info] Context
@@ -73,7 +73,7 @@ flowchart TB
   H --> I
 ```
 
-The four result boxes are the four problems of the station. The only thing that changes between them is the number in the notebook.
+The four result boxes are the station's first four problems; the two added later are variants of the first box. The only thing that changes between them is the number in the notebook.
 
 ## The problem: choosing locally without seeing what comes next
 
@@ -90,7 +90,7 @@ That question has an answer, and the answer is not "hope". Making change is the 
 
 ### The shared template: one pass, a small state, one rule
 
-All four solutions have the same shape:
+All six solutions have the same shape:
 
 1. Initialize one or two state variables (a sum, a farthest reach, a tank).
 2. Walk `i` from left to right exactly once.
@@ -159,7 +159,7 @@ flowchart TB
   E --> F
 ```
 
-### Four problems at one station
+### Six problems at one station
 
 | Problem | What differs |
 |---|---|
@@ -167,6 +167,10 @@ flowchart TB
 | [[en/problems/jump-game\|Jump Game]] | Keep `reach`; any cell outside `reach` means stuck. Returns true/false, does not count jumps. |
 | [[en/problems/jump-game-ii\|Jump Game II]] | Keep `end` (end of the layer being scanned) and `far` (farthest reach of the next layer). Hitting `end` increments `jumps`. The problem guarantees the goal is always reachable. |
 | [[en/problems/gas-station\|Gas Station]] | The array is a circle, but it is still walked in one straight pass. Keep `tank` and `total`; when `tank` is negative, `start = i + 1`. Check `total` at the end. |
+| [[en/problems/maximum-sum-circular-subarray\|Maximum Sum Circular Subarray]] | Kadane on a circular array. A wrapping segment is the complement of a contiguous middle segment, so run a `min` copy too and take `max(bestMax, total − bestMin)`. On an all-negative array, return `bestMax`. |
+| [[en/problems/longest-turbulent-subarray\|Longest Turbulent Subarray]] | Keep the `start` of the alternating up-down segment. Two steps the same way set `start = i − 1`; two equal numbers set `start = i`. |
+
+Maximum Sum Circular Subarray reuses the anchor problem twice: once to find the largest segment, once to find the smallest segment to drop. Longest Turbulent Subarray is the [[en/concepts/restart-argument|restart argument]] in its leanest form, with a single number `start`. Both problem pages have their own code sets.
 
 ## Runnable example
 
@@ -549,7 +553,7 @@ fn can_complete_circuit(gas: &[i32], cost: &[i32]) -> i32 {
 }
 ```
 
-The tabs show all four functions of the file. Each file also runs 19 cases: five for Maximum Subarray (including an all-negative array and a one-element array), five for Jump Game, five for Jump Game II and four for Gas Station (including a case with too little gas and a case whose total is exactly 0). The expected answers were computed beforehand by an independent brute force: trying every segment, searching the graph of cells, dynamic programming for the jump count, and trying every starting station.
+The tabs show all four functions of the file, one for each of the first four problems in the table. Each file also runs 19 cases: five for Maximum Subarray (including an all-negative array and a one-element array), five for Jump Game, five for Jump Game II and four for Gas Station (including a case with too little gas and a case whose total is exactly 0). The expected answers were computed beforehand by an independent brute force: trying every segment, searching the graph of cells, dynamic programming for the jump count, and trying every starting station.
 
 ```text
 19/19 cases passed

@@ -25,7 +25,7 @@ sources:
 > - Núm thứ ba: **bỏ trùng**. Sắp xếp, rồi ở cùng một tầng bỏ qua giá trị bằng anh em đứng ngay trước. Đã sắp xếp thì còn cắt được cả nhánh khi số đang xét vượt quá phần còn lại.
 
 > [!info] Bối cảnh
-> Đây là ga đầu tiên của [[series/neetcode-misc|tuyến NeetCode: Kỹ thuật tổng hợp]], tuyến gom các nhóm bài còn lại của NeetCode 150: quay lui, tham lam, khoảng, ma trận, số học và thao tác bit. Mình đã gặp quay lui một lần ở bài Generate Parentheses trong [[posts/2026-11-23-neetcode-stack|ga ARR-06: Ngăn xếp]]. Ga này biến nó thành một khuôn dùng lại được cho năm bài. Bạn chỉ cần biết mảng, vòng lặp và hàm đệ quy.
+> Đây là ga đầu tiên của [[series/neetcode-misc|tuyến NeetCode: Kỹ thuật tổng hợp]], tuyến gom các nhóm bài còn lại của NeetCode 150: quay lui, tham lam, khoảng, ma trận, số học và thao tác bit. Mình đã gặp quay lui một lần ở bài Generate Parentheses trong [[posts/2026-11-23-neetcode-stack|ga ARR-06: Ngăn xếp]]. Ga này biến nó thành một khuôn dùng lại được cho bảy bài. Bạn chỉ cần biết mảng, vòng lặp và hàm đệ quy.
 
 > [!abstract]- Từ điển nhanh cho bài này (bấm để mở)
 > - [[concepts/backtracking|Backtracking]] (quay lui) là thử một lựa chọn, đi tiếp, rồi gỡ nó ra để thử lựa chọn khác.
@@ -124,7 +124,7 @@ Với hai bài có tổng, mảng đã sắp xếp cho thêm một quyền: nế
 
 Số nút của cây là thước đo chi phí. Subsets có 2ⁿ nút, mỗi nút chép một `path` dài tối đa n, nên O(n·2ⁿ). Letter Combinations có tối đa 4ⁿ lá với n chữ số (phím 7 và 9 có bốn chữ). Combination Sum không có công thức gọn theo n; cây sâu tối đa `target / min` tầng, và cắt nhánh làm nó nhỏ hơn nhiều so với cận đó.
 
-### Năm bài trên cùng một ga
+### Bảy bài trên cùng một ga
 
 | Bài | Điểm khác |
 |---|---|
@@ -133,6 +133,10 @@ Số nút của cây là thước đo chi phí. Subsets có 2ⁿ nút, mỗi nú
 | [[problems/combination-sum\|Combination Sum]] | Ghi khi phần còn lại bằng 0; nhánh con bắt đầu lại từ `i` vì được dùng lại; `break` khi số vượt phần còn lại. |
 | [[problems/combination-sum-ii\|Combination Sum II]] | Mỗi số dùng một lần (`i + 1`) và mảng có trùng, nên cần cả bỏ trùng ở cùng tầng lẫn `break`. |
 | [[problems/letter-combinations-of-a-phone-number\|Letter Combinations of a Phone Number]] | Tầng là vị trí chữ số, không có `start`; mỗi tầng chọn một chữ của phím đó và ghi ở lá. Chuỗi rỗng cho danh sách rỗng. |
+| [[problems/sum-of-all-subset-xor-totals\|Sum of All Subset XOR Totals]] | Cây của Subsets, nhưng ở mỗi nút cộng một số (XOR của tập) thay vì chép `path`. Đếm theo bit còn cho công thức `OR · 2ⁿ⁻¹`. |
+| [[problems/combinations\|Combinations]] | Các số là 1..n, chỉ ghi khi `path` đủ k số; cắt nhánh khi phía sau không còn đủ số (`i ≤ n − need + 1`). |
+
+Hai bài mới đứng ở hai đầu của núm thứ nhất. Sum of All Subset XOR Totals ghi ở mọi nút như Subsets, và vì lời giải dở dang chỉ là một số truyền theo giá trị, nó không cần gỡ lựa chọn. Combinations chỉ ghi ở tầng k, và chính điều đó cho phép cắt mọi nhánh không còn đủ số: cây còn đúng C(n + 1, k) nút. Hai trang bài có các bộ mã riêng.
 
 ## Ví dụ chạy được
 
@@ -256,7 +260,7 @@ fn subsets(nums: &[i32]) -> Vec<Vec<i32>> {
 }
 ```
 
-Các tab trích khuôn Subsets. Mỗi file còn có bốn hàm còn lại và chạy 17 ca, so sánh không phụ thuộc thứ tự: sắp xếp bên trong từng tổ hợp, rồi sắp xếp cả danh sách. Bốn ca lớn chỉ kiểm số lượng và việc không có tổ hợp trùng: 1024 tập con của 10 số, 16 tập con khác nhau của `[4, 4, 1, 4, 2]`, 18 tổ hợp của `[2, 3, 5, 7]` có tổng 20, và 256 chuỗi cho `7979`. Đáp án mong đợi được tính trước bằng vét cạn độc lập với `itertools`.
+Các tab trích khuôn Subsets. Mỗi file còn có bốn hàm còn lại, phủ năm bài đầu trong bảng, và chạy 17 ca, so sánh không phụ thuộc thứ tự: sắp xếp bên trong từng tổ hợp, rồi sắp xếp cả danh sách. Bốn ca lớn chỉ kiểm số lượng và việc không có tổ hợp trùng: 1024 tập con của 10 số, 16 tập con khác nhau của `[4, 4, 1, 4, 2]`, 18 tổ hợp của `[2, 3, 5, 7]` có tổng 20, và 256 chuỗi cho `7979`. Đáp án mong đợi được tính trước bằng vét cạn độc lập với `itertools`.
 
 ```text
 17/17 ca đúng

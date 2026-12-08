@@ -1,6 +1,6 @@
 ---
 title: "Tham lam theo nhóm"
-description: "Bốn bài phải quyết phần tử nào đi chung với phần tử nào, và ở mỗi bài có một phần tử hay một ứng viên bị ép vào đúng một lựa chọn, nên tham lam không cần đoán mà chỉ cần nhận ra lựa chọn bị ép đó."
+description: "Tám bài phải quyết phần tử nào đi chung với phần tử nào, và ở mỗi bài có một phần tử hay một ứng viên bị ép vào đúng một lựa chọn, nên tham lam không cần đoán mà chỉ cần nhận ra lựa chọn bị ép đó."
 date: 2026-11-28T17:00:00+07:00
 tags: [algorithms, neetcode, greedy]
 type: learn
@@ -18,6 +18,7 @@ sources:
 > [!tldr] Đọc nhanh
 > - Ga trước ([[posts/2026-11-28-neetcode-greedy-array|MISC-03]]) đi mảng một lượt và bỏ đi thứ chắc chắn vô dụng. Ga này hỏi một câu khác: **phần tử nào phải đi chung nhóm với phần tử nào?** Mẹo là tìm phần tử mà lựa chọn của nó **bị ép**, chứ không phải lựa chọn trông tốt nhất.
 > - Bốn luật bị ép: lá nhỏ nhất còn lại chỉ có thể *mở* một nhóm (Hand of Straights); bộ ba vượt target ở bất kỳ vị trí nào thì không bao giờ dùng được (Merge Triplets); một phần phải kéo tới lần xuất hiện cuối của mọi chữ trong nó (Partition Labels); số ngoặc mở có thể có luôn là một khoảng `[lo, hi]` (Valid Parenthesis String).
+> - Bốn bài thêm sau hỏi cùng câu "ai bị ép?": người nặng nhất (Boats to Save People), khách trả tờ 10 (Lemonade Change), người đến lượt trước (Dota2 Senate), luật với từng hàng xóm (Candy). Hai bài đầu còn một lựa chọn thật, nên cần thêm [[concepts/exchange-argument|lý lẽ đổi chỗ]].
 > - Lý lẽ an toàn ở đây mạnh hơn đổi chỗ: **mọi đáp án hợp lệ đều phải làm đúng điều tham lam làm**, nên làm trước không mất gì; và khi tham lam báo "không được" thì đúng là không cách chia nào được.
 > - Mở nhóm ở một lá tùy ý thì sai: với `[1, 2, 3, 4]` và nhóm cỡ 2, mở ở lá 2 thành `{2, 3}` bỏ lại 1 và 4 lẻ loi, trong khi `{1, 2}, {3, 4}` chia được.
 
@@ -138,7 +139,7 @@ flowchart TB
 
 Ở bước `)`, giá trị −1 bị loại vì cách đọc "cả hai sao đều là `)`" đã đóng quá tay. Một lượt O(n), bộ nhớ O(1). Một cách khác là quy hoạch động trên các đoạn con ([[concepts/interval-dp|Interval DP]]), tốn O(n³) thời gian và O(n²) bộ nhớ.
 
-### Bốn bài trên cùng một ga
+### Tám bài trên cùng một ga
 
 | Bài | Điểm khác |
 |---|---|
@@ -146,6 +147,12 @@ flowchart TB
 | [[problems/merge-triplets-to-form-target-triplet\|Merge Triplets to Form Target Triplet]] | Không cần sắp. Lọc bỏ bộ vượt target, rồi chỉ cần ba cờ: mỗi vị trí có bộ an toàn chạm đúng target chưa. |
 | [[problems/partition-labels\|Partition Labels]] | Trả về độ dài các phần, không phải đúng/sai. Giữ `end` là max của `last` trên phần đang mở; `i == end` thì cắt. |
 | [[problems/valid-parenthesis-string\|Valid Parenthesis String]] | Nhóm ở đây là các cặp ngoặc. Giữ khoảng `[lo, hi]`; `hi < 0` thì sai ngay, `lo` cắt về 0, cuối chuỗi cần `lo == 0`. |
+| [[problems/boats-to-save-people\|Boats to Save People]] | Nhóm cỡ tối đa hai, có giới hạn cân. Sắp xếp, hai con trỏ: người nặng nhất luôn xuống thuyền, người nhẹ nhất đi cùng nếu vừa tải. |
+| [[problems/lemonade-change\|Lemonade Change]] | Không cần sắp. Đếm tờ 5 và tờ 10; tờ 10 bị ép thối một tờ 5, tờ 20 ưu tiên `10 + 5` vì tờ 5 làm được mọi việc của tờ 10. |
+| [[problems/dota2-senate\|Dota2 Senate]] | Hai hàng đợi chỉ số, mỗi phe một hàng. Ai đứng trước thì cấm đối thủ gần nhất, rồi quay lại cuối hàng với chỉ số `i + n`. |
+| [[problems/candy\|Candy]] | Hai lượt quét: trái sang phải cho luật với hàng xóm trái, phải sang trái cho hàng xóm phải; mỗi em lấy max của hai lượt. |
+
+Bốn bài sau hỏi cùng câu "ai bị ép?" theo bốn cách. Ở Boats to Save People, người nặng nhất chỉ có hai đường: đi với người nhẹ nhất hoặc đi một mình, và một [[concepts/exchange-argument|lý lẽ đổi chỗ]] cho thấy ghép như vậy không tốn thêm thuyền. Ở Lemonade Change, tờ 10 chỉ có một cách thối, còn tờ 20 có hai cách mà `10 + 5` không bao giờ thua. Dota2 Senate và Candy không chia nhóm mà xếp lượt: người đến lượt trước cấm ngay đối thủ gần nhất, và mỗi em nhận số kẹo ít nhất thỏa luật với cả hai hàng xóm. Các trang bài có bộ mã riêng.
 
 ## Ví dụ chạy được
 

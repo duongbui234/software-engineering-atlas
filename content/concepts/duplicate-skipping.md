@@ -11,3 +11,5 @@ Khi đề đòi kết quả không lặp, cách nhanh nhất không phải Set m
 Đọc thêm trong bài [[problems/3sum|3Sum]].
 
 Trong quay lui, điều kiện là `i > start && a[i] == a[i − 1]`: chỉ bỏ bản trùng khi nó đứng cạnh nhau **ở cùng một tầng** của cây lựa chọn, còn đi sâu xuống tầng dưới thì vẫn được lấy tiếp bản trùng. Xem [[problems/subsets-ii|Subsets II]] và [[problems/combination-sum-ii|Combination Sum II]].
+
+Với hoán vị không có chỉ số bắt đầu, điều kiện thành `a[i] == a[i − 1] && !used[i − 1]`: xem [[problems/permutations-ii|Permutations II]].

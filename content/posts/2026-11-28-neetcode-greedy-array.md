@@ -1,6 +1,6 @@
 ---
 title: "Tham lam trên mảng"
-description: "Bốn bài chỉ cần đi mảng một lượt từ trái sang phải với vài con số trong tay, và điều đáng học là vì sao bỏ đi một tiền tố hay một ứng viên không bao giờ làm mất đáp án tốt nhất."
+description: "Sáu bài chỉ cần đi mảng một lượt từ trái sang phải với vài con số trong tay, và điều đáng học là vì sao bỏ đi một tiền tố hay một ứng viên không bao giờ làm mất đáp án tốt nhất."
 date: 2026-11-28T16:00:00+07:00
 tags: [algorithms, neetcode, greedy]
 type: learn
@@ -19,8 +19,8 @@ sources:
 
 > [!tldr] Đọc nhanh
 > - Hai ga trước ([[posts/2026-11-28-neetcode-subsets-combinations|MISC-01]], [[posts/2026-11-28-neetcode-permutations-search|MISC-02]]) thử mọi lựa chọn rồi gỡ ra. Ga này làm ngược lại: **đi mảng một lượt từ trái sang phải, giữ một hai con số, và ở mỗi ô quyết ngay theo một luật cục bộ**, không bao giờ quay lại.
-> - Bốn bài chỉ khác nhau ở con số được giữ: tổng chạy `run` (Maximum Subarray), chỗ xa nhất `reach` (Jump Game), cuối lớp `end` cùng `far` (Jump Game II), bình xăng `tank` (Gas Station).
-> - Luật cục bộ chỉ đáng tin khi có lý do. Ở cả bốn bài, lý do có cùng một dạng: **thứ bị bỏ đi (một tiền tố âm, một trạm xuất phát) chắc chắn không chứa đáp án tốt hơn**.
+> - Sáu bài chỉ khác nhau ở con số được giữ: tổng chạy `run` (Maximum Subarray), chỗ xa nhất `reach` (Jump Game), cuối lớp `end` cùng `far` (Jump Game II), bình xăng `tank` (Gas Station), cặp tổng lớn nhất và nhỏ nhất (Maximum Sum Circular Subarray), điểm đầu `start` của đoạn đang sống (Longest Turbulent Subarray).
+> - Luật cục bộ chỉ đáng tin khi có lý do. Ở cả sáu bài, lý do có cùng một dạng: **thứ bị bỏ đi (một tiền tố âm, một trạm xuất phát) chắc chắn không chứa đáp án tốt hơn**.
 > - Tham lam không phải lúc nào cũng đúng. Đổi tiền `6` bằng xu `{1, 3, 4}` theo kiểu "lấy xu to nhất trước" ra 3 xu, trong khi `3 + 3` chỉ cần 2.
 
 > [!info] Bối cảnh
@@ -72,7 +72,7 @@ flowchart TB
   H --> I
 ```
 
-Bốn hộp kết quả là bốn bài của ga. Thứ thay đổi giữa chúng chỉ là con số nằm trong cuốn sổ.
+Bốn hộp kết quả là bốn bài đầu của ga; hai bài thêm sau là biến thể của hộp đầu tiên. Thứ thay đổi giữa chúng chỉ là con số nằm trong cuốn sổ.
 
 ## Vấn đề: chọn cục bộ mà không biết phía sau
 
@@ -89,7 +89,7 @@ Câu hỏi đó có câu trả lời, và nó không phải là "hy vọng". Đ�
 
 ### Khuôn chung: một lượt, một trạng thái nhỏ, một luật
 
-Cả bốn lời giải có cùng một hình dạng:
+Cả sáu lời giải có cùng một hình dạng:
 
 1. Khởi tạo một hai biến trạng thái (tổng, chỗ xa nhất, bình xăng).
 2. Đi `i` từ trái sang phải đúng một lần.
@@ -158,7 +158,7 @@ flowchart TB
   E --> F
 ```
 
-### Bốn bài trên cùng một ga
+### Sáu bài trên cùng một ga
 
 | Bài | Điểm khác |
 |---|---|
@@ -166,6 +166,10 @@ flowchart TB
 | [[problems/jump-game\|Jump Game]] | Giữ `reach`; ô nào nằm ngoài `reach` là kẹt. Trả về đúng/sai, không đếm bước. |
 | [[problems/jump-game-ii\|Jump Game II]] | Giữ `end` (cuối lớp đang quét) và `far` (chỗ xa nhất của lớp kế). Chạm `end` thì tăng `jumps`. Đề bảo đảm luôn tới được đích. |
 | [[problems/gas-station\|Gas Station]] | Mảng là một vòng tròn, nhưng vẫn đi một lượt thẳng. Giữ `tank` và `total`; `tank` âm thì `start = i + 1`. Kiểm tra `total` ở cuối. |
+| [[problems/maximum-sum-circular-subarray\|Maximum Sum Circular Subarray]] | Kadane trên mảng vòng. Đoạn vòng là phần bù của một đoạn liền ở giữa, nên chạy thêm bản `min` và lấy `max(bestMax, total − bestMin)`. Mảng toàn âm thì trả `bestMax`. |
+| [[problems/longest-turbulent-subarray\|Longest Turbulent Subarray]] | Giữ `start` của đoạn lên xuống luân phiên. Hai bước cùng chiều thì `start = i − 1`, hai số bằng nhau thì `start = i`. |
+
+Maximum Sum Circular Subarray dùng lại bài neo hai lần: một lần tìm đoạn lớn nhất, một lần tìm đoạn nhỏ nhất để bỏ đi. Longest Turbulent Subarray là [[concepts/restart-argument|lý lẽ khởi động lại]] ở dạng gọn nhất, chỉ có một con số `start`. Hai trang bài có các bộ mã riêng.
 
 ## Ví dụ chạy được
 
@@ -548,7 +552,7 @@ fn can_complete_circuit(gas: &[i32], cost: &[i32]) -> i32 {
 }
 ```
 
-Các tab trích cả bốn hàm của file. Mỗi file còn chạy 19 ca: năm cho Maximum Subarray (có mảng toàn âm và mảng một phần tử), năm cho Jump Game, năm cho Jump Game II và bốn cho Gas Station (có ca tổng xăng thiếu và ca tổng đúng bằng 0). Đáp án mong đợi được tính trước bằng vét cạn độc lập: thử mọi đoạn, tìm kiếm trên đồ thị các ô, quy hoạch động cho số bước, và thử mọi trạm xuất phát.
+Các tab trích cả bốn hàm của file, ứng với bốn bài đầu trong bảng. Mỗi file còn chạy 19 ca: năm cho Maximum Subarray (có mảng toàn âm và mảng một phần tử), năm cho Jump Game, năm cho Jump Game II và bốn cho Gas Station (có ca tổng xăng thiếu và ca tổng đúng bằng 0). Đáp án mong đợi được tính trước bằng vét cạn độc lập: thử mọi đoạn, tìm kiếm trên đồ thị các ô, quy hoạch động cho số bước, và thử mọi trạm xuất phát.
 
 ```text
 19/19 ca đúng

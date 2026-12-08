@@ -11,3 +11,5 @@ Tham lam nghĩa là ở mỗi bước mình chọn cái tốt nhất trước m�
 Đọc thêm trong bài [[posts/2026-11-28-neetcode-greedy-array|MISC-03]].
 
 Có lúc tham lam đúng và chứng minh được: [[problems/integer-break|Integer Break]] chỉ cắt thành các mảnh 3 (thêm một hoặc hai mảnh 2), còn [[problems/best-time-to-buy-and-sell-stock-ii|Best Time to Buy and Sell Stock II]] cộng mọi bước tăng giữa hai ngày liền nhau.
+
+Lý lẽ chứng minh thường gặp là [[concepts/exchange-argument|lý lẽ đổi chỗ]], như ở [[problems/boats-to-save-people|Boats to Save People]] và [[problems/lemonade-change|Lemonade Change]]. [[problems/candy|Candy]] phát mỗi em đúng cận dưới của mình từ hai lượt quét, còn [[problems/dota2-senate|Dota2 Senate]] cấm đối thủ tới lượt sớm nhất.

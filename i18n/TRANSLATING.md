@@ -533,6 +533,25 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 | độ phức tạp theo đầu ra | output-sensitive cost |
 | bước tăng | rise |
 | tay không (chưa giữ cổ phiếu) | empty-handed |
+| đếm đóng góp theo bit | bit contribution |
+| tổ hợp chập k của n | k-combination of n |
+| đẳng thức cây gậy khúc côn cầu | hockey stick identity |
+| đối xứng gương | mirror symmetry |
+| cắt nhánh nhờ đối xứng | symmetry pruning |
+| bản bên trái / bản bên phải (bản sao) | left copy / right copy |
+| bảng đếm số lần xuất hiện | occurrence count table |
+| hoán vị khác nhau | distinct permutation |
+| lý lẽ đổi chỗ | exchange argument |
+| thối tiền | give change |
+| ràng buộc hàng xóm hai lượt | two-pass neighbor constraints |
+| cấm đối thủ kế tiếp | next opponent ban |
+| dốc lên / dốc xuống | rising run / falling run |
+| mảng vòng | circular array |
+| đoạn vòng / đoạn không vòng | wrapping / non-wrapping segment |
+| phần bù (của một đoạn) | complement (of a segment) |
+| đoạn gập ghềnh | turbulent segment |
+| mảng răng cưa | zigzag array |
+| cửa sổ khởi động lại | restarting window |
 | dừng sớm | early stop |
 | kích thước cây con | subtree size |
 | cây thống kê thứ tự | order-statistic tree |

@@ -67,7 +67,7 @@ flowchart TB
   C --> D --> E --> F --> G
 ```
 
-Bốn hộp cuối là bốn bài của ga, xếp theo độ khó: cái phải gỡ càng nhiều thì càng dễ quên gỡ.
+Bốn hộp cuối là bốn bài chính của ga, xếp theo độ khó: cái phải gỡ càng nhiều thì càng dễ quên gỡ.
 
 ## Vấn đề: không có thứ tự chuẩn để chặn lặp
 
@@ -133,7 +133,7 @@ Ba bài sau đều kiểm tra luật **trước** khi đi sâu, không sinh xong
 
 Một cách đặt 8 hậu hợp lệ cũng là một hoán vị của 8 cột (mỗi hàng một cột khác nhau). Nếu sinh đủ 40.320 hoán vị rồi lọc đường chéo, mình đi qua hơn 109 nghìn nút. Kiểm tra đường chéo ngay khi đặt làm cây nhỏ đi hơn 50 lần.
 
-### Bốn bài trên cùng một ga
+### Sáu bài trên cùng một ga
 
 | Bài | Điểm khác |
 |---|---|
@@ -141,6 +141,10 @@ Một cách đặt 8 hậu hợp lệ cũng là một hoán vị của 8 cột (
 | [[problems/word-search\|Word Search]] | Bắt đầu thử ở mọi ô; đi sang bốn ô kề; ghi đè ô đang đi bằng `#` rồi khôi phục. Trả về `true` ngay khi tìm thấy, không liệt kê. |
 | [[problems/palindrome-partitioning\|Palindrome Partitioning]] | Trạng thái là vị trí bắt đầu mảnh kế tiếp; chỉ đi sâu khi mảnh vừa cắt là palindrome; ghi khi đã cắt tới cuối chuỗi. |
 | [[problems/n-queens\|N-Queens]] | Mỗi tầng là một hàng; ba tập cho cột, `r − c` và `r + c`; đặt và gỡ phải cập nhật cả ba. Ghi bàn cờ khi đã đặt đủ n hàng. |
+| [[problems/permutations-ii\|Permutations II]] | Mảng có số lặp. Sắp xếp, rồi trong một nhóm bằng nhau chỉ chọn bản bên phải khi bản bên trái đã nằm trong `path`: bỏ `i` khi `a[i] == a[i − 1]` và `!used[i − 1]`. |
+| [[problems/n-queens-ii\|N-Queens II]] | Chỉ đếm, không dựng bàn: hàm trả về số cách đặt nốt từ hàng r. Bitmask truyền theo giá trị, và đối xứng gương ở hàng đầu cắt nửa số nút. |
+
+Permutations II giữ nguyên mảng `used`, chỉ thêm một điều kiện bỏ: dấu của bản bên trái thay cho chỉ số bắt đầu mà [[problems/subsets-ii|Subsets II]] dùng để bỏ trùng. N-Queens II giữ khuôn đặt từng hàng nhưng bỏ hẳn bàn chuỗi, nên ba tập gói gọn vào ba số nguyên, và phép soi gương qua trục dọc cho phép chỉ thử nửa trái của hàng đầu. Hai trang bài có các bộ mã riêng.
 
 ## Ví dụ chạy được
 

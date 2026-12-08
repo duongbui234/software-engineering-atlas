@@ -7,13 +7,13 @@ region: Vùng Thuật toán
 draft: false
 stations:
   - name: "Quay lui: tập con và tổ hợp"
-    concepts: ["Backtracking", "Choice Tree", "Start Index", "Duplicate Skipping"]
+    concepts: ["Backtracking", "Choice Tree", "Start Index", "Duplicate Skipping", "Bit Contribution"]
   - name: "Quay lui: hoán vị và tìm kiếm"
-    concepts: ["Used Marker", "Visit-and-Restore", "Conflict Sets"]
+    concepts: ["Used Marker", "Visit-and-Restore", "Conflict Sets", "Symmetry Pruning"]
   - name: "Tham lam trên mảng"
-    concepts: ["Greedy Choice", "Kadane's Algorithm", "Farthest Reach", "Jump Layers", "Restart Argument"]
+    concepts: ["Greedy Choice", "Kadane's Algorithm", "Farthest Reach", "Jump Layers", "Restart Argument", "Circular Subarray"]
   - name: "Tham lam theo nhóm"
-    concepts: ["Smallest-First Grouping", "Last Occurrence Boundary", "Safe Candidate Filter", "Open Count Range"]
+    concepts: ["Smallest-First Grouping", "Last Occurrence Boundary", "Safe Candidate Filter", "Open Count Range", "Exchange Argument", "Two-Pass Neighbor Constraints", "Next Opponent Ban"]
   - name: "Khoảng"
     concepts: ["Interval Overlap", "Interval Merging", "Earliest End First", "Sweep Line"]
   - name: "Ma trận"

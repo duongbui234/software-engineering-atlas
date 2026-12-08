@@ -68,7 +68,7 @@ flowchart TB
   C --> D --> E --> F --> G
 ```
 
-The last four boxes are the station's four problems in order of difficulty: the more state there is to undo, the easier it is to forget some.
+The last four boxes are the station's four main problems in order of difficulty: the more state there is to undo, the easier it is to forget some.
 
 ## The problem: no canonical order to stop repeats
 
@@ -134,7 +134,7 @@ The last three problems all check the rule **before** going deeper, never genera
 
 A valid placement of 8 queens is also a permutation of 8 columns (each row a different column). Generating all 40,320 permutations and then filtering diagonals walks over more than 109 thousand nodes. Checking the diagonals as each queen is placed makes the tree more than 50 times smaller.
 
-### Four problems on one station
+### Six problems on one station
 
 | Problem | What is different |
 |---|---|
@@ -142,6 +142,10 @@ A valid placement of 8 queens is also a permutation of 8 columns (each row a dif
 | [[en/problems/word-search\|Word Search]] | Start from every cell; move to the four neighbours; overwrite the current cell with `#`, then restore it. Return `true` as soon as the word is found, without listing paths. |
 | [[en/problems/palindrome-partitioning\|Palindrome Partitioning]] | The state is where the next piece starts; go deeper only when the piece just cut is a palindrome; record once the cut reaches the end of the string. |
 | [[en/problems/n-queens\|N-Queens]] | Each level is a row; three sets for column, `r − c` and `r + c`; placing and removing must update all three. Record the board once all n rows are filled. |
+| [[en/problems/permutations-ii\|Permutations II]] | The array has repeats. Sort, then within a group of equal values choose the right copy only once the left copy is in `path`: skip `i` when `a[i] == a[i − 1]` and `!used[i − 1]`. |
+| [[en/problems/n-queens-ii\|N-Queens II]] | Count only, build no board: the function returns the number of ways to finish from row r. A bitmask passed by value, and mirror symmetry in the first row cuts half the nodes. |
+
+Permutations II keeps the `used` array and adds one skip condition: the left copy's flag replaces the start index that [[en/problems/subsets-ii|Subsets II]] uses to skip duplicates. N-Queens II keeps the row-by-row template but drops the string board entirely, so the three sets fit into three integers, and reflecting across the vertical axis lets it try only the left half of the first row. Both problem pages have their own code.
 
 ## Runnable example
 

@@ -543,6 +543,21 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 | hoán vị khác nhau | distinct permutation |
 | lý lẽ đổi chỗ | exchange argument |
 | thối tiền | give change |
+| mảng hiệu | difference array |
+| vòng hoán vị | permutation cycle |
+| hàng nối hàng | row-major |
+| hệ đếm không có chữ số 0 | bijective numeration |
+| hai chuỗi giao hoán | string commutation |
+| ước của chuỗi | divisor of a string |
+| ghép hai chiều | join both ways |
+| Euclid trên chuỗi | Euclid on strings |
+| đếm từng cột | count column by column |
+| ký hiệu trừ | subtractive notation |
+| dạng chuẩn (chữ số La Mã) | standard form |
+| đặt tính cột | column addition |
+| tiền tố bit chung | common bit prefix |
+| ghi bit vào ô tự do | bit deposit |
+| ô tự do (bit 0 của x) | free column |
 | ràng buộc hàng xóm hai lượt | two-pass neighbor constraints |
 | cấm đối thủ kế tiếp | next opponent ban |
 | dốc lên / dốc xuống | rising run / falling run |

@@ -156,7 +156,7 @@ flowchart TB
 
 Ba bẫy nằm trong chính công thức đó. Không loại `py = y` thì `d = 0`, và điểm truy vấn tự ghép với chính nó: thêm `(5, 5)` rồi hỏi `(5, 5)` ra 2 thay vì 0. Chỉ thử một phía thì sót hình vuông nằm bên trái: thêm `(11, 10), (11, 2), (3, 2)` rồi hỏi `(3, 10)`, đúng là 1, chỉ thử phía phải ra 0. Cộng thay vì nhân thì đếm sai khi có điểm trùng: ví dụ của đề thêm `(11, 2)` hai lần, đúng là 2, cộng ra 4. Bản trong ga quét cả bộ đếm và lọc điểm cùng cột, O(k) mỗi lần `count` với k điểm khác nhau; trang bài [[problems/detect-squares|Detect Squares]] giữ thêm chỉ mục theo cột để chỉ đi qua đúng các điểm cùng cột. `add` là O(1).
 
-### Bốn bài trên cùng một ga
+### Năm bài trên cùng một ga
 
 | Bài | Điểm khác |
 |---|---|
@@ -164,6 +164,9 @@ Ba bẫy nằm trong chính công thức đó. Không loại `py = y` thì `d = 
 | [[problems/rotate-image\|Rotate Image]] | Transpose nửa trên rồi đảo từng hàng; đảo cột thay vì hàng là xoay ngược chiều. |
 | [[problems/spiral-matrix\|Spiral Matrix]] | Bốn biên co dần; kiểm `top ≤ bottom` và `left ≤ right` giữa vòng cho ma trận không vuông. |
 | [[problems/detect-squares\|Detect Squares]] | Bài thiết kế: bộ đếm tọa độ, điểm cùng cột cho cạnh, thử hai phía, nhân số lần xuất hiện. |
+| [[problems/transpose-matrix\|Transpose Matrix]] | Ma trận chữ nhật đổi hình `m × n` thành `n × m`, nên không tráo tại chỗ được: cấp mảng mới, gán `res[j][i] = a[i][j]`. |
+
+Transpose Matrix là trường hợp ngược của cả ga. Mẹo tráo nửa trên đường chéo của Rotate Image chỉ đúng khi ma trận vuông, còn ma trận chữ nhật thì kết quả có hình dạng khác, nên lời giải gọn nhất là cấp mảng mới. Trang bài có thêm cách tại chỗ trên mảng phẳng bằng vòng hoán vị.
 
 ## Ví dụ chạy được
 

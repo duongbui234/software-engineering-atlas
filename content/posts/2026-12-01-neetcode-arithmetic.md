@@ -1,6 +1,6 @@
 ---
 title: "Số học"
-description: "Năm bài NeetCode cho thấy cách tách một phép tính thành từng chữ số hoặc bit để kiểm soát số nhớ, chu trình và tràn số."
+description: "Tám bài NeetCode cho thấy cách tách một phép tính thành từng chữ số hoặc bit để kiểm soát số nhớ, chu trình và tràn số."
 date: 2026-12-01T21:00:00+07:00
 tags: [algorithms, neetcode, arithmetic]
 type: learn
@@ -14,6 +14,9 @@ sources:
   - https://leetcode.com/problems/powx-n/
   - https://leetcode.com/problems/multiply-strings/
   - https://leetcode.com/problems/reverse-integer/
+  - https://leetcode.com/problems/excel-sheet-column-title/
+  - https://leetcode.com/problems/greatest-common-divisor-of-strings/
+  - https://leetcode.com/problems/roman-to-integer/
   - https://xlinux.nist.gov/dads/HTML/repeatedSquaring.html
 ---
 
@@ -22,6 +25,7 @@ sources:
 > - Plus One đi từ phải sang trái, truyền số nhớ qua dãy chữ số 9. Multiply Strings gom tích từng cặp vào đúng cột rồi mang số nhớ từ phải sang trái.
 > - Pow(x, n) dùng tính chẵn lẻ của số mũ rồi chia đôi mỗi lượt. Mở rộng kiểu số mũ trước khi đổi dấu nếu kiểu ban đầu là số nguyên 32-bit có dấu.
 > - Reverse Integer lấy chữ số từ bên phải, kiểm tra trước khi nhân kết quả với 10 rồi gắn chữ số vào.
+> - Ba bài thêm dùng lại cùng các thao tác: Excel Sheet Column Title tách số theo cơ số 26 không có chữ số 0, Greatest Common Divisor of Strings chạy Euclid trên độ dài chuỗi, Roman to Integer cộng hoặc trừ từng ký hiệu tùy ký hiệu đứng sau.
 
 > [!info] Bối cảnh
 > Đây là ga thứ bảy của [[series/neetcode-misc|tuyến NeetCode: Kỹ thuật tổng hợp]], sau [[posts/2026-11-28-neetcode-matrices|ga MISC-06: Ma trận]]. Ví dụ đều là bài tập số học, bắt đầu từ phép nhân đặt tính quen thuộc. Bạn chỉ cần biết vòng lặp, mảng và phép chia lấy dư.
@@ -90,6 +94,9 @@ Chuyển 10 đơn vị ở cột phải thành 1 đơn vị ở cột trái gi�
 | [[problems/powx-n\|Pow(x, n)]] | Giữ `result × base^exponent` bằng giá trị cần tính. Với số mũ lẻ, nhân thêm một `base` vào kết quả rồi chia đôi số mũ còn lại và bình phương cơ số. |
 | [[problems/multiply-strings\|Multiply Strings]] | Giữ tổng theo trọng số cột. Chuẩn hóa mỗi cột về một chữ số sau khi đã gom các tích. |
 | [[problems/reverse-integer\|Reverse Integer]] | Giữ phần số đã đảo, rồi gắn chữ số mới bằng `result × 10 + digit`. Chặn trước nếu bước đó vượt biên. |
+| [[problems/excel-sheet-column-title\|Excel Sheet Column Title]] | Tách số theo cơ số 26, nhưng chữ số chạy từ 1 tới 26. Trừ 1 trước mỗi lần lấy dư và chia: chữ cuối là `'A' + (n − 1) % 26`. |
+| [[problems/greatest-common-divisor-of-strings\|Greatest Common Divisor of Strings]] | Có ước chung khi và chỉ khi `str1 + str2 == str2 + str1`. Khi đó đáp án là tiền tố dài `gcd(m, n)`, tính bằng Euclid trên hai độ dài. |
+| [[problems/roman-to-integer\|Roman to Integer]] | Đọc từ trái sang. Ký hiệu nhỏ hơn ký hiệu ngay sau nó thì trừ, còn lại thì cộng. |
 
 Với Happy Number, một số dương 32-bit có nhiều nhất 10 chữ số, nên sau lượt đầu giá trị mới tối đa là `10×81 = 810`. Từ đó các trạng thái tiếp tục nằm trong miền hữu hạn. Mỗi giá trị quyết định duy nhất giá trị tiếp theo, nên dãy sẽ gặp 1 hoặc lặp. Hai bước nhanh và một bước chậm mỗi lượt bảo đảm hai giá trị gặp nhau trong chu trình. Điểm cố định 1 là chu trình thành công.
 
@@ -99,9 +106,11 @@ Với Pow(x, n), `13 = 8 + 4 + 1`, nên cần các khối `x^8`, `x^4` và `x`. 
 
 Với Reverse Integer, miền đích là `[-2147483648, 2147483647]`. Nếu phần đã đảo đúng bằng `214748364` thì chỉ gắn được tối đa 7. Nếu nó bằng `-214748364` thì chữ số cuối phải từ −8 trở lên. So hai cận trước giúp giữ mọi kết quả trung gian trong miền đích. Mỗi lượt bỏ một chữ số nên mất O(d) thời gian với `d` chữ số và O(1) bộ nhớ.
 
+Ba bài thêm dùng lại các thao tác trên với một chỗ lệch nhỏ. Excel Sheet Column Title vẫn là [[concepts/digit-decomposition|Digit Decomposition]], nhưng hệ đếm không có chữ số 0 nên phải trừ 1 trước khi tách. Greatest Common Divisor of Strings đưa bài toán chuỗi về ước chung lớn nhất của hai độ dài, sau một phép kiểm tra ghép hai chiều. Roman to Integer đọc ký hiệu từ trái sang và chỉ cần nhìn trước một ký hiệu để biết cộng hay trừ. Ba trang bài có các bộ mã riêng.
+
 ## Ví dụ chạy được
 
-Bảy bản kiểm cùng 11 ca, gồm chu trình thất bại, dãy toàn 9, số mũ nhỏ nhất, tích với 0, số âm có đuôi 0 và kết quả đảo vượt biên. Tải bản [TypeScript](../code/neetcode-arithmetic/station.ts), [Python](../code/neetcode-arithmetic/station.py), [Go](../code/neetcode-arithmetic/station.go), [Java](../code/neetcode-arithmetic/station.java), [JavaScript](../code/neetcode-arithmetic/station.js), [PHP](../code/neetcode-arithmetic/station.php) hoặc [Rust](../code/neetcode-arithmetic/station.rs).
+Bảy bản kiểm năm bài đầu trong bảng trên cùng 11 ca, gồm chu trình thất bại, dãy toàn 9, số mũ nhỏ nhất, tích với 0, số âm có đuôi 0 và kết quả đảo vượt biên. Tải bản [TypeScript](../code/neetcode-arithmetic/station.ts), [Python](../code/neetcode-arithmetic/station.py), [Go](../code/neetcode-arithmetic/station.go), [Java](../code/neetcode-arithmetic/station.java), [JavaScript](../code/neetcode-arithmetic/station.js), [PHP](../code/neetcode-arithmetic/station.php) hoặc [Rust](../code/neetcode-arithmetic/station.rs).
 
 ```ts
 import { deepStrictEqual, strictEqual } from "node:assert";

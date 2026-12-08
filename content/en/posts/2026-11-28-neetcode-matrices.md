@@ -157,7 +157,7 @@ flowchart TB
 
 Three traps live inside that formula. Without excluding `py = y`, `d = 0` and the query point pairs with itself: add `(5, 5)` then query `(5, 5)` and you get 2 instead of 0. Trying only one side misses squares on the left: add `(11, 10), (11, 2), (3, 2)` then query `(3, 10)`; the answer is 1, trying only the right side gives 0. Adding instead of multiplying miscounts duplicates: the problem's example adds `(11, 2)` twice, the answer is 2, adding gives 4. The version at this station scans the whole counter and filters points in the same column, O(k) per `count` with k distinct points; the [[en/problems/detect-squares|Detect Squares]] problem page also keeps an index by column so it only walks the points in that column. `add` is O(1).
 
-### Four problems at one station
+### Five problems at one station
 
 | Problem | What differs |
 |---|---|
@@ -165,6 +165,9 @@ Three traps live inside that formula. Without excluding `py = y`, `d = 0` and th
 | [[en/problems/rotate-image\|Rotate Image]] | Transpose the upper half, then reverse each row; reversing columns instead of rows rotates counterclockwise. |
 | [[en/problems/spiral-matrix\|Spiral Matrix]] | Four shrinking edges; check `top ≤ bottom` and `left ≤ right` mid-round for non-square matrices. |
 | [[en/problems/detect-squares\|Detect Squares]] | A design problem: a coordinate counter, a same-column point gives the side, try both sides, multiply the counts. |
+| [[en/problems/transpose-matrix\|Transpose Matrix]] | A rectangular matrix changes shape from `m × n` to `n × m`, so it cannot be swapped in place: allocate a new array and set `res[j][i] = a[i][j]`. |
+
+Transpose Matrix is the counterexample of the whole station. Rotate Image's trick of swapping the upper half across the diagonal only works for a square matrix; a rectangular matrix produces a result of a different shape, so the simplest solution allocates a new array. The problem page adds an in-place method on a flat array using permutation cycles.
 
 ## Runnable example
 

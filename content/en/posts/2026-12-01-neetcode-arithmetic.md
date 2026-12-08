@@ -1,6 +1,6 @@
 ---
 title: "Arithmetic"
-description: "Five NeetCode problems show how processing one digit or bit at a time gives you control over carries, cycles, and overflow."
+description: "Eight NeetCode problems show how processing one digit or bit at a time gives you control over carries, cycles, and overflow."
 date: 2026-12-01T21:00:00+07:00
 tags: [algorithms, neetcode, arithmetic]
 type: learn
@@ -15,6 +15,9 @@ sources:
   - https://leetcode.com/problems/powx-n/
   - https://leetcode.com/problems/multiply-strings/
   - https://leetcode.com/problems/reverse-integer/
+  - https://leetcode.com/problems/excel-sheet-column-title/
+  - https://leetcode.com/problems/greatest-common-divisor-of-strings/
+  - https://leetcode.com/problems/roman-to-integer/
   - https://xlinux.nist.gov/dads/HTML/repeatedSquaring.html
 ---
 
@@ -23,6 +26,7 @@ sources:
 > - Plus One works right to left and passes a carry through trailing 9s. Multiply Strings adds digit-pair products to their columns, then carries from right to left.
 > - Pow(x, n) checks whether the exponent is odd, then halves it each round. Widen a signed 32-bit exponent before negating it.
 > - Reverse Integer peels off digits from the right and checks the bounds before multiplying the result by 10 and appending each digit.
+> - Three added problems reuse the same moves: Excel Sheet Column Title splits a number in base 26 with no zero digit, Greatest Common Divisor of Strings runs Euclid on the string lengths, and Roman to Integer adds or subtracts each symbol depending on the symbol after it.
 
 > [!info] Context
 > This is the seventh station on [[en/series/neetcode-misc|the NeetCode line: Mixed Techniques]], after [[en/posts/2026-11-28-neetcode-matrices|station MISC-06: Matrices]]. The examples are arithmetic exercises, starting with familiar long multiplication. You need loops, arrays, and the remainder operation.
@@ -91,6 +95,9 @@ Moving ten units from a column to one unit in the column on its left preserves t
 | [[en/problems/powx-n\|Pow(x, n)]] | Keep `result × base^exponent` equal to the target value. When the exponent is odd, multiply one `base` into the result, then halve the remaining exponent and square the base. |
 | [[en/problems/multiply-strings\|Multiply Strings]] | Keep a sum for each place value. Normalize each column to a digit after accumulating the products. |
 | [[en/problems/reverse-integer\|Reverse Integer]] | Keep the reversed prefix and append the next digit with `result × 10 + digit`. Guard against overflow before doing that operation. |
+| [[en/problems/excel-sheet-column-title\|Excel Sheet Column Title]] | Split the number in base 26, but with digits from 1 to 26. Subtract 1 before every remainder and division: the last letter is `'A' + (n − 1) % 26`. |
+| [[en/problems/greatest-common-divisor-of-strings\|Greatest Common Divisor of Strings]] | A common divisor exists if and only if `str1 + str2 == str2 + str1`. Then the answer is the prefix of length `gcd(m, n)`, computed by Euclid on the two lengths. |
+| [[en/problems/roman-to-integer\|Roman to Integer]] | Read left to right. Subtract a symbol that is smaller than the symbol right after it, add the others. |
 
 For Happy Number, a positive 32-bit integer has at most 10 digits, so the first sum is at most `10×81 = 810`. Subsequent values stay within a finite range. Each value determines the next one, so the sequence reaches 1 or repeats. Two fast steps for each slow step guarantee the two values meet in the cycle. The fixed point 1 is the successful cycle.
 
@@ -100,9 +107,11 @@ For Pow(x, n), `13 = 8 + 4 + 1`, so I need the blocks `x^8`, `x^4`, and `x`. Eac
 
 For Reverse Integer, the target range is `[-2147483648, 2147483647]`. If the reversed prefix is exactly `214748364`, the next digit can be at most 7. If it's `-214748364`, the next digit must be at least −8. Checking those limits first keeps every intermediate result in range. Each iteration drops one digit, taking O(d) time for `d` digits and O(1) space.
 
+The three added problems reuse these moves with one small twist. Excel Sheet Column Title is still [[en/concepts/digit-decomposition|Digit Decomposition]], but the number system has no zero digit, so I subtract 1 before splitting. Greatest Common Divisor of Strings reduces the string problem to the greatest common divisor of two lengths, after a two-way join check. Roman to Integer reads symbols left to right and only needs to look one symbol ahead to decide whether to add or subtract. The three problem pages have their own code.
+
 ## Runnable example
 
-All seven versions check the same 11 cases, including an unsuccessful digit-square cycle, an all-9 array, the smallest exponent, multiplication by zero, a negative number with trailing zeros, and a reversal that overflows. Download [TypeScript](../code/neetcode-arithmetic/station.ts), [Python](../code/neetcode-arithmetic/station.py), [Go](../code/neetcode-arithmetic/station.go), [Java](../code/neetcode-arithmetic/station.java), [JavaScript](../code/neetcode-arithmetic/station.js), [PHP](../code/neetcode-arithmetic/station.php), or [Rust](../code/neetcode-arithmetic/station.rs).
+All seven versions check the first five problems in the table above on the same 11 cases, including an unsuccessful digit-square cycle, an all-9 array, the smallest exponent, multiplication by zero, a negative number with trailing zeros, and a reversal that overflows. Download [TypeScript](../code/neetcode-arithmetic/station.ts), [Python](../code/neetcode-arithmetic/station.py), [Go](../code/neetcode-arithmetic/station.go), [Java](../code/neetcode-arithmetic/station.java), [JavaScript](../code/neetcode-arithmetic/station.js), [PHP](../code/neetcode-arithmetic/station.php), or [Rust](../code/neetcode-arithmetic/station.rs).
 
 ```ts
 import { deepStrictEqual, strictEqual } from "node:assert";

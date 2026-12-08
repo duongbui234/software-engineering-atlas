@@ -15,13 +15,13 @@ stations:
   - name: "Tham lam theo nhóm"
     concepts: ["Smallest-First Grouping", "Last Occurrence Boundary", "Safe Candidate Filter", "Open Count Range", "Exchange Argument", "Two-Pass Neighbor Constraints", "Next Opponent Ban"]
   - name: "Khoảng"
-    concepts: ["Interval Overlap", "Interval Merging", "Earliest End First", "Sweep Line"]
+    concepts: ["Interval Overlap", "Interval Merging", "Earliest End First", "Sweep Line", "Difference Array"]
   - name: "Ma trận"
     concepts: ["In-Place Transpose", "Boundary Shrinking", "Marker Row And Column", "Axis-Aligned Square Counting"]
   - name: "Số học"
-    concepts: ["Digit Decomposition", "Carry Propagation", "Digit-Square Cycle", "Binary Exponentiation", "Overflow Guard"]
+    concepts: ["Digit Decomposition", "Carry Propagation", "Digit-Square Cycle", "Binary Exponentiation", "Overflow Guard", "Bijective Numeration", "String Commutation", "Subtractive Notation"]
   - name: "Thao tác bit"
-    concepts: ["XOR Cancellation", "Clear Lowest Set Bit", "Bit Count Recurrence", "Fixed-Width Bits", "Bitwise Carry"]
+    concepts: ["XOR Cancellation", "Clear Lowest Set Bit", "Bit Count Recurrence", "Fixed-Width Bits", "Bitwise Carry", "Common Bit Prefix", "Bit Deposit"]
   - name: "Quay lui chia nhóm"
 ---
 

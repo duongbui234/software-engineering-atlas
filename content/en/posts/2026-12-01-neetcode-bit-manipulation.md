@@ -1,6 +1,6 @@
 ---
 title: "Bit Manipulation"
-description: "Six NeetCode problems use bit positions to cancel pairs, count set bits, reverse a word, and propagate a carry across 32 bits."
+description: "Nine NeetCode problems use bit positions to cancel pairs, count set bits, reverse a word, propagate a carry, keep a common prefix, and fill bits into free slots."
 date: 2026-12-01T23:48:00+07:00
 tags: [algorithms, neetcode, bits]
 type: learn
@@ -16,6 +16,9 @@ sources:
   - https://leetcode.com/problems/reverse-bits/
   - https://leetcode.com/problems/missing-number/
   - https://leetcode.com/problems/sum-of-two-integers/
+  - https://leetcode.com/problems/add-binary/
+  - https://leetcode.com/problems/bitwise-and-of-numbers-range/
+  - https://leetcode.com/problems/minimum-array-end/
   - https://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetKernighan
   - https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-numeric-types-number-bitwiseXOR
 ---
@@ -25,6 +28,7 @@ sources:
 > - `x & (x - 1)` clears the lowest set bit. Number of 1 Bits counts those clears. Counting Bits reuses the answer for the value after one clear.
 > - Reverse Bits moves all 32 positions, including leading zeros. The same bit pattern can be read as signed or unsigned.
 > - Sum of Two Integers splits addition into two parts. XOR produces a partial sum, and AND followed by a left shift produces the carry. Each round pushes the carry into a higher bit.
+> - Three extra NeetCode 250 problems reuse those columns in other ways. Add Binary does column addition on strings longer than any machine word. Bitwise AND of Numbers Range keeps only the common prefix of the range's two ends. Minimum Array End keeps the 1 bits of `x` and spreads `n - 1` over its 0 bits.
 
 > [!info] Context
 > This is the final station on [[en/series/neetcode-misc|the NeetCode line: Mixed Techniques]], after [[en/posts/2026-12-01-neetcode-arithmetic|station MISC-07: Arithmetic]]. I reuse the graph paper from the last station, this time with a 0 or a 1 in each square. You need loops, arrays, and the ability to read powers of two.
@@ -93,6 +97,9 @@ The diagram uses four columns to make the carry easy to follow, with `1000` read
 | [[en/problems/reverse-bits\|Reverse Bits]] | The output pattern assembled so far and the number of positions still to move. |
 | [[en/problems/missing-number\|Missing Number]] | The XOR of `0..n` and the XOR of the observed values, folded into one variable. |
 | [[en/problems/sum-of-two-integers\|Sum of Two Integers]] | The partial sum and the carry still to add. |
+| [[en/problems/add-binary\|Add Binary]] | Two indexes moving back from the end of both strings, and a carry of 0 or 1. Write `sum & 1`, carry `sum >> 1`. |
+| [[en/problems/bitwise-and-of-numbers-range\|Bitwise AND of Numbers Range]] | The number of right shifts so far. Shift both ends of the range until they are equal; what is left is the common prefix, then shift it back. |
+| [[en/problems/minimum-array-end\|Minimum Array End]] | The result being built and the part of `n - 1` not yet placed. Each 0 bit of `x`, from low to high, takes the next bit of `n - 1`. |
 
 **Cancel pairs.** XOR is commutative and associative, with 0 as its identity. We can group matching values without sorting. In Missing Number, `[4,1,0,3]` is checked against `0..4`. Start at 4 and XOR both the index and the value in each iteration. The present values cancel, leaving 2. Both problems use O(n) time and O(1) extra space.
 
@@ -100,9 +107,11 @@ The diagram uses four columns to make the carry easy to follow, with `1000` read
 
 **Reverse the full width.** At every iteration, append the input's rightmost bit to the output after shifting it left. After exactly `W` iterations, bit `k` has moved to position `W-1-k`. The value 6 has bits 2 and 1 set, so its 32-bit reversal sets bits 29 and 30, which represents 1,610,612,736. This takes O(W) time and O(1) extra space, with `W = 32` here.
 
+**Three extra problems.** Add Binary is the anchor problem's addition when the numbers are up to 10,000 bits long, too wide for a machine word. It goes back to [[en/concepts/carry-propagation|carrying]] column by column on strings. The XOR-and-AND loop still runs on bit arrays, but a long carry chain makes it cost O(n²). In Bitwise AND of Numbers Range, every bit below the common prefix of `left` and `right` changes at least once within the range, so it becomes 0 in the AND. Besides shifting, the problem can also be solved by clearing the lowest set bit: keep clearing low bits of `right` until it is no longer greater than `left`. Minimum Array End goes the other way: the 1 bits of `x` must appear in every element, so only the 0 bits of `x` are left for counting from 0 to `n - 1`. The three problem pages have their own code.
+
 ## Runnable example
 
-Each version checks 16 cases, including a negative singleton, missing values at both ends of the range, a count table for zero, a reversal with only the lowest bit set, and a carry chain from adding `-1` and `1`. Reversing 1 demonstrates a full-width pattern outside the problem's even-input constraint. The Java test reads the result pattern as unsigned for that case.
+Each version checks 16 cases for the first six problems in the table, including a negative singleton, missing values at both ends of the range, a count table for zero, a reversal with only the lowest bit set, and a carry chain from adding `-1` and `1`. Reversing 1 demonstrates a full-width pattern outside the problem's even-input constraint. The Java test reads the result pattern as unsigned for that case.
 
 Download [TypeScript](../code/neetcode-bit-manipulation/station.ts), [Python](../code/neetcode-bit-manipulation/station.py), [Go](../code/neetcode-bit-manipulation/station.go), [Java](../code/neetcode-bit-manipulation/station.java), [JavaScript](../code/neetcode-bit-manipulation/station.js), [PHP](../code/neetcode-bit-manipulation/station.php), or [Rust](../code/neetcode-bit-manipulation/station.rs).
 
@@ -645,6 +654,6 @@ fn main() {
 
 ## References
 
-- Original prompts and constraints. [Single Number](https://leetcode.com/problems/single-number/), [Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/), [Counting Bits](https://leetcode.com/problems/counting-bits/), [Reverse Bits](https://leetcode.com/problems/reverse-bits/), [Missing Number](https://leetcode.com/problems/missing-number/), [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/).
+- Original prompts and constraints. [Single Number](https://leetcode.com/problems/single-number/), [Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/), [Counting Bits](https://leetcode.com/problems/counting-bits/), [Reverse Bits](https://leetcode.com/problems/reverse-bits/), [Missing Number](https://leetcode.com/problems/missing-number/), [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/), [Add Binary](https://leetcode.com/problems/add-binary/), [Bitwise AND of Numbers Range](https://leetcode.com/problems/bitwise-and-of-numbers-range/), [Minimum Array End](https://leetcode.com/problems/minimum-array-end/).
 - The lowest-set-bit operation for counting bits. [Sean Eron Anderson, Bit Twiddling Hacks](https://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetKernighan).
 - Bit width, shifts, and signed representations. [ECMAScript](https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-numeric-types-number-bitwiseXOR), [Java Language Specification](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.19), [Go Specification](https://go.dev/ref/spec#Integer_operators), [Python Built-in Types](https://docs.python.org/3/library/stdtypes.html#bitwise-operations-on-integer-types), [PHP Bitwise Operators](https://www.php.net/manual/en/language.operators.bitwise.php), [Rust u32](https://doc.rust-lang.org/std/primitive.u32.html).

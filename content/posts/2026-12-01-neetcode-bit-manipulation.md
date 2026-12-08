@@ -1,6 +1,6 @@
 ---
 title: "Thao tác bit"
-description: "Sáu bài NeetCode dùng từng cột bit để triệt cặp, đếm bit 1, đảo thứ tự và truyền số nhớ trong một từ 32 bit."
+description: "Chín bài NeetCode dùng từng cột bit để triệt cặp, đếm bit 1, đảo thứ tự, truyền số nhớ, giữ tiền tố chung và rải bit vào chỗ trống."
 date: 2026-12-01T23:48:00+07:00
 tags: [algorithms, neetcode, bits]
 type: learn
@@ -15,6 +15,9 @@ sources:
   - https://leetcode.com/problems/reverse-bits/
   - https://leetcode.com/problems/missing-number/
   - https://leetcode.com/problems/sum-of-two-integers/
+  - https://leetcode.com/problems/add-binary/
+  - https://leetcode.com/problems/bitwise-and-of-numbers-range/
+  - https://leetcode.com/problems/minimum-array-end/
   - https://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetKernighan
   - https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-numeric-types-number-bitwiseXOR
 ---
@@ -24,6 +27,7 @@ sources:
 > - `x & (x - 1)` xóa bit 1 thấp nhất. Number of 1 Bits đếm số lượt xóa; Counting Bits dùng lại kết quả của số thu được sau một lượt.
 > - Reverse Bits chuyển đủ 32 cột, kể cả cột có bit 0 đầu. Mẫu bit giữ nguyên khi đổi cách đọc có dấu hoặc không dấu.
 > - Sum of Two Integers tách phép cộng thành hai phần: XOR cho tổng tạm, AND rồi dịch trái cho số nhớ. Mỗi lượt đẩy số nhớ về bit cao hơn.
+> - Ba bài thêm của NeetCode 250 dùng lại các cột đó theo cách khác. Add Binary đặt tính cột trên chuỗi dài hơn mọi từ máy. Bitwise AND of Numbers Range chỉ giữ phần tiền tố chung của hai đầu đoạn. Minimum Array End giữ nguyên các bit 1 của `x` và rải `n - 1` vào các bit 0.
 
 > [!info] Bối cảnh
 > Đây là ga cuối của [[series/neetcode-misc|tuyến NeetCode: Kỹ thuật tổng hợp]], sau [[posts/2026-12-01-neetcode-arithmetic|ga MISC-07: Số học]]. Mình dùng lại tờ giấy ô ly của ga trước, lần này mỗi ô chỉ chứa 0 hoặc 1. Bạn chỉ cần biết vòng lặp, mảng và cách đọc lũy thừa của 2.
@@ -82,7 +86,7 @@ Với hai bit cùng cột, XOR cho chữ số ghi lại và AND cho biết có p
 
 Hình dùng bốn cột để nhìn được đường đi của số nhớ và đọc `1000` thành 8 theo kiểu không dấu. Trong đề thực tế, kết quả của hai số trong `[-1000, 1000]` vừa kiểu 32 bit có dấu. Bản Python và PHP 64-bit ép miền bằng mặt nạ `0xFFFFFFFF`. Nếu bit 31 bật, mẫu `v` đại diện cho `v - 2^32`. Biểu thức `~(v ^ mask)` cho giá trị đó bằng phép trên bit.
 
-### Sáu bài dùng lại thông tin nào?
+### Chín bài dùng lại thông tin nào?
 
 | Bài | Thông tin đủ cho lượt kế |
 |---|---|
@@ -92,6 +96,9 @@ Hình dùng bốn cột để nhìn được đường đi của số nhớ và 
 | [[problems/reverse-bits\|Reverse Bits]] | Mẫu kết quả đang ghép và số cột chưa chuyển. |
 | [[problems/missing-number\|Missing Number]] | XOR của dãy `0..n` và XOR của các số có mặt, ghép thành một biến. |
 | [[problems/sum-of-two-integers\|Sum of Two Integers]] | Tổng tạm và số nhớ còn phải cộng. |
+| [[problems/add-binary\|Add Binary]] | Hai chỉ số đang lùi từ cuối hai chuỗi và một số nhớ 0 hoặc 1. Ghi `sum & 1`, mang `sum >> 1`. |
+| [[problems/bitwise-and-of-numbers-range\|Bitwise AND of Numbers Range]] | Số lần đã dịch phải. Dịch cả hai đầu đoạn tới khi bằng nhau, phần còn lại là tiền tố chung, rồi dịch ngược về. |
+| [[problems/minimum-array-end\|Minimum Array End]] | Kết quả đang ghép và phần của `n - 1` chưa rải. Mỗi bit 0 của `x`, từ thấp lên, nhận bit kế tiếp của `n - 1`. |
 
 **Triệt cặp.** Vì XOR giao hoán, kết hợp và có phần tử trung hòa 0, ta có thể nhóm mọi bản sao thành cặp mà không cần sắp. Với Missing Number, `[4,1,0,3]` cần đối chiếu với `0..4`. Khởi tạo bằng 4 rồi mỗi lượt XOR cả chỉ số và giá trị. Các số có mặt triệt nhau, để lại 2. Cả hai bài tốn O(n) thời gian và O(1) bộ nhớ phụ.
 
@@ -99,9 +106,11 @@ Hình dùng bốn cột để nhìn được đường đi của số nhớ và 
 
 **Đảo đúng bề rộng.** Sau mỗi lượt, ghép bit phải của đầu vào vào bên phải của kết quả đã dịch trái. Sau đúng `W` lượt, bit ở vị trí `k` sang vị trí `W-1-k`. Số 6 có hai bit 1 ở vị trí 2 và 1, nên mẫu đảo 32 bit có bit 29 và 30 bật, tức 1.610.612.736. Thuật toán tốn O(W) thời gian và O(1) bộ nhớ phụ, với `W = 32` ở bài này.
 
+**Ba bài thêm.** Add Binary là phép cộng của bài neo khi số dài tới 10.000 bit, quá rộng cho một từ máy. Nó quay về [[concepts/carry-propagation|mang số nhớ]] từng cột trên chuỗi. Vòng XOR và AND vẫn chạy được trên mảng bit, nhưng chuỗi nhớ dài làm nó tốn O(n²). Ở Bitwise AND of Numbers Range, bit nào nằm sau tiền tố chung của `left` và `right` đều đổi ít nhất một lần trong đoạn, nên thành 0 trong phép AND. Ngoài cách dịch, bài còn giải được bằng phép xóa bit 1 thấp nhất: xóa dần bit thấp của `right` tới khi nó không còn lớn hơn `left`. Minimum Array End đi ngược lại: các bit 1 của `x` phải có mặt ở mọi phần tử, nên chỉ còn các bit 0 của `x` để đếm từ 0 tới `n - 1`. Ba trang bài có bộ mã riêng.
+
 ## Ví dụ chạy được
 
-Mỗi bản chạy 16 ca, gồm số âm còn lẻ sau khi triệt cặp, số thiếu ở hai đầu miền, bảng đếm chỉ có 0, đảo mẫu chỉ bật bit thấp nhất và số nhớ lan khi cộng `-1` với `1`. Ca đảo số 1 minh họa mẫu 32 bit đầy đủ ngoài miền đầu vào chẵn của đề Reverse Bits. Bản Java so mẫu kết quả dưới dạng không dấu trong riêng ca đó.
+Mỗi bản chạy 16 ca của sáu bài đầu trong bảng, gồm số âm còn lẻ sau khi triệt cặp, số thiếu ở hai đầu miền, bảng đếm chỉ có 0, đảo mẫu chỉ bật bit thấp nhất và số nhớ lan khi cộng `-1` với `1`. Ca đảo số 1 minh họa mẫu 32 bit đầy đủ ngoài miền đầu vào chẵn của đề Reverse Bits. Bản Java so mẫu kết quả dưới dạng không dấu trong riêng ca đó.
 
 Tải [TypeScript](../code/neetcode-bit-manipulation/station.ts), [Python](../code/neetcode-bit-manipulation/station.py), [Go](../code/neetcode-bit-manipulation/station.go), [Java](../code/neetcode-bit-manipulation/station.java), [JavaScript](../code/neetcode-bit-manipulation/station.js), [PHP](../code/neetcode-bit-manipulation/station.php) hoặc [Rust](../code/neetcode-bit-manipulation/station.rs).
 
@@ -642,6 +651,6 @@ fn main() {
 
 ## Tham khảo
 
-- Đề gốc và ràng buộc của [Single Number](https://leetcode.com/problems/single-number/), [Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/), [Counting Bits](https://leetcode.com/problems/counting-bits/), [Reverse Bits](https://leetcode.com/problems/reverse-bits/), [Missing Number](https://leetcode.com/problems/missing-number/) và [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/).
+- Đề gốc và ràng buộc của [Single Number](https://leetcode.com/problems/single-number/), [Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/), [Counting Bits](https://leetcode.com/problems/counting-bits/), [Reverse Bits](https://leetcode.com/problems/reverse-bits/), [Missing Number](https://leetcode.com/problems/missing-number/), [Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/), [Add Binary](https://leetcode.com/problems/add-binary/), [Bitwise AND of Numbers Range](https://leetcode.com/problems/bitwise-and-of-numbers-range/) và [Minimum Array End](https://leetcode.com/problems/minimum-array-end/).
 - Cách xóa bit 1 thấp nhất để đếm bit. [Sean Eron Anderson, Bit Twiddling Hacks](https://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetKernighan).
 - Quy tắc về độ rộng, dịch bit và kiểu có dấu. [ECMAScript](https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-numeric-types-number-bitwiseXOR), [Java Language Specification](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.19), [Go Specification](https://go.dev/ref/spec#Integer_operators), [Python Built-in Types](https://docs.python.org/3/library/stdtypes.html#bitwise-operations-on-integer-types), [PHP Bitwise Operators](https://www.php.net/manual/en/language.operators.bitwise.php), [Rust u32](https://doc.rust-lang.org/std/primitive.u32.html).

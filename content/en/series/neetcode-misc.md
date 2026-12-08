@@ -16,13 +16,13 @@ stations:
   - name: "Greedy Grouping"
     concepts: ["Smallest-First Grouping", "Last Occurrence Boundary", "Safe Candidate Filter", "Open Count Range", "Exchange Argument", "Two-Pass Neighbor Constraints", "Next Opponent Ban"]
   - name: "Intervals"
-    concepts: ["Interval Overlap", "Interval Merging", "Earliest End First", "Sweep Line"]
+    concepts: ["Interval Overlap", "Interval Merging", "Earliest End First", "Sweep Line", "Difference Array"]
   - name: "Matrices"
     concepts: ["In-Place Transpose", "Boundary Shrinking", "Marker Row And Column", "Axis-Aligned Square Counting"]
   - name: "Arithmetic"
-    concepts: ["Digit Decomposition", "Carry Propagation", "Digit-Square Cycle", "Binary Exponentiation", "Overflow Guard"]
+    concepts: ["Digit Decomposition", "Carry Propagation", "Digit-Square Cycle", "Binary Exponentiation", "Overflow Guard", "Bijective Numeration", "String Commutation", "Subtractive Notation"]
   - name: "Bit Manipulation"
-    concepts: ["XOR Cancellation", "Clear Lowest Set Bit", "Bit Count Recurrence", "Fixed-Width Bits", "Bitwise Carry"]
+    concepts: ["XOR Cancellation", "Clear Lowest Set Bit", "Bit Count Recurrence", "Fixed-Width Bits", "Bitwise Carry", "Common Bit Prefix", "Bit Deposit"]
   - name: "Backtracking with Buckets"
 ---
 

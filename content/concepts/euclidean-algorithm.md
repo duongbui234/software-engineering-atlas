@@ -10,6 +10,6 @@ region: Vùng Thuật toán
 
 Nếu `a = q × b + r`, một số chia cả a và b khi và chỉ khi nó chia cả b và r. Bởi vậy phép thay giữ nguyên tập ước chung. Phần dư nhỏ hơn số chia, nên cuối cùng vòng lặp dừng. Trong nhiều nhất hai bước số chia giảm ít nhất một nửa, nên với hai số không vượt quá V, thuật toán mất O(1 + log V) bước và O(1) bộ nhớ phụ.
 
-Đọc thêm trong bài [[posts/2026-11-24-neetcode-linked-list|Con trỏ trên danh sách liên kết]] và [[problems/insert-greatest-common-divisors-in-linked-list|Insert Greatest Common Divisors in Linked List]].
+Đọc thêm trong bài [[posts/2026-11-24-neetcode-linked-list|Con trỏ trên danh sách liên kết]] [[problems/insert-greatest-common-divisors-in-linked-list|Insert Greatest Common Divisors in Linked List]] và [[problems/greatest-common-divisor-of-strings|Greatest Common Divisor of Strings]].
 
 Nguồn [Euclid, Elements, quyển VII, mệnh đề 2](https://mathcs.clarku.edu/~djoyce/java/elements/bookVII/propVII2.html).

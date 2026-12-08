@@ -151,7 +151,7 @@ flowchart TB
 
 If +1 came before −1 at time 11, the sum would touch 3 for a moment that does not exist, and the function would return 3 rooms. With two meetings `[1, 5], [5, 10]`, the wrong order gives 2 rooms instead of 1; I ran it to make sure. An equivalent approach keeps a min-[[en/concepts/heap|heap]] of end times: go through meetings by start time, and if the smallest end time is ≤ the start time, reuse that room. Both are O(n log n).
 
-### Six problems at one station
+### Seven problems at one station
 
 | Problem | What is different |
 |---|---|
@@ -161,6 +161,9 @@ If +1 came before −1 at time 11, the sum would touch 3 for a moment that does 
 | [[en/problems/meeting-rooms\|Meeting Rooms]] | Only asks whether one person can attend all: sort by start and check each neighboring pair for a meeting that starts before the previous one ends. |
 | [[en/problems/meeting-rooms-ii\|Meeting Rooms II]] | +1/−1 events sorted by `(time, sign)`, −1 before +1 at equal times; the max open count is the number of rooms. |
 | [[en/problems/minimum-interval-to-include-each-query\|Minimum Interval to Include Each Query]] | Sort the queries offline by value and the intervals by start; push opened intervals into a min-heap keyed by size, and drop intervals that ended before the query. |
+| [[en/problems/car-pooling\|Car Pooling]] | Meeting Rooms II with weights: events `(from, +p)`, `(to, −p)`, passengers get off before others get on. Positions only reach 1000, so skip the sort: use a difference array and a running sum. |
+
+Car Pooling is the sweep line of Meeting Rooms II with "+1 room" replaced by "+p passengers". Because positions are small and dense, the problem page also drops the sort with a [[en/concepts/difference-array|Difference Array]]: write `+p` and `−p` into each kilometer's cell, then take one running sum.
 
 ## Runnable example
 

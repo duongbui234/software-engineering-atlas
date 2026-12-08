@@ -150,7 +150,7 @@ flowchart TB
 
 Nếu +1 đi trước −1 ở giờ 11, tổng sẽ chạm 3 trong một khoảnh khắc không có thật, và hàm trả 3 phòng. Với hai cuộc `[1, 5], [5, 10]`, thứ tự sai cho 2 phòng thay vì 1; mình đã chạy thử để chắc. Cách tương đương là giữ một [[concepts/heap|heap]] nhỏ nhất các giờ kết thúc: xếp cuộc họp theo giờ bắt đầu, nếu giờ kết thúc nhỏ nhất ≤ giờ bắt đầu thì dùng lại phòng đó. Cả hai đều O(n log n).
 
-### Sáu bài trên cùng một ga
+### Bảy bài trên cùng một ga
 
 | Bài | Điểm khác |
 |---|---|
@@ -160,6 +160,9 @@ Nếu +1 đi trước −1 ở giờ 11, tổng sẽ chạm 3 trong một khoả
 | [[problems/meeting-rooms\|Meeting Rooms]] | Chỉ hỏi một người dự hết được không: sắp theo điểm đầu, kiểm từng cặp kề nhau có cuộc sau bắt đầu trước khi cuộc trước kết thúc không. |
 | [[problems/meeting-rooms-ii\|Meeting Rooms II]] | Sự kiện +1/−1 sắp theo `(giờ, dấu)`, −1 trước +1 ở cùng giờ; max của số đang mở là số phòng. |
 | [[problems/minimum-interval-to-include-each-query\|Minimum Interval to Include Each Query]] | Sắp truy vấn offline theo giá trị và khoảng theo điểm đầu; đẩy khoảng đã mở vào min-heap theo độ dài, bỏ khoảng đã kết thúc trước truy vấn. |
+| [[problems/car-pooling\|Car Pooling]] | Meeting Rooms II có trọng số: sự kiện `(from, +p)`, `(to, −p)`, khách xuống trước khách lên. Vị trí chỉ tới 1000 nên khỏi sắp: dùng mảng hiệu rồi cộng dồn. |
+
+Car Pooling là đường quét của Meeting Rooms II, chỉ thay "+1 phòng" bằng "+p khách". Vì vị trí nhỏ và dày, trang bài còn bỏ được bước sắp bằng [[concepts/difference-array|Difference Array]]: ghi `+p`, `−p` vào ô của từng cây số rồi cộng dồn một lượt.
 
 ## Ví dụ chạy được
 

@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "A chained hash table: put, get, grow, remove",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-hash-table-design/chain-walk.en.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "One table, seven steps"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Start",
+      "sublabel": "8 empty slots, bits=3, size=0",
+      "explanation": "Each slot holds the head of a chain of nodes. The slot index is the top 3 bits of key × 0x9E3779B1."
+    },
+    {
+      "id": "s1",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "put(5, 50): goes to slot 0",
+      "sublabel": "slot 0: 5",
+      "explanation": "The chain at slot 0 is empty, so add one node. size=1."
+    },
+    {
+      "id": "s2",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "put(13, 130): slot 0 too",
+      "sublabel": "slot 0: 13 → 5",
+      "explanation": "A collision: two different keys share one slot. The new node goes to the front of the chain; node 5 is not overwritten. size=2."
+    },
+    {
+      "id": "s3",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "get(5): walk the chain",
+      "sublabel": "13 ≠ 5, then 5 = 5 → 50",
+      "explanation": "Hashing only picks the slot; inside it every key is still compared. A short chain means a few comparisons."
+    },
+    {
+      "id": "s4",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "put(13, 7): overwrite",
+      "sublabel": "slot 0: 13 → 5, size stays 2",
+      "explanation": "Key 13 is already in the chain, so only its value changes; no node is added."
+    },
+    {
+      "id": "s5",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Add 5 more keys: size=7 > 6",
+      "sublabel": "16 slots: 13 in slot 0, 5 in slot 1",
+      "explanation": "Add keys 1, 2, 3, 4, 6. When the load factor passes 0.75, double the slots and rehash every node with 4 bits. The chain 13 → 5 splits in two."
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "remove(13): unlink the head",
+      "sublabel": "slot 0 is empty, size=6",
+      "explanation": "Node 13 is the head, so slot 0 now points straight at the node after it (here, nothing). No other element moves."
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "to": "s3"
+    },
+    {
+      "from": "s3",
+      "to": "s4"
+    },
+    {
+      "from": "s4",
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "to": "done"
+    }
+  ]
+}

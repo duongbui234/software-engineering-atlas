@@ -11,3 +11,5 @@ Một **hash set** tính hash của phần tử để biết nó phải nằm �
 Đọc thêm trong bài [[problems/contains-duplicate|Contains Duplicate]].
 
 Khi đề cấm O(n) bộ nhớ phụ, chỉ số của chính mảng thay cho tập băm: [[problems/first-missing-positive|First Missing Positive]].
+
+Tự dựng một hash set từ mảng và phép chia lấy dư: [[problems/design-hashset|Design HashSet]].

@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Đổi model theo từng bước",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/vector-production/flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "flow",
+      "label": "Hai không gian embedding"
+    }
+  ],
+  "mainPath": [
+    "fill",
+    "shadow",
+    "cutover",
+    "rollback"
+  ],
+  "nodes": [
+    {
+      "id": "fill",
+      "lane": "flow",
+      "col": 0,
+      "type": "database",
+      "label": "Dựng và đồng bộ bản mới",
+      "sublabel": "Backfill + revision"
+    },
+    {
+      "id": "shadow",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "So truy vấn chạy song song",
+      "sublabel": "Chất lượng và latency"
+    },
+    {
+      "id": "cutover",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Chuyển model và index",
+      "sublabel": "Một cấu hình phiên bản"
+    },
+    {
+      "id": "rollback",
+      "lane": "flow",
+      "col": 0,
+      "type": "database",
+      "label": "Giữ bản cũ còn đồng bộ",
+      "sublabel": "Trong cửa sổ rollback"
+    }
+  ],
+  "edges": [
+    {
+      "from": "fill",
+      "to": "shadow"
+    },
+    {
+      "from": "shadow",
+      "to": "cutover"
+    },
+    {
+      "from": "cutover",
+      "to": "rollback"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "A staged model migration",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/vector-production/flow.en.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "flow",
+      "label": "Two embedding spaces"
+    }
+  ],
+  "mainPath": [
+    "fill",
+    "shadow",
+    "cutover",
+    "rollback"
+  ],
+  "nodes": [
+    {
+      "id": "fill",
+      "lane": "flow",
+      "col": 0,
+      "type": "database",
+      "label": "Build and sync the new index",
+      "sublabel": "Backfill + revision"
+    },
+    {
+      "id": "shadow",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Compare shadow queries",
+      "sublabel": "Quality and latency"
+    },
+    {
+      "id": "cutover",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Switch encoder and index",
+      "sublabel": "One versioned configuration"
+    },
+    {
+      "id": "rollback",
+      "lane": "flow",
+      "col": 0,
+      "type": "database",
+      "label": "Keep the old index in sync",
+      "sublabel": "Through the rollback window"
+    }
+  ],
+  "edges": [
+    {
+      "from": "fill",
+      "to": "shadow"
+    },
+    {
+      "from": "shadow",
+      "to": "cutover"
+    },
+    {
+      "from": "cutover",
+      "to": "rollback"
+    }
+  ]
+}

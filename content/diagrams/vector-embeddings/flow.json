@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Từ câu hỏi đến điểm gần",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/vector-embeddings/flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "flow",
+      "label": "So sánh văn bản"
+    }
+  ],
+  "mainPath": [
+    "query",
+    "encode",
+    "compare",
+    "rank"
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "lane": "flow",
+      "col": 0,
+      "type": "frontend",
+      "label": "Lấy câu tìm kiếm",
+      "sublabel": "Query encoder"
+    },
+    {
+      "id": "encode",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Mã hóa câu hỏi",
+      "sublabel": "Vector truy vấn"
+    },
+    {
+      "id": "compare",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "So với vector tài liệu",
+      "sublabel": "Cùng không gian"
+    },
+    {
+      "id": "rank",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Xếp theo độ gần",
+      "sublabel": "L2 / cosine / dot product"
+    }
+  ],
+  "edges": [
+    {
+      "from": "query",
+      "to": "encode"
+    },
+    {
+      "from": "encode",
+      "to": "compare"
+    },
+    {
+      "from": "compare",
+      "to": "rank"
+    }
+  ]
+}

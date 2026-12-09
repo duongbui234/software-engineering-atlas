@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From exact search to Recall@k",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/vector-exact-search/flow.en.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "flow",
+      "label": "One query and the same filter"
+    }
+  ],
+  "mainPath": [
+    "filter",
+    "score",
+    "truth",
+    "measure"
+  ],
+  "nodes": [
+    {
+      "id": "filter",
+      "lane": "flow",
+      "col": 0,
+      "type": "database",
+      "label": "Read eligible rows",
+      "sublabel": "Same snapshot and filter"
+    },
+    {
+      "id": "score",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Score every eligible row",
+      "sublabel": "Exact distance"
+    },
+    {
+      "id": "truth",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Record reference IDs",
+      "sublabel": "Exact top-k"
+    },
+    {
+      "id": "measure",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Count the overlap with ANN",
+      "sublabel": "Recall@k"
+    }
+  ],
+  "edges": [
+    {
+      "from": "filter",
+      "to": "score"
+    },
+    {
+      "from": "score",
+      "to": "truth"
+    },
+    {
+      "from": "truth",
+      "to": "measure"
+    }
+  ]
+}

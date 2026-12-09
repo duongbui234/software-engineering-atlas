@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Một lượt truy vấn HNSW",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/vector-ann-indexes/flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "flow",
+      "label": "Từ tầng thưa xuống tầng đáy"
+    }
+  ],
+  "mainPath": [
+    "enter",
+    "greedy",
+    "expand",
+    "collect"
+  ],
+  "nodes": [
+    {
+      "id": "enter",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Vào tầng cao nhất",
+      "sublabel": "Entry point"
+    },
+    {
+      "id": "greedy",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Tiến tới nút gần hơn",
+      "sublabel": "Greedy ở mỗi tầng trên"
+    },
+    {
+      "id": "expand",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Mở rộng ở tầng đáy",
+      "sublabel": "Ngân sách ef_search"
+    },
+    {
+      "id": "collect",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Lấy ứng viên tốt nhất",
+      "sublabel": "Từ các nút đã xét"
+    }
+  ],
+  "edges": [
+    {
+      "from": "enter",
+      "to": "greedy"
+    },
+    {
+      "from": "greedy",
+      "to": "expand"
+    },
+    {
+      "from": "expand",
+      "to": "collect"
+    }
+  ]
+}

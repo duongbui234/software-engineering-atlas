@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Khi HNSW gặp bộ lọc",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/vector-pgvector-filters/flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "flow",
+      "label": "Plan trong PostgreSQL"
+    }
+  ],
+  "mainPath": [
+    "plan",
+    "scan",
+    "filter",
+    "limit"
+  ],
+  "nodes": [
+    {
+      "id": "plan",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Chọn đường dùng index",
+      "sublabel": "ORDER BY <->, LIMIT"
+    },
+    {
+      "id": "scan",
+      "lane": "flow",
+      "col": 0,
+      "type": "database",
+      "label": "Đọc ứng viên gần",
+      "sublabel": "HNSW scan"
+    },
+    {
+      "id": "filter",
+      "lane": "flow",
+      "col": 0,
+      "type": "security",
+      "label": "Kiểm quyền và điều kiện",
+      "sublabel": "Bộ lọc ở executor"
+    },
+    {
+      "id": "limit",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Trả hàng đã vượt lọc",
+      "sublabel": "Tối đa k hàng"
+    }
+  ],
+  "edges": [
+    {
+      "from": "plan",
+      "to": "scan"
+    },
+    {
+      "from": "scan",
+      "to": "filter"
+    },
+    {
+      "from": "filter",
+      "to": "limit"
+    }
+  ]
+}

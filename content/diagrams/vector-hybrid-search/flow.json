@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Từ hai bảng hạng đến kết quả",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/vector-hybrid-search/flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "flow",
+      "label": "Hybrid retrieval"
+    }
+  ],
+  "mainPath": [
+    "input",
+    "retrieve",
+    "fuse",
+    "rerank"
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "lane": "flow",
+      "col": 0,
+      "type": "security",
+      "label": "Chốt tập được phép",
+      "sublabel": "Cùng quyền cho hai nhánh"
+    },
+    {
+      "id": "retrieve",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Lấy hai bảng hạng",
+      "sublabel": "Lexical và dense"
+    },
+    {
+      "id": "fuse",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Gộp theo hạng và ID",
+      "sublabel": "Reciprocal Rank Fusion"
+    },
+    {
+      "id": "rerank",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Chấm lại các ứng viên",
+      "sublabel": "Reranker"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "retrieve"
+    },
+    {
+      "from": "retrieve",
+      "to": "fuse"
+    },
+    {
+      "from": "fuse",
+      "to": "rerank"
+    }
+  ]
+}

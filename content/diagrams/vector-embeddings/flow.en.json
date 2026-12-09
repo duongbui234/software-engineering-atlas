@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From query to similarity scores",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/vector-embeddings/flow.en.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "flow",
+      "label": "Comparing text"
+    }
+  ],
+  "mainPath": [
+    "query",
+    "encode",
+    "compare",
+    "rank"
+  ],
+  "nodes": [
+    {
+      "id": "query",
+      "lane": "flow",
+      "col": 0,
+      "type": "frontend",
+      "label": "Read the search query",
+      "sublabel": "Query encoder"
+    },
+    {
+      "id": "encode",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Encode the query",
+      "sublabel": "Query vector"
+    },
+    {
+      "id": "compare",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Compare document vectors",
+      "sublabel": "Shared embedding space"
+    },
+    {
+      "id": "rank",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Rank by similarity",
+      "sublabel": "L2 / cosine / dot product"
+    }
+  ],
+  "edges": [
+    {
+      "from": "query",
+      "to": "encode"
+    },
+    {
+      "from": "encode",
+      "to": "compare"
+    },
+    {
+      "from": "compare",
+      "to": "rank"
+    }
+  ]
+}

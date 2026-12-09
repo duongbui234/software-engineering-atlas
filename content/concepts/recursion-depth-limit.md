@@ -18,3 +18,5 @@ Mỗi lời gọi hàm chưa trả về chiếm một khung trên **call stack**
 Hai cách thoát: nâng giới hạn (`sys.setrecursionlimit`, `node --stack-size`, `new Thread(null, r, name, stackSize)` trong Java), hoặc viết lại bằng [[concepts/stack|ngăn xếp]] tự quản lý trên heap. Bản lặp không bao giờ tràn call stack, nhưng không miễn phí: trên một cây ngẫu nhiên cao 25 tầng, bản lặp của Diameter of Binary Tree (cần một bảng băm nút → chiều cao) chậm hơn bản đệ quy khoảng 8 tới 10 lần ở Node, Go và Java, và 1,7 lần ở Python.
 
 Đọc thêm trong bài [[posts/2026-11-25-neetcode-tree-recursion|ga 3: Đệ quy trên cây]].
+
+Quicksort chốt cố định trên 5000 số đã sắp báo RecursionError trong Python, xem [[problems/sort-an-array|Sort an Array]].

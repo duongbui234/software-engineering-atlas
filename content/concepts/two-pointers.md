@@ -11,3 +11,5 @@ Trên mảng tăng dần, **hai con trỏ** đặt ở đầu và cuối: tổng
 Đọc thêm trong bài [[problems/two-sum|Two Sum]].
 
 Hai con trỏ cũng dùng cho ghép cặp tham lam trong [[problems/boats-to-save-people|Boats to Save People]].
+
+Đảo một đoạn mảng là hai con trỏ đi vào giữa: [[problems/rotate-array|Rotate Array]].

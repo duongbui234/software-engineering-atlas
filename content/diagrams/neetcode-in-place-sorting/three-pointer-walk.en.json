@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Three pointers sort three colors",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-in-place-sorting/three-pointer-walk.en.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "Three blocks and the unscanned block"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Start",
+      "sublabel": "[2,0,2,1,1,0]  lo=0 mid=0 hi=5",
+      "explanation": "The whole array is the unscanned block [mid, hi]. The three sorted blocks (0, 1, 2) are empty."
+    },
+    {
+      "id": "s1",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "See 2: swap with hi",
+      "sublabel": "[0,0,2,1,1,2]  hi=4",
+      "explanation": "The 2 goes to the end and the 2-block grows by one. mid stays because the 0 that came back has not been looked at."
+    },
+    {
+      "id": "s2",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "See 0: swap with lo",
+      "sublabel": "[0,0,2,1,1,2]  lo=1 mid=1",
+      "explanation": "lo and mid are the same cell, so the swap does nothing. The 0-block grows and both lo and mid move on."
+    },
+    {
+      "id": "s3",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "See 0: swap with lo",
+      "sublabel": "[0,0,2,1,1,2]  lo=2 mid=2",
+      "explanation": "Same again: the 0-block is now the first two cells."
+    },
+    {
+      "id": "s4",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "See 2: swap with hi",
+      "sublabel": "[0,0,1,1,2,2]  hi=3",
+      "explanation": "The 1 from cell 4 comes to mid. The 2-block is the last two cells."
+    },
+    {
+      "id": "s5",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "See 1: leave it",
+      "sublabel": "[0,0,1,1,2,2]  mid=3",
+      "explanation": "A 1 already sits in the middle block, so only mid moves."
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "See 1, then stop",
+      "sublabel": "mid=4 > hi=3",
+      "explanation": "The unscanned block is empty. Every cell was looked at once: 6 steps and no extra memory."
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "to": "s3"
+    },
+    {
+      "from": "s3",
+      "to": "s4"
+    },
+    {
+      "from": "s4",
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "to": "done"
+    }
+  ]
+}

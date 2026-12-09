@@ -12,3 +12,5 @@ On an ascending array, **two pointers** start at the beginning and the end: if t
 Read more in [[en/problems/two-sum|Two Sum]].
 
 Two pointers also drive the greedy pairing in [[en/problems/boats-to-save-people|Boats to Save People]].
+
+Reversing a range is two pointers walking to the middle: [[en/problems/rotate-array|Rotate Array]].

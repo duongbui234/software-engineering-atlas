@@ -13,3 +13,5 @@ Nếu `a = q × b + r`, một số chia cả a và b khi và chỉ khi nó chia 
 Đọc thêm trong bài [[posts/2026-11-24-neetcode-linked-list|Con trỏ trên danh sách liên kết]] [[problems/insert-greatest-common-divisors-in-linked-list|Insert Greatest Common Divisors in Linked List]] và [[problems/greatest-common-divisor-of-strings|Greatest Common Divisor of Strings]].
 
 Nguồn [Euclid, Elements, quyển VII, mệnh đề 2](https://mathcs.clarku.edu/~djoyce/java/elements/bookVII/propVII2.html).
+
+Xoay mảng bằng cách đi theo vòng cần đúng gcd(n, k) vòng: [[problems/rotate-array|Rotate Array]].

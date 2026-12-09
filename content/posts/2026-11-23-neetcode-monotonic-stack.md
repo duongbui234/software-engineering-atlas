@@ -15,7 +15,7 @@ draft: false
 > - Mỗi phần tử vào một lần, ra tối đa một lần, nên cả thuật toán là O(n) dù có `while` trong `for` ([[concepts/aggregate-analysis|phân tích gộp]]).
 > - Daily Temperatures: ngăn xếp giảm dần, lấy ra khi gặp [[concepts/next-greater-element|phần tử lớn hơn kế tiếp]]. Car Fleet: sắp xe theo vị trí, ngăn xếp thời gian tới đích tăng dần, xe nhanh hơn đoàn phía trước thì nhập đoàn. Largest Rectangle in Histogram: ngăn xếp tăng dần, lấy ra khi gặp cột **thấp hơn**, và lúc lấy ra thì biết cả hai biên của hình chữ nhật.
 > - Hai câu hỏi phân biệt: **ngăn xếp tăng hay giảm**, và **lấy ra rồi tính gì**.
-> - Ga này khép lại tuyến ARR: 7 ga, 27 bài.
+> - Ga này khép lại phần NeetCode 150 của tuyến ARR. Từ [[posts/2026-12-09-neetcode-in-place-sorting|ga 08]], tuyến đi tiếp với các bài thêm của NeetCode 250.
 
 > [!info] Bối cảnh
 > Ga 7 của **tuyến NeetCode: Mảng và chuỗi**. [[posts/2026-11-23-neetcode-stack|Ga 6, ngăn xếp]], giữ các việc dở dang theo thứ tự ngược lúc bắt đầu; ga này thêm một luật: các việc trên ngăn xếp luôn xếp theo một chiều. [[problems/sliding-window-maximum|Sliding Window Maximum]] ở ga 5 đã dùng cùng ý với một hàng đợi hai đầu ([[concepts/monotonic-deque|Monotonic Deque]]). Bạn chỉ cần biết vòng lặp, mảng và ngăn xếp.

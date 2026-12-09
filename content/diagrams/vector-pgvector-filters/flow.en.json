@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "When HNSW meets a filter",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/vector-pgvector-filters/flow.en.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "flow",
+      "label": "PostgreSQL query plan"
+    }
+  ],
+  "mainPath": [
+    "plan",
+    "scan",
+    "filter",
+    "limit"
+  ],
+  "nodes": [
+    {
+      "id": "plan",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Choose an index scan",
+      "sublabel": "ORDER BY <->, LIMIT"
+    },
+    {
+      "id": "scan",
+      "lane": "flow",
+      "col": 0,
+      "type": "database",
+      "label": "Read nearby candidates",
+      "sublabel": "HNSW scan"
+    },
+    {
+      "id": "filter",
+      "lane": "flow",
+      "col": 0,
+      "type": "security",
+      "label": "Enforce policy and filters",
+      "sublabel": "Executor filters"
+    },
+    {
+      "id": "limit",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Return rows that pass",
+      "sublabel": "Up to k rows"
+    }
+  ],
+  "edges": [
+    {
+      "from": "plan",
+      "to": "scan"
+    },
+    {
+      "from": "scan",
+      "to": "filter"
+    },
+    {
+      "from": "filter",
+      "to": "limit"
+    }
+  ]
+}

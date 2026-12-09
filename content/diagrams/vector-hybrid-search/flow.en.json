@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From two rankings to results",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/vector-hybrid-search/flow.en.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "flow",
+      "label": "Hybrid retrieval"
+    }
+  ],
+  "mainPath": [
+    "input",
+    "retrieve",
+    "fuse",
+    "rerank"
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "lane": "flow",
+      "col": 0,
+      "type": "security",
+      "label": "Set the authorized scope",
+      "sublabel": "Same scope for both retrievers"
+    },
+    {
+      "id": "retrieve",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Retrieve two ranked lists",
+      "sublabel": "Lexical and dense"
+    },
+    {
+      "id": "fuse",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Fuse by rank and ID",
+      "sublabel": "Reciprocal Rank Fusion"
+    },
+    {
+      "id": "rerank",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Rescore the candidates",
+      "sublabel": "Reranker"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "retrieve"
+    },
+    {
+      "from": "retrieve",
+      "to": "fuse"
+    },
+    {
+      "from": "fuse",
+      "to": "rerank"
+    }
+  ]
+}

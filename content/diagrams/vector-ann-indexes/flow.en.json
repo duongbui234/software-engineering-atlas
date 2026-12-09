@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "One HNSW query",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/vector-ann-indexes/flow.en.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "flow",
+      "label": "From the sparse layer to the base"
+    }
+  ],
+  "mainPath": [
+    "enter",
+    "greedy",
+    "expand",
+    "collect"
+  ],
+  "nodes": [
+    {
+      "id": "enter",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Start at the highest layer",
+      "sublabel": "Entry point"
+    },
+    {
+      "id": "greedy",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Move to a closer node",
+      "sublabel": "Greedy on upper layers"
+    },
+    {
+      "id": "expand",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Explore the base layer",
+      "sublabel": "ef_search budget"
+    },
+    {
+      "id": "collect",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Take the best candidates",
+      "sublabel": "From visited nodes"
+    }
+  ],
+  "edges": [
+    {
+      "from": "enter",
+      "to": "greedy"
+    },
+    {
+      "from": "greedy",
+      "to": "expand"
+    },
+    {
+      "from": "expand",
+      "to": "collect"
+    }
+  ]
+}

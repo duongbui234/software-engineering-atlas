@@ -160,6 +160,17 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 
 | Vietnamese | English |
 |---|---|
+| bộ mã hóa (embedding) | encoder |
+| độ đo gần, quy tắc tính độ gần | similarity metric |
+| tập ứng viên | candidate set |
+| tâm cụm (vector search) | centroid |
+| quét tiếp (index) | iterative scan |
+| tìm theo từ | lexical search |
+| chấm lại, xếp hạng lại (truy hồi) | rescore, rerank |
+| độ hữu ích (truy hồi) | relevance |
+| độ mới của embedding | embedding freshness |
+| làm đầy dữ liệu cũ | backfill |
+| truy vấn đối chiếu chạy song song | shadow query |
 | bán quá số hàng | oversell, overselling |
 | giữ hàng, giữ kho | reserve stock, stock reservation |
 | trừ kho | decrement stock |

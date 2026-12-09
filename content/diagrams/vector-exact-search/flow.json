@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Từ exact đến Recall@k",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/vector-exact-search/flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "flow",
+      "label": "Một truy vấn và cùng bộ lọc"
+    }
+  ],
+  "mainPath": [
+    "filter",
+    "score",
+    "truth",
+    "measure"
+  ],
+  "nodes": [
+    {
+      "id": "filter",
+      "lane": "flow",
+      "col": 0,
+      "type": "database",
+      "label": "Lấy hàng đủ điều kiện",
+      "sublabel": "Cùng snapshot và filter"
+    },
+    {
+      "id": "score",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Tính điểm cho mọi hàng",
+      "sublabel": "Exact distance"
+    },
+    {
+      "id": "truth",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Chốt bộ ID tham chiếu",
+      "sublabel": "Exact top-k"
+    },
+    {
+      "id": "measure",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "Đếm phần giao với ANN",
+      "sublabel": "Recall@k"
+    }
+  ],
+  "edges": [
+    {
+      "from": "filter",
+      "to": "score"
+    },
+    {
+      "from": "score",
+      "to": "truth"
+    },
+    {
+      "from": "truth",
+      "to": "measure"
+    }
+  ]
+}

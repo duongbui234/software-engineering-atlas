@@ -16,7 +16,7 @@ lang: en
 > - Each element goes in once and comes out at most once, so the whole algorithm is O(n) even with a `while` inside a `for` ([[en/concepts/aggregate-analysis|aggregate analysis]]).
 > - Daily Temperatures: a decreasing stack, popped on meeting the [[en/concepts/next-greater-element|next greater element]]. Car Fleet: sort cars by position, keep a stack of increasing arrival times, and a car faster than the fleet ahead joins it. Largest Rectangle in Histogram: an increasing stack, popped on meeting a **shorter** bar, and at pop time you know both edges of the rectangle.
 > - Two questions set them apart: **is the stack increasing or decreasing**, and **what do you compute after popping**.
-> - This station closes the ARR line: 7 stations, 27 problems.
+> - This station closes the NeetCode 150 part of the ARR line. From [[en/posts/2026-12-09-neetcode-in-place-sorting|station 08]], the line continues with the NeetCode 250 additions.
 
 > [!info] Context
 > Station 7 of **the NeetCode line: Arrays and Strings**. [[en/posts/2026-11-23-neetcode-stack|Station 6, the stack]], keeps unfinished work in reverse order of when it started; this station adds one rule: the work on the stack is always ordered in one direction. [[en/problems/sliding-window-maximum|Sliding Window Maximum]] at station 5 already used the same idea with a double-ended queue ([[en/concepts/monotonic-deque|Monotonic Deque]]). All you need to know is loops, arrays and stacks.

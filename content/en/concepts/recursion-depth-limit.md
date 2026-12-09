@@ -19,3 +19,5 @@ Every call that has not returned yet takes a frame on the **call stack**. Recurs
 There are two ways out: raise the limit (`sys.setrecursionlimit`, `node --stack-size`, `new Thread(null, r, name, stackSize)` in Java), or rewrite with an explicit [[en/concepts/stack|stack]] on the heap. The iterative version never overflows the call stack, but it is not free: on a random tree 25 levels tall, the iterative Diameter of Binary Tree (which needs a hash map from node to height) is about 8 to 10 times slower than the recursive one in Node, Go and Java, and 1.7 times slower in Python.
 
 Read more in [[en/posts/2026-11-25-neetcode-tree-recursion|station 3: Tree Recursion]].
+
+Fixed-pivot quicksort on 5000 sorted numbers raises RecursionError in Python; see [[en/problems/sort-an-array|Sort an Array]].

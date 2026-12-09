@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Ba con trỏ xếp ba màu",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-in-place-sorting/three-pointer-walk.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "Ba vùng và vùng chưa xét"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Bắt đầu",
+      "sublabel": "[2,0,2,1,1,0]  lo=0 mid=0 hi=5",
+      "explanation": "Cả mảng là vùng chưa xét [mid, hi]. Ba vùng đã xếp (0, 1, 2) đều rỗng."
+    },
+    {
+      "id": "s1",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Gặp 2: đổi với ô hi",
+      "sublabel": "[0,0,2,1,1,2]  hi=4",
+      "explanation": "Số 2 về cuối, vùng 2 dài thêm một ô. mid đứng yên vì số 0 vừa đổi về chưa được xét."
+    },
+    {
+      "id": "s2",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Gặp 0: đổi với ô lo",
+      "sublabel": "[0,0,2,1,1,2]  lo=1 mid=1",
+      "explanation": "Ô lo trùng ô mid nên đổi chỗ không làm gì. Vùng 0 dài thêm một ô, cả lo và mid tiến."
+    },
+    {
+      "id": "s3",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Gặp 0: đổi với ô lo",
+      "sublabel": "[0,0,2,1,1,2]  lo=2 mid=2",
+      "explanation": "Tương tự: vùng 0 giờ là hai ô đầu."
+    },
+    {
+      "id": "s4",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Gặp 2: đổi với ô hi",
+      "sublabel": "[0,0,1,1,2,2]  hi=3",
+      "explanation": "Số 1 từ ô 4 về ô mid. Vùng 2 là hai ô cuối."
+    },
+    {
+      "id": "s5",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Gặp 1: để nguyên",
+      "sublabel": "[0,0,1,1,2,2]  mid=3",
+      "explanation": "Số 1 đã nằm đúng vùng giữa, chỉ cần tiến mid."
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Gặp 1, rồi dừng",
+      "sublabel": "mid=4 > hi=3",
+      "explanation": "Vùng chưa xét rỗng. Mỗi ô được xét đúng một lần: 6 bước, không cấp phát gì thêm."
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "to": "s3"
+    },
+    {
+      "from": "s3",
+      "to": "s4"
+    },
+    {
+      "from": "s4",
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "to": "done"
+    }
+  ]
+}

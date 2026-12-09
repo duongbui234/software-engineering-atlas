@@ -557,6 +557,16 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 | đặt tính cột | column addition |
 | tiền tố bit chung | common bit prefix |
 | ghi bit vào ô tự do | bit deposit |
+| sắp xếp tại chỗ, đổi chỗ tại chỗ | in place, in-place rearrangement |
+| vùng chưa xét | unscanned region |
+| ổn định (thuật toán sắp xếp) | stable |
+| sắp xếp vòng | cyclic sort |
+| xoay bằng đảo ngược | reversal rotation |
+| đi theo vòng | follow the cycles |
+| đánh dấu bằng dấu âm | sign marking |
+| ô đích | target cell |
+| chốt cố định, chốt ngẫu nhiên | fixed pivot, random pivot |
+| đếm rồi ghi lại | count, then rewrite |
 | ô tự do (bit 0 của x) | free column |
 | ràng buộc hàng xóm hai lượt | two-pass neighbor constraints |
 | cấm đối thủ kế tiếp | next opponent ban |

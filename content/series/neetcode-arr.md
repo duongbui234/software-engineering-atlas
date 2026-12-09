@@ -22,6 +22,7 @@ stations:
   - name: "Ngăn xếp đơn điệu"
     concepts: [Monotonic Stack, Next Greater Element, Sentinel Value]
   - name: "Sắp xếp và đổi chỗ tại chỗ"
+    concepts: [Cyclic Sort, Reversal Rotation, Stable Sort]
   - name: "Thiết kế bảng băm"
   - name: "Thiết kế stack và queue"
   - name: "Quét mảng và chuỗi"

@@ -24,6 +24,7 @@ stations:
   - name: "Sắp xếp và đổi chỗ tại chỗ"
     concepts: [Cyclic Sort, Reversal Rotation, Stable Sort]
   - name: "Thiết kế bảng băm"
+    concepts: [Separate Chaining, Open Addressing, Load Factor, Tombstone Deletion]
   - name: "Thiết kế stack và queue"
   - name: "Quét mảng và chuỗi"
 ---

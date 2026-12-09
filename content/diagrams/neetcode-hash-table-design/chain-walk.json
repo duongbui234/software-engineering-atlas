@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Bảng băm nối chuỗi: ghi, đọc, nới bảng, xóa",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-hash-table-design/chain-walk.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "Một bảng, bảy bước"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Bắt đầu",
+      "sublabel": "8 ô trống, bits=3, size=0",
+      "explanation": "Mỗi ô giữ đầu một chuỗi nút. Chỉ số ô là 3 bit cao của key × 0x9E3779B1."
+    },
+    {
+      "id": "s1",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "put(5, 50): vào ô 0",
+      "sublabel": "ô 0: 5",
+      "explanation": "Chuỗi ở ô 0 đang rỗng, nên thêm một nút. size=1."
+    },
+    {
+      "id": "s2",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "put(13, 130): cũng vào ô 0",
+      "sublabel": "ô 0: 13 → 5",
+      "explanation": "Va chạm: hai khóa khác nhau cùng một ô. Nút mới chèn vào đầu chuỗi, không ghi đè nút 5. size=2."
+    },
+    {
+      "id": "s3",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "get(5): đi dọc chuỗi",
+      "sublabel": "13 ≠ 5, rồi 5 = 5 → 50",
+      "explanation": "Băm chỉ chọn ô; trong ô vẫn phải so từng khóa. Chuỗi ngắn thì vài phép so là xong."
+    },
+    {
+      "id": "s4",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "put(13, 7): ghi đè",
+      "sublabel": "ô 0: 13 → 5, size vẫn 2",
+      "explanation": "Khóa 13 đã có trong chuỗi nên chỉ đổi giá trị, không thêm nút."
+    },
+    {
+      "id": "s5",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Thêm 5 khóa nữa: size=7 > 6",
+      "sublabel": "gấp đôi lên 16 ô: 13 ở ô 0, 5 sang ô 1",
+      "explanation": "Thêm các khóa 1, 2, 3, 4, 6. Load factor vượt 0,75 thì gấp đôi số ô và băm lại mọi nút với 4 bit. Chuỗi 13 → 5 tách làm hai."
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "remove(13): bỏ nút đầu chuỗi",
+      "sublabel": "ô 0 rỗng, size=6",
+      "explanation": "Nút 13 đứng đầu chuỗi, nên ô 0 trỏ thẳng sang nút sau nó (ở đây là rỗng). Không cần dời phần tử nào khác."
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "to": "s3"
+    },
+    {
+      "from": "s3",
+      "to": "s4"
+    },
+    {
+      "from": "s4",
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "to": "done"
+    }
+  ]
+}

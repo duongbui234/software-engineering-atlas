@@ -12,3 +12,5 @@ A **hash set** computes an element's hash to know which bucket it must be in, th
 Read more in [[en/problems/contains-duplicate|Contains Duplicate]].
 
 When the problem forbids O(n) extra memory, the array's own indices replace the hash set: [[en/problems/first-missing-positive|First Missing Positive]].
+
+Building a hash set from an array and a remainder: [[en/problems/design-hashset|Design HashSet]].

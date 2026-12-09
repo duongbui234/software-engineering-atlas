@@ -567,6 +567,15 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 | ô đích | target cell |
 | chốt cố định, chốt ngẫu nhiên | fixed pivot, random pivot |
 | đếm rồi ghi lại | count, then rewrite |
+| địa chỉ trực tiếp | direct addressing |
+| mảng đánh dấu | marker array |
+| dò tuyến tính | linear probing |
+| đường dò | probe path |
+| nối chuỗi | separate chaining |
+| địa chỉ mở | open addressing |
+| bia mộ | tombstone |
+| băm lại | rehash |
+| băm Fibonacci, băm nhân | Fibonacci hashing, multiplicative hashing |
 | ô tự do (bit 0 của x) | free column |
 | ràng buộc hàng xóm hai lượt | two-pass neighbor constraints |
 | cấm đối thủ kế tiếp | next opponent ban |

@@ -12,3 +12,5 @@ When the possible elements lie in a small range (digits 1..9, 26 letters), a **b
 Read more in [[en/problems/valid-sudoku|Valid Sudoku]].
 
 The three conflict sets of the queens puzzle also pack into three integers: see [[en/problems/n-queens-ii|N-Queens II]].
+
+A 10⁶-bit bitset in place of a bool array, 8 times smaller: [[en/problems/design-hashset|Design HashSet]].

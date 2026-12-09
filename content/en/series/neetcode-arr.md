@@ -25,6 +25,7 @@ stations:
   - name: "Sorting and In-place Rearrangement"
     concepts: [Cyclic Sort, Reversal Rotation, Stable Sort]
   - name: "Hash Table Design"
+    concepts: [Separate Chaining, Open Addressing, Load Factor, Tombstone Deletion]
   - name: "Stack and Queue Design"
   - name: "Array and String Scans"
 ---

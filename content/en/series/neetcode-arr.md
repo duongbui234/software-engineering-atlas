@@ -29,6 +29,7 @@ stations:
   - name: "Stack and Queue Design"
     concepts: [Two-Stack Queue, Queue Rotation, Ring Buffer, Frequency Stacks]
   - name: "Array and String Scans"
+    concepts: [Index Mapping, Preallocation, Vertical Scanning, Horizontal Scanning]
 ---
 
 ## If you are just starting

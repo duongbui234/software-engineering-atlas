@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Quét dọc: đọc từng cột, dừng ở chỗ khác đầu tiên",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-array-string-scans/column-scan.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "Ba chuỗi, sáu cột"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "c0",
+    "c14",
+    "c5",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Xếp ba chuỗi thành ba hàng",
+      "sublabel": "interview · internet · interval",
+      "explanation": "Chuỗi đầu, interview, là chuỗi mốc: mỗi cột so ký tự của các chuỗi còn lại với ký tự của nó. Kết quả không thể dài hơn chuỗi đầu."
+    },
+    {
+      "id": "c0",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Cột 0: ba chữ i",
+      "sublabel": "so 2 lần, khớp",
+      "explanation": "internet và interval đều có i ở cột 0, giống interview. Cột khớp thì sang cột kế."
+    },
+    {
+      "id": "c14",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Cột 1 tới 4: n, t, e, r",
+      "sublabel": "so 8 lần, khớp cả bốn cột",
+      "explanation": "Mỗi cột tốn 2 lần so vì có 3 chuỗi. Sau cột 4, tiền tố chung đã là inter."
+    },
+    {
+      "id": "c5",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Cột 5: v gặp n",
+      "sublabel": "internet khác chuỗi đầu: dừng ngay",
+      "explanation": "interview có v ở cột 5, internet có n. Đây là vị trí khác nhau đầu tiên, nên không cột nào sau đó còn chung được nữa."
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Trả inter",
+      "sublabel": "11 lần so; cột 5 của interval không cần đọc",
+      "explanation": "Quét dọc dừng ở cột khác nhau đầu tiên hoặc khi một chuỗi hết ký tự. Nó đọc tối đa n × (độ dài chuỗi ngắn nhất) ký tự, không bao giờ quá tổng số ký tự S."
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "c0"
+    },
+    {
+      "from": "c0",
+      "to": "c14"
+    },
+    {
+      "from": "c14",
+      "to": "c5"
+    },
+    {
+      "from": "c5",
+      "to": "done"
+    }
+  ]
+}

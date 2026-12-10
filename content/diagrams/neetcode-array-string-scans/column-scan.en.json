@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Vertical scanning: read column by column, stop at the first mismatch",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-array-string-scans/column-scan.en.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "Three strings, six columns"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "c0",
+    "c14",
+    "c5",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Three strings, three rows",
+      "sublabel": "interview · internet · interval",
+      "explanation": "The first string, interview, is the reference: each column compares the other strings against its character. The answer cannot be longer than it."
+    },
+    {
+      "id": "c0",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Column 0: three i's",
+      "sublabel": "2 comparisons, match",
+      "explanation": "internet and interval both have i in column 0, like interview. A matching column moves on to the next one."
+    },
+    {
+      "id": "c14",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Columns 1 to 4: n, t, e, r",
+      "sublabel": "8 comparisons, all four match",
+      "explanation": "Each column costs 2 comparisons because there are 3 strings. After column 4 the common prefix is inter."
+    },
+    {
+      "id": "c5",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Column 5: v meets n",
+      "sublabel": "internet differs from the reference: stop now",
+      "explanation": "interview has v in column 5, internet has n. This is the first mismatch, so no later column can be common."
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Return inter",
+      "sublabel": "11 comparisons; column 5 of interval is never read",
+      "explanation": "Vertical scanning stops at the first mismatching column or when a string runs out. It reads at most n × (length of the shortest string) characters, never more than the total S."
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "c0"
+    },
+    {
+      "from": "c0",
+      "to": "c14"
+    },
+    {
+      "from": "c14",
+      "to": "c5"
+    },
+    {
+      "from": "c5",
+      "to": "done"
+    }
+  ]
+}

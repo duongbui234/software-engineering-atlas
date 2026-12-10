@@ -12,3 +12,5 @@ lang: en
 Read more in [[en/problems/longest-consecutive-sequence|Longest Consecutive Sequence]].
 
 Doubling a hash table at load 0.75 moves fewer than 2n nodes in total: [[en/problems/design-hashmap|Design HashMap]].
+
+Counting per element instead of per operation, a two-stack queue does at most 4n stack operations for n operations: [[en/posts/2026-12-11-neetcode-stack-queue-design|station 10: Stack and Queue Design]].

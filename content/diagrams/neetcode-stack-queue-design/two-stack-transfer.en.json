@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "A queue from two stacks: lazy transfer",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-stack-queue-design/two-stack-transfer.en.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "One queue, seven steps"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Start: two empty stacks",
+      "sublabel": "inbox: empty · outbox: empty",
+      "explanation": "inbox takes every new element. outbox holds elements in exit order: the top of outbox is always the front of the queue."
+    },
+    {
+      "id": "s1",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "push(1), push(2), push(3)",
+      "sublabel": "inbox: 1 2 3 (top 3) · outbox: empty",
+      "explanation": "Each push just goes on top of inbox, O(1). Nothing moves yet."
+    },
+    {
+      "id": "s2",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "pop(): empty outbox, transfer",
+      "sublabel": "3 moves → outbox: 3 2 1 (top 1), returns 1",
+      "explanation": "Pouring inbox into outbox reverses the order: 1, the earliest in, ends up on top of outbox. This pop costs 3 moves, then returns 1. outbox keeps 3 2 (top 2)."
+    },
+    {
+      "id": "s3",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "push(4): into inbox",
+      "sublabel": "inbox: 4 · outbox: 3 2 (top 2)",
+      "explanation": "4 is behind 2 and 3 in the queue. It sits in inbox and waits until outbox runs dry."
+    },
+    {
+      "id": "s4",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "pop(): outbox not empty",
+      "sublabel": "returns 2, no moves",
+      "explanation": "The top of outbox is the front of the queue, so take it. Moving now would put 4 on top of 3 and break the order."
+    },
+    {
+      "id": "s5",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "pop(): returns 3",
+      "sublabel": "outbox: empty · inbox: 4",
+      "explanation": "Still no moves. outbox just ran dry."
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "pop(): outbox empty, move 4",
+      "sublabel": "1 move, returns 4. Total: 4 elements, 4 moves",
+      "explanation": "Each element moves exactly once in its life: from inbox to outbox. So n operations cost O(n) in total, amortized O(1) each, even though a single pop can cost O(n)."
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "to": "s3"
+    },
+    {
+      "from": "s3",
+      "to": "s4"
+    },
+    {
+      "from": "s4",
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "to": "done"
+    }
+  ]
+}

@@ -11,3 +11,5 @@ region: Vùng Thuật toán
 Mình dùng nó cho [[problems/lfu-cache|LFU Cache]], nơi cần đẩy ra key ít dùng nhất trong O(1). Xem thêm [[concepts/lru-va-lfu|LRU và LFU]].
 
 Đọc thêm trong bài [[posts/2026-11-24-neetcode-advanced-linked-list|ga 2: Danh sách liên kết nâng cao]].
+
+Một biến thể không dời phần tử giữa các ngăn: [[concepts/frequency-stacks|Frequency Stacks]], trong [[posts/2026-12-11-neetcode-stack-queue-design|ga 10: Thiết kế stack và queue]].

@@ -587,6 +587,18 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 | bia mộ | tombstone |
 | băm lại | rehash |
 | băm Fibonacci, băm nhân | Fibonacci hashing, multiplicative hashing |
+| hàng đợi từ hai ngăn xếp | two-stack queue |
+| đổ (từ ngăn xếp này sang ngăn kia) | pour |
+| ngăn nhận, ngăn trả (inbox, outbox) | inbox, outbox |
+| xoay hàng đợi, xoay khi đẩy, xoay khi lấy | queue rotation, rotate on push, rotate on pop |
+| lần dời | move |
+| bộ đệm vòng | ring buffer, circular buffer |
+| dời lười (chỉ đổ khi outbox rỗng) | lazy transfer |
+| ngăn xếp theo tần suất | frequency stacks |
+| mảng dời phần tử | array that shifts |
+| bỏ trống một ô | one slot left empty |
+| ngăn theo tần suất | frequency stacks |
+| thứ tự đẩy | push order |
 | ô tự do (bit 0 của x) | free column |
 | ràng buộc hàng xóm hai lượt | two-pass neighbor constraints |
 | cấm đối thủ kế tiếp | next opponent ban |

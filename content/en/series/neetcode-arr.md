@@ -27,6 +27,7 @@ stations:
   - name: "Hash Table Design"
     concepts: [Separate Chaining, Open Addressing, Load Factor, Tombstone Deletion]
   - name: "Stack and Queue Design"
+    concepts: [Two-Stack Queue, Queue Rotation, Ring Buffer, Frequency Stacks]
   - name: "Array and String Scans"
 ---
 
@@ -46,6 +47,7 @@ Each **station** is a *pattern*, a solving technique that repeats across several
 - **Station 3** swaps hashing for helper arrays: running products from the left and from the right (prefix, suffix), and a way to encode a list of strings as one string.
 - **Stations 4–5** exploit order: two pointers walking in from both ends, then a sliding window that grows and shrinks over a contiguous range, often reusing station 2's count table.
 - **Stations 6–7** add the stack: matching brackets, evaluating expressions, then the monotonic stack that finds the "next greater element" in O(n).
+- **Station 10** builds stacks and queues when a problem only allows the other structure or a fixed array: a queue from two stacks at amortized O(1), a ring buffer, and a stack that pops its most frequent element.
 - **Station 11** practices scanning by index: copying elements into an output array and finding the first mismatch in a string.
 
 ## Versions and sources

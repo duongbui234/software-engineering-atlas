@@ -28,6 +28,7 @@ stations:
   - name: "Thiết kế stack và queue"
     concepts: [Two-Stack Queue, Queue Rotation, Ring Buffer, Frequency Stacks]
   - name: "Quét mảng và chuỗi"
+    concepts: [Index Mapping, Preallocation, Vertical Scanning, Horizontal Scanning]
 ---
 
 ## Nếu bạn mới bắt đầu

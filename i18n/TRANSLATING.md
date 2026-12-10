@@ -599,6 +599,24 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 | bỏ trống một ô | one slot left empty |
 | ngăn theo tần suất | frequency stacks |
 | thứ tự đẩy | push order |
+| ánh xạ chỉ số | index mapping |
+| cấp phát trước | preallocation |
+| cấp phát lại | reallocation |
+| nối mảng | concatenate |
+| quét dọc (theo cột) | vertical scanning |
+| quét ngang (thu hẹp tiền tố) | horizontal scanning |
+| tiền tố chung dài nhất | longest common prefix |
+| vị trí khác nhau đầu tiên | first mismatch |
+| chuỗi ngắn nhất | shortest string |
+| tổng số ký tự S | total characters S |
+| đơn vị mã UTF-16 | UTF-16 code unit |
+| chuỗi mốc | reference string |
+| thu hẹp tiền tố | shrink the prefix |
+| chạy nháp (trước khi đo) | warm-up run |
+| đọc ra ngoài chuỗi | read past the end of a string |
+| mảng động | dynamic array |
+| ô trống (mảng JS) | hole, empty slot |
+| phép hợp theo khóa (PHP `+`) | union by key |
 | ô tự do (bit 0 của x) | free column |
 | ràng buộc hàng xóm hai lượt | two-pass neighbor constraints |
 | cấm đối thủ kế tiếp | next opponent ban |

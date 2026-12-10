@@ -11,3 +11,5 @@ region: Vùng Thuật toán
 Đọc thêm trong bài [[problems/longest-consecutive-sequence|Longest Consecutive Sequence]].
 
 Giãn bảng băm gấp đôi ở tải 0,75 chuyển tổng cộng dưới 2n nút: [[problems/design-hashmap|Design HashMap]].
+
+Đếm theo phần tử chứ không theo thao tác, hàng đợi hai ngăn xếp tốn tối đa 4n thao tác ngăn xếp cho n thao tác: [[posts/2026-12-11-neetcode-stack-queue-design|ga 10: Thiết kế stack và queue]].

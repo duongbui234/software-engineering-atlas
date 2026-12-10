@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Hàng đợi từ hai ngăn xếp: dời lười",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-stack-queue-design/two-stack-transfer.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "Một hàng đợi, bảy bước"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Bắt đầu: hai ngăn xếp rỗng",
+      "sublabel": "inbox: trống · outbox: trống",
+      "explanation": "inbox nhận mọi phần tử mới. outbox giữ phần tử theo đúng thứ tự ra: đỉnh outbox luôn là đầu hàng."
+    },
+    {
+      "id": "s1",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "push(1), push(2), push(3)",
+      "sublabel": "inbox: 1 2 3 (đỉnh 3) · outbox: trống",
+      "explanation": "Mỗi push chỉ đặt lên đỉnh inbox, O(1). Chưa dời gì cả."
+    },
+    {
+      "id": "s2",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "pop(): outbox rỗng nên dời",
+      "sublabel": "dời 3 lần → outbox: 3 2 1 (đỉnh 1), trả 1",
+      "explanation": "Đổ inbox sang outbox làm đảo thứ tự: 1, vào sớm nhất, lên đỉnh outbox. Lần pop này tốn 3 lần dời, rồi trả 1. outbox còn 3 2 (đỉnh 2)."
+    },
+    {
+      "id": "s3",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "push(4): vào inbox",
+      "sublabel": "inbox: 4 · outbox: 3 2 (đỉnh 2)",
+      "explanation": "4 đứng sau 2 và 3 trong hàng. Nó nằm một mình trong inbox và chờ tới khi outbox cạn."
+    },
+    {
+      "id": "s4",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "pop(): outbox còn hàng",
+      "sublabel": "trả 2, không dời",
+      "explanation": "Đỉnh outbox là đầu hàng nên lấy luôn. Dời lúc này sẽ đặt 4 lên trên 3 và làm hỏng thứ tự."
+    },
+    {
+      "id": "s5",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "pop(): trả 3",
+      "sublabel": "outbox: trống · inbox: 4",
+      "explanation": "Vẫn không dời. outbox vừa cạn."
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "pop(): outbox rỗng, dời 4",
+      "sublabel": "dời 1 lần, trả 4. Tổng: 4 phần tử, 4 lần dời",
+      "explanation": "Mỗi phần tử bị dời đúng một lần trong đời: từ inbox sang outbox. Vì vậy n thao tác tốn tổng cộng O(n), tức O(1) khấu hao mỗi thao tác, dù một lần pop riêng lẻ có thể tốn O(n)."
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "to": "s3"
+    },
+    {
+      "from": "s3",
+      "to": "s4"
+    },
+    {
+      "from": "s4",
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "to": "done"
+    }
+  ]
+}

@@ -12,3 +12,5 @@ lang: en
 I use it for [[en/problems/lfu-cache|LFU Cache]], which must evict the least used key in O(1). See also [[en/concepts/lru-va-lfu|LRU and LFU]].
 
 Read more in [[en/posts/2026-11-24-neetcode-advanced-linked-list|station 2: Advanced Linked Lists]].
+
+A variant that never moves elements between buckets: [[en/concepts/frequency-stacks|Frequency Stacks]], in [[en/posts/2026-12-11-neetcode-stack-queue-design|station 10: Stack and Queue Design]].

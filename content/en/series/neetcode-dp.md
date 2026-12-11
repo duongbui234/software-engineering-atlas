@@ -22,6 +22,7 @@ stations:
   - name: "Interval DP and Pattern Matching"
     concepts: ["Interval DP", "Last Split Choice", "Pattern Matching DP"]
   - name: "Game DP"
+    concepts: ["Score Difference", "Minimax", "Parity Strategy", "Suffix Sum"]
 ---
 
 ## If you are just starting
@@ -37,6 +38,7 @@ Each **station** is a *pattern*, a solving technique that repeats across several
 - **Stations 1–2** build the habit: write the recurrence, then store sub-results instead of recomputing them.
 - **Stations 3–4** are take-or-skip problems: knapsack, coin change, word break, increasing subsequences.
 - **Stations 5–7** go two-dimensional: tables over a grid or over two strings, buy-and-sell states, and DP over sub-ranges.
+- **Station 8** is game DP: two players who both play optimally, where each state only stores the score difference of the player to move over the opponent, from taking stones at either end of a row to the state (i, M).
 
 ## Versions and sources
 

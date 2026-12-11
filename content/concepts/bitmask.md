@@ -13,3 +13,5 @@ Khi các phần tử có thể có chỉ nằm trong một khoảng nhỏ (chữ
 Ba tập xung đột của bài xếp hậu cũng gói được vào ba số nguyên: xem [[problems/n-queens-ii|N-Queens II]].
 
 Bitset 10⁶ bit thay mảng bool, nhỏ hơn 8 lần: [[problems/design-hashset|Design HashSet]].
+
+Mask các vật đã dùng làm trạng thái của DP chia nhóm: [[concepts/subset-bitmask-dp|Subset Bitmask DP]], trong [[posts/2026-12-11-neetcode-bucket-backtracking|ga 9: Quay lui chia nhóm]].

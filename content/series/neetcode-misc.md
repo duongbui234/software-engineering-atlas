@@ -23,6 +23,7 @@ stations:
   - name: "Thao tác bit"
     concepts: ["XOR Cancellation", "Clear Lowest Set Bit", "Bit Count Recurrence", "Fixed-Width Bits", "Bitwise Carry", "Common Bit Prefix", "Bit Deposit"]
   - name: "Quay lui chia nhóm"
+    concepts: ["Bucket Filling", "Empty Bucket Pruning", "Largest-First Ordering", "Subset Bitmask DP"]
 ---
 
 ## Nếu bạn mới bắt đầu
@@ -38,6 +39,7 @@ Mỗi **ga** là một *pattern*, tức một kỹ thuật giải lặp lại �
 - **Ga 1–2** là quay lui: thử, đi sâu, rồi gỡ lựa chọn.
 - **Ga 3–5** là tham lam và khoảng: chứng minh vì sao chọn cục bộ vẫn ra tối ưu, sắp xếp theo điểm đầu hoặc điểm cuối.
 - **Ga 6–8** là các mẹo nhỏ: duyệt ma trận, số học không tràn số, và thao tác trên từng bit.
+- **Ga 9** đổ từng vật vào một trong k giỏ cùng mục tiêu; xếp vật lớn trước, cắt nhánh giỏ rỗng và bỏ giỏ cùng tải giảm số nút rất mạnh, còn DP trên tập con bằng bitmask giải đều đặn trong O(n · 2ⁿ).
 
 ## Phiên bản và nguồn
 

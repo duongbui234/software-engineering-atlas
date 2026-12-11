@@ -21,6 +21,7 @@ stations:
   - name: "DP khoảng và khớp mẫu"
     concepts: ["Interval DP", "Last Split Choice", "Pattern Matching DP"]
   - name: "DP trò chơi"
+    concepts: ["Score Difference", "Minimax", "Parity Strategy", "Suffix Sum"]
 ---
 
 ## Nếu bạn mới bắt đầu
@@ -36,6 +37,7 @@ Mỗi **ga** là một *pattern*, tức một kỹ thuật giải lặp lại �
 - **Ga 1–2** dựng thói quen: viết công thức truy hồi, rồi lưu kết quả con thay vì tính lại.
 - **Ga 3–4** là các bài chọn hoặc không chọn: ba lô, đổi tiền, cắt chuỗi, dãy con tăng.
 - **Ga 5–7** lên hai chiều: bảng theo lưới hoặc theo hai chuỗi, trạng thái mua bán, và DP trên đoạn con.
+- **Ga 8** là DP trò chơi: hai người cùng chơi tối ưu, và mỗi trạng thái chỉ cần lưu hiệu điểm của người đang đi so với đối thủ, từ lấy đá ở hai đầu dãy tới trạng thái (i, M).
 
 ## Phiên bản và nguồn
 

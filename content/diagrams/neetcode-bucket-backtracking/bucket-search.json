@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Đổ vào giỏ: ngõ cụt và cắt nhánh giỏ rỗng",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-bucket-backtracking/bucket-search.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "Sáu vật, ba giỏ"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "p1",
+    "p2",
+    "p3",
+    "dead",
+    "undo",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Mục tiêu mỗi giỏ: 10",
+      "sublabel": "6 6 6 6 3 3, k = 3, đã xếp lớn trước",
+      "explanation": "Tổng 30 chia hết cho 3 nên mỗi giỏ phải đúng 10, và không vật nào lớn hơn 10. Hai phép loại sớm đều qua, nên phải tìm."
+    },
+    {
+      "id": "p1",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "6 vào giỏ 0",
+      "sublabel": "giỏ: 6 · 0 · 0",
+      "explanation": "Giỏ 1 và giỏ 2 cũng đang rỗng. Đặt 6 vào chúng cho đúng cây con này, chỉ đổi tên giỏ, nên mình chỉ thử giỏ rỗng đầu tiên."
+    },
+    {
+      "id": "p2",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "6 thứ hai vào giỏ 1",
+      "sublabel": "giỏ 0 tràn (12 > 10) · giỏ: 6 · 6 · 0",
+      "explanation": "Giỏ 0 đã có 6, thêm 6 thành 12, vượt mục tiêu, nên bỏ qua. Giỏ 1 là giỏ rỗng đầu tiên."
+    },
+    {
+      "id": "p3",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "6 thứ ba vào giỏ 2",
+      "sublabel": "giỏ: 6 · 6 · 6",
+      "explanation": "Giỏ 0 và giỏ 1 đều tràn nếu thêm 6. Giỏ 2 nhận nó."
+    },
+    {
+      "id": "dead",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "6 thứ tư: cả ba giỏ tràn",
+      "sublabel": "ngõ cụt ở nút thứ 4",
+      "explanation": "Mỗi giỏ đang có 6, thêm 6 nào cũng thành 12. Không còn chỗ, nên nhánh này thất bại và mình quay lui."
+    },
+    {
+      "id": "undo",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Gỡ 6 ra, dừng ở giỏ rỗng",
+      "sublabel": "không thử giỏ rỗng khác: cùng một cây con",
+      "explanation": "Gỡ 6 thứ ba khỏi giỏ 2 thì giỏ 2 rỗng lại; không còn giỏ nào sau nó. Gỡ 6 thứ hai khỏi giỏ 1 thì giỏ 1 rỗng: thử giỏ 2, cũng đang rỗng, chỉ lặp lại đúng những bước vừa thất bại, nên dừng. Gỡ 6 đầu tiên cũng vậy."
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Trả false sau 4 nút",
+      "sublabel": "bỏ cắt nhánh giỏ rỗng: 16 nút",
+      "explanation": "Bốn chiếc 6 cần bốn giỏ riêng vì hai chiếc 6 đã vượt 10, mà chỉ có ba giỏ. Cắt nhánh giỏ rỗng phát hiện điều đó sau 4 lần gọi; bản không cắt nhánh đi qua 16 nút để ra cùng kết luận."
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "p1"
+    },
+    {
+      "from": "p1",
+      "to": "p2"
+    },
+    {
+      "from": "p2",
+      "to": "p3"
+    },
+    {
+      "from": "p3",
+      "to": "dead"
+    },
+    {
+      "from": "dead",
+      "to": "undo"
+    },
+    {
+      "from": "undo",
+      "to": "done"
+    }
+  ]
+}

@@ -14,3 +14,5 @@ Read more in [[en/problems/valid-sudoku|Valid Sudoku]].
 The three conflict sets of the queens puzzle also pack into three integers: see [[en/problems/n-queens-ii|N-Queens II]].
 
 A 10⁶-bit bitset in place of a bool array, 8 times smaller: [[en/problems/design-hashset|Design HashSet]].
+
+A mask of used items as the state of a bucket-splitting DP: [[en/concepts/subset-bitmask-dp|Subset Bitmask DP]], in [[en/posts/2026-12-11-neetcode-bucket-backtracking|station 9: Backtracking with Buckets]].

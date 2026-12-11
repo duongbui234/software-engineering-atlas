@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Bucket filling: a dead end and empty bucket pruning",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-bucket-backtracking/bucket-search.en.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "Six items, three buckets"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "p1",
+    "p2",
+    "p3",
+    "dead",
+    "undo",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Per-bucket target: 10",
+      "sublabel": "6 6 6 6 3 3, k = 3, largest first",
+      "explanation": "The total 30 divides by 3, so each bucket must hold exactly 10, and no item is larger than 10. Both early rejects pass, so we have to search."
+    },
+    {
+      "id": "p1",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "6 into bucket 0",
+      "sublabel": "buckets: 6 · 0 · 0",
+      "explanation": "Buckets 1 and 2 are empty too. Putting 6 in them gives the same subtree with the buckets renamed, so I only try the first empty bucket."
+    },
+    {
+      "id": "p2",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Second 6 into bucket 1",
+      "sublabel": "bucket 0 overflows (12 > 10) · buckets: 6 · 6 · 0",
+      "explanation": "Bucket 0 already holds 6; adding 6 makes 12, over the target, so skip it. Bucket 1 is the first empty bucket."
+    },
+    {
+      "id": "p3",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Third 6 into bucket 2",
+      "sublabel": "buckets: 6 · 6 · 6",
+      "explanation": "Buckets 0 and 1 would both overflow with another 6. Bucket 2 takes it."
+    },
+    {
+      "id": "dead",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Fourth 6: all three overflow",
+      "sublabel": "dead end at node 4",
+      "explanation": "Every bucket holds 6, and any 6 added makes 12. There is no room, so this branch fails and I backtrack."
+    },
+    {
+      "id": "undo",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Undo, stop at empty bucket",
+      "sublabel": "no other empty bucket: same subtree",
+      "explanation": "Taking the third 6 out of bucket 2 empties it; no bucket comes after it. Taking the second 6 out of bucket 1 empties it: trying bucket 2, also empty, would only repeat the steps that just failed, so stop. The same holds for the first 6."
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Return false after 4 nodes",
+      "sublabel": "without empty bucket pruning: 16 nodes",
+      "explanation": "Four 6s need four separate buckets, since two 6s already exceed 10, and there are only three buckets. Empty bucket pruning finds that in 4 calls; the unpruned version visits 16 nodes to reach the same answer."
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "p1"
+    },
+    {
+      "from": "p1",
+      "to": "p2"
+    },
+    {
+      "from": "p2",
+      "to": "p3"
+    },
+    {
+      "from": "p3",
+      "to": "dead"
+    },
+    {
+      "from": "dead",
+      "to": "undo"
+    },
+    {
+      "from": "undo",
+      "to": "done"
+    }
+  ]
+}

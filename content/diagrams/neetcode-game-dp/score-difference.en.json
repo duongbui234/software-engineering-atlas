@@ -1,0 +1,110 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Score difference: fill the table from the end",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-game-dp/score-difference.en.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "Stone Game III, four piles"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "i3",
+    "i2",
+    "i1",
+    "i0",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Four piles: 4, −2, 7, 1",
+      "sublabel": "diff[4] = 0: no stones left, a tie",
+      "explanation": "Fill the table from the end of the row back to the start. diff[i] is the best score difference for the player to move when only piles i to the end remain."
+    },
+    {
+      "id": "i3",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "diff[3] = 1",
+      "sublabel": "only pile 1 can be taken: 1 − 0",
+      "explanation": "With one pile left the player to move takes it and the opponent gets nothing."
+    },
+    {
+      "id": "i2",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "diff[2] = 8",
+      "sublabel": "take 7: 7 − 1 = 6 · take 7, 1: 8 − 0 = 8",
+      "explanation": "Each option is what I take minus the difference the opponent gets on what remains. Taking both piles is better."
+    },
+    {
+      "id": "i1",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "diff[1] = 6",
+      "sublabel": "−2 − 8 · 5 − 1 · 6 − 0: pick 6",
+      "explanation": "Taking −2 alone leaves the opponent diff[2] = 8, which is bad. Taking all three remaining piles gives 6."
+    },
+    {
+      "id": "i0",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "diff[0] = 8",
+      "sublabel": "4 − 6 · 2 − 8 · 9 − 1: pick 8",
+      "explanation": "Take the first three piles (4 − 2 + 7 = 9), then swap roles: the opponent only reaches diff[3] = 1 on the last pile."
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "diff[0] > 0: Alice wins",
+      "sublabel": "Alice 9 points, Bob 1 point, difference 8",
+      "explanation": "The sign of diff[0] gives the result: positive means the first player wins, negative loses, zero is a tie. No per-player scores are stored."
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "i3"
+    },
+    {
+      "from": "i3",
+      "to": "i2"
+    },
+    {
+      "from": "i2",
+      "to": "i1"
+    },
+    {
+      "from": "i1",
+      "to": "i0"
+    },
+    {
+      "from": "i0",
+      "to": "done"
+    }
+  ]
+}

@@ -617,6 +617,36 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 | mảng động | dynamic array |
 | ô trống (mảng JS) | hole, empty slot |
 | phép hợp theo khóa (PHP `+`) | union by key |
+| hiệu điểm (điểm người đang đi trừ điểm đối thủ) | score difference |
+| minimax, chơi tối ưu cả hai bên | minimax, optimal play by both players |
+| chiến lược chẵn lẻ | parity strategy |
+| tổng hậu tố | suffix sum |
+| người đi trước | first player |
+| lượt (trò chơi) | turn |
+| chơi tối ưu | play optimally |
+| đổi vai | swap roles |
+| hòa (trò chơi) | tie |
+| trạng thái (i, M) | state (i, M) |
+| đổ vào giỏ | bucket filling |
+| cắt nhánh giỏ rỗng | empty bucket pruning |
+| xếp vật lớn trước | largest-first ordering |
+| DP trên tập con bằng bitmask | subset bitmask DP |
+| giỏ | bucket |
+| mục tiêu mỗi giỏ | per-bucket target |
+| giỏ đầy | full bucket |
+| trò chơi tổng không đổi | constant-sum game |
+| đệ quy trơn | plain recursion |
+| đáp án mẫu | reference answer |
+| phản ví dụ | counterexample |
+| lập bảng từ cuối lên | fill the table from the end |
+| không được bỏ lượt | may not pass |
+| tải (của giỏ) | load |
+| loại sớm | early reject |
+| bỏ giỏ cùng tải | skip buckets with the same load |
+| ngõ cụt | dead end |
+| que (diêm) | stick |
+| cạnh (hình vuông) | side |
+| mặt nạ đi tới được | reachable mask |
 | ô tự do (bit 0 của x) | free column |
 | ràng buộc hàng xóm hai lượt | two-pass neighbor constraints |
 | cấm đối thủ kế tiếp | next opponent ban |

@@ -24,6 +24,7 @@ stations:
   - name: "Bit Manipulation"
     concepts: ["XOR Cancellation", "Clear Lowest Set Bit", "Bit Count Recurrence", "Fixed-Width Bits", "Bitwise Carry", "Common Bit Prefix", "Bit Deposit"]
   - name: "Backtracking with Buckets"
+    concepts: ["Bucket Filling", "Empty Bucket Pruning", "Largest-First Ordering", "Subset Bitmask DP"]
 ---
 
 ## If you are just starting
@@ -39,6 +40,7 @@ Each **station** is a *pattern*, a solving technique that repeats across several
 - **Stations 1–2** are backtracking: try, go deeper, then undo the choice.
 - **Stations 3–5** are greedy and intervals: proving why a local choice is still optimal, sorting by start or by end.
 - **Stations 6–8** are small tricks: walking a matrix, arithmetic without overflow, and working bit by bit.
+- **Station 9** drops each item into one of k buckets with the same target; largest-first ordering, empty bucket pruning and skipping buckets with the same load cut the node count sharply, while subset bitmask DP solves it steadily in O(n · 2ⁿ).
 
 ## Versions and sources
 

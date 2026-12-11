@@ -1,0 +1,110 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Hiệu điểm: điền bảng từ cuối dãy",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/neetcode-game-dp/score-difference.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "walk",
+      "label": "Stone Game III, bốn đống"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "i3",
+    "i2",
+    "i1",
+    "i0",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "Bốn đống: 4, −2, 7, 1",
+      "sublabel": "diff[4] = 0: hết đá thì hòa",
+      "explanation": "Điền bảng từ cuối dãy về đầu. diff[i] là hiệu điểm tốt nhất của người đang đi khi dãy chỉ còn từ đống i tới hết."
+    },
+    {
+      "id": "i3",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "diff[3] = 1",
+      "sublabel": "chỉ lấy được đống 1: 1 − 0",
+      "explanation": "Còn một đống thì người đang đi lấy nó, đối thủ không còn gì."
+    },
+    {
+      "id": "i2",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "diff[2] = 8",
+      "sublabel": "lấy 7: 7 − 1 = 6 · lấy 7, 1: 8 − 0 = 8",
+      "explanation": "Mỗi lựa chọn là phần mình lấy trừ đi hiệu điểm đối thủ đạt được trên phần còn lại. Lấy hết hai đống tốt hơn."
+    },
+    {
+      "id": "i1",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "diff[1] = 6",
+      "sublabel": "−2 − 8 · 5 − 1 · 6 − 0: chọn 6",
+      "explanation": "Lấy riêng −2 thì để lại cho đối thủ diff[2] = 8, rất tệ. Lấy cả ba đống còn lại được 6."
+    },
+    {
+      "id": "i0",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "diff[0] = 8",
+      "sublabel": "4 − 6 · 2 − 8 · 9 − 1: chọn 8",
+      "explanation": "Lấy ba đống đầu (4 − 2 + 7 = 9) rồi đổi vai: đối thủ chỉ đạt hiệu diff[3] = 1 trên đống cuối."
+    },
+    {
+      "id": "done",
+      "lane": "walk",
+      "col": 0,
+      "type": "backend",
+      "icon": "none",
+      "label": "diff[0] > 0: Alice thắng",
+      "sublabel": "Alice 9 điểm, Bob 1 điểm, hiệu 8",
+      "explanation": "Dấu của diff[0] cho kết quả: dương là người đi trước thắng, âm là thua, bằng 0 là hòa. Không cần lưu điểm của từng người."
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "i3"
+    },
+    {
+      "from": "i3",
+      "to": "i2"
+    },
+    {
+      "from": "i2",
+      "to": "i1"
+    },
+    {
+      "from": "i1",
+      "to": "i0"
+    },
+    {
+      "from": "i0",
+      "to": "done"
+    }
+  ]
+}

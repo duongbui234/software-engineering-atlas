@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Một con số đi từ code tới dashboard",
+    "output": "content/diagrams/obs-metrics/pipeline.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "code",
+      "type": "backend",
+      "label": "Mã thanh toán",
+      "sublabel": "handler POST /checkout"
+    },
+    {
+      "id": "registry",
+      "type": "backend",
+      "label": "Bộ đếm trong pod",
+      "sublabel": "client library, /metrics"
+    },
+    {
+      "id": "prom",
+      "type": "database",
+      "label": "Bộ thu và lưu số",
+      "sublabel": "Prometheus: scrape + TSDB"
+    },
+    {
+      "id": "dash",
+      "type": "frontend",
+      "label": "Màn hình theo dõi",
+      "sublabel": "dashboard, PromQL"
+    }
+  ],
+  "segments": [
+    { "from": 150, "to": 310, "label": "Trong pod, mỗi request" },
+    { "from": 340, "to": 455, "label": "Mỗi 15 giây" },
+    { "from": 480, "to": 650, "label": "Khi mở dashboard" }
+  ],
+  "messages": [
+    {
+      "id": "inc",
+      "from": "code",
+      "to": "registry",
+      "y": 165,
+      "label": "đếm thêm một request",
+      "variant": "default",
+      "note": "checkout_requests_total.inc()"
+    },
+    {
+      "id": "observe",
+      "from": "code",
+      "to": "registry",
+      "y": 225,
+      "label": "bỏ 0,42 giây vào ngăn",
+      "variant": "emphasis",
+      "note": "checkout_duration_seconds.observe(0.42)"
+    },
+    {
+      "id": "gauge",
+      "from": "code",
+      "to": "registry",
+      "y": 285,
+      "label": "đang xử lý: +1, xong thì −1",
+      "variant": "default",
+      "note": "checkout_inflight_requests: inc() rồi dec()"
+    },
+    {
+      "id": "scrape",
+      "from": "prom",
+      "to": "registry",
+      "y": 365,
+      "label": "ghé lấy số",
+      "variant": "emphasis",
+      "note": "GET /metrics, scrape_interval: 15s"
+    },
+    {
+      "id": "expose",
+      "from": "registry",
+      "to": "prom",
+      "y": 425,
+      "label": "số cộng dồn tới lúc này",
+      "variant": "return",
+      "note": "_total, _bucket{le}, _sum, _count"
+    },
+    {
+      "id": "q-rate",
+      "from": "dash",
+      "to": "prom",
+      "y": 505,
+      "label": "mỗi giây bao nhiêu request?",
+      "variant": "default",
+      "note": "sum(rate(checkout_requests_total[5m]))"
+    },
+    {
+      "id": "q-p95",
+      "from": "dash",
+      "to": "prom",
+      "y": 565,
+      "label": "p95 của cả cụm?",
+      "variant": "emphasis",
+      "note": "histogram_quantile(0.95, sum by (le) (rate(…_bucket[5m])))"
+    },
+    {
+      "id": "series",
+      "from": "prom",
+      "to": "dash",
+      "y": 625,
+      "label": "đường số theo thời gian",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    { "participant": "registry", "from": 160, "to": 290, "type": "backend" },
+    { "participant": "registry", "from": 360, "to": 430, "type": "backend" },
+    { "participant": "prom", "from": 500, "to": 630, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Ý chính",
+      "items": [
+        "Pod chỉ giữ số cộng dồn; phép tính nằm ở Prometheus",
+        "rate() trước, sum() sau, rồi mới histogram_quantile",
+        "Quantile tính từ bucket đã cộng của mọi pod"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Bẫy hay gặp",
+      "items": [
+        "Lấy trung bình p95 của từng pod",
+        "Không có ranh giới bucket gần ngưỡng SLO",
+        "Pod chết giữa hai lần scrape: phần chưa lấy bị mất"
+      ]
+    }
+  ]
+}

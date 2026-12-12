@@ -109,6 +109,7 @@ The site is drawn as a map and its series as metro lines. Keep the metaphor in E
 | Tuyến RabbitMQ | The RabbitMQ Line |
 | Tuyến WebSocket và Socket.IO | The WebSocket and Socket.IO Line |
 | Tuyến Transaction và khóa | The Transactions and Locking Line |
+| Tuyến Observability | The Observability Line |
 | Tuyến NeetCode: Mảng và chuỗi | The NeetCode Line: Arrays and Strings |
 | Tuyến NeetCode: Tìm kiếm và heap | The NeetCode Line: Search and Heaps |
 | Tuyến NeetCode: Cấu trúc liên kết | The NeetCode Line: Linked Structures |
@@ -837,3 +838,45 @@ Use the term the official documentation uses: PostgreSQL docs, RabbitMQ docs, Re
 Program strings and printed output stay in Vietnamese (code is never changed); where the prose first mentions such a string, give its meaning in parentheses: `'Hết hàng'` ("sold out").
 
 When a Vietnamese post writes a plain-language role first and the class second, keep both: "bảo vệ (JwtAuthGuard)" → "the guard (JwtAuthGuard)".
+| tín hiệu (telemetry) | signal, telemetry signal |
+| nối tín hiệu | telemetry correlation |
+| kho metric / kho trace | metric store / trace store |
+| probe từ ngoài | external probe |
+| người trực | on-call engineer |
+| gọi người trực / ticket | page / ticket |
+| đuôi chậm | slow tail |
+| cổng API | API gateway |
+| cổng thanh toán (bên ngoài) | payment gateway |
+| ngăn (histogram) | bucket |
+| ranh giới ngăn | bucket boundary |
+| ghé lấy số (scrape) | scrape |
+| request đang xử lý | requests in flight |
+| đơn vị cơ bản | base unit |
+| nhãn (metric) | label |
+| chuẩn hóa route | route normalization |
+| lớp mã trạng thái | status class |
+| pool kết nối | connection pool |
+| hết hạn chờ kết nối | connection wait timeout |
+| mã vận đơn (analogy trace) | tracking number |
+| nhánh song song | parallel branch |
+| tiêm / rút ngữ cảnh | inject / extract context |
+| lấy mẫu theo tỉ lệ nhất quán | consistent ratio sampling |
+| tỉ lệ nền | base ratio |
+| tầng collector | collector tier |
+| định tuyến theo trace_id | route by trace_id |
+| cờ sampled | sampled flag |
+| sự kiện tốt / sự kiện hợp lệ | good event / valid event |
+| cửa sổ cuốn chiếu | rolling window |
+| chính sách error budget | error budget policy |
+| ra bản | release, ship |
+| budget đã tiêu | budget consumed |
+| burn rate đa cửa sổ | multiwindow burn rate |
+| cửa sổ dài / cửa sổ ngắn | long window / short window |
+| khử trùng lặp (cảnh báo) | deduplication |
+| gộp nhóm (cảnh báo) | grouping |
+| chặn (inhibition) | inhibition |
+| tắt tạm (silence) | silence |
+| nhấp nháy (cảnh báo) | flapping |
+| giảm thiệt hại | mitigate, mitigation |
+| nguyên nhân góp phần | contributing causes |
+| lỗi rỉ rả | slow leak |

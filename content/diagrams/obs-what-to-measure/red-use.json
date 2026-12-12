@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Service đo RED, tài nguyên đo USE",
+    "output": "content/diagrams/obs-what-to-measure/red-use.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "buyer", "type": "external", "label": "Người mua", "sublabel": "bấm Thanh toán lúc 20:00" },
+    { "id": "gw", "type": "backend", "label": "Cổng API", "sublabel": "RED: rate, lỗi 5xx, độ trễ" },
+    { "id": "co", "type": "backend", "label": "Dịch vụ thanh toán", "sublabel": "RED theo route /checkout" },
+    { "id": "cpu", "type": "backend", "label": "CPU của pod", "sublabel": "USE: % bận, run queue" },
+    { "id": "pool", "type": "backend", "label": "Pool kết nối", "sublabel": "USE: đang bận, đang chờ, timeout" },
+    { "id": "redis", "type": "database", "label": "Giữ kho", "sublabel": "Redis: bộ nhớ, kết nối, lỗi" },
+    { "id": "queue", "type": "messagebus", "label": "Hàng đợi email", "sublabel": "RabbitMQ: ready, unacked" },
+    { "id": "pg", "type": "database", "label": "Lưu đơn", "sublabel": "PostgreSQL" },
+    { "id": "pay", "type": "cloud", "label": "Cổng thanh toán ngoài", "sublabel": "RED đo từ phía người gọi" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Service: đo RED", "wraps": ["gw", "co"] },
+    { "kind": "region", "label": "Tài nguyên: đo USE", "wraps": ["cpu", "pool", "redis", "queue"] }
+  ],
+  "connections": [
+    { "id": "c-in", "from": "buyer", "to": "gw", "label": "POST /checkout", "variant": "emphasis" },
+    { "id": "c-gw", "from": "gw", "to": "co", "label": "đếm, đo, ghi lỗi" },
+    { "id": "c-cpu", "from": "co", "to": "cpu", "label": "chạy trên", "variant": "dashed" },
+    { "id": "c-pool", "from": "co", "to": "pool", "label": "mượn kết nối" },
+    { "id": "c-redis", "from": "co", "to": "redis", "label": "giữ suất" },
+    { "id": "c-queue", "from": "co", "to": "queue", "label": "đẩy tin email", "variant": "dashed" },
+    { "id": "c-pg", "from": "pool", "to": "pg", "label": "ghi đơn" },
+    { "id": "c-pay", "from": "co", "to": "pay", "label": "gọi trả tiền" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "RED cho mỗi service", "items": ["Rate: request mỗi giây theo route", "Errors: tỉ lệ request lỗi", "Duration: histogram, tách thành công và lỗi"] },
+    { "dot": "cyan", "title": "USE cho mỗi tài nguyên", "items": ["Utilization: phần thời gian đang bận", "Saturation: việc phải xếp hàng chờ", "Errors: timeout, từ chối, cạn chỗ"] },
+    { "dot": "rose", "title": "Nhãn", "items": ["Được: route mẫu, method, status_class, pod", "Không: user_id, email, order_id, URL thô", "Chi tiết từng request: để ở log và trace"] }
+  ]
+}

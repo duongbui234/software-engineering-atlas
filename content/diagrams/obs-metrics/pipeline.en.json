@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One number from code to dashboard",
+    "output": "content/diagrams/obs-metrics/pipeline.en.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "code",
+      "type": "backend",
+      "label": "Checkout code",
+      "sublabel": "handler POST /checkout"
+    },
+    {
+      "id": "registry",
+      "type": "backend",
+      "label": "In-pod counters",
+      "sublabel": "client library, /metrics"
+    },
+    {
+      "id": "prom",
+      "type": "database",
+      "label": "Collector and store",
+      "sublabel": "Prometheus: scrape + TSDB"
+    },
+    {
+      "id": "dash",
+      "type": "frontend",
+      "label": "Monitoring screen",
+      "sublabel": "dashboard, PromQL"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 310,
+      "label": "Inside the pod, per request"
+    },
+    {
+      "from": 340,
+      "to": 455,
+      "label": "Every 15 seconds"
+    },
+    {
+      "from": 480,
+      "to": 650,
+      "label": "When the dashboard opens"
+    }
+  ],
+  "messages": [
+    {
+      "id": "inc",
+      "from": "code",
+      "to": "registry",
+      "y": 165,
+      "label": "count one more request",
+      "variant": "default",
+      "note": "checkout_requests_total.inc()"
+    },
+    {
+      "id": "observe",
+      "from": "code",
+      "to": "registry",
+      "y": 225,
+      "label": "drop 0.42 s into a slot",
+      "variant": "emphasis",
+      "note": "checkout_duration_seconds.observe(0.42)"
+    },
+    {
+      "id": "gauge",
+      "from": "code",
+      "to": "registry",
+      "y": 285,
+      "label": "in progress: +1, then −1",
+      "variant": "default",
+      "note": "checkout_inflight_requests: inc() then dec()"
+    },
+    {
+      "id": "scrape",
+      "from": "prom",
+      "to": "registry",
+      "y": 365,
+      "label": "come and collect",
+      "variant": "emphasis",
+      "note": "GET /metrics, scrape_interval: 15s"
+    },
+    {
+      "id": "expose",
+      "from": "registry",
+      "to": "prom",
+      "y": 425,
+      "label": "running totals so far",
+      "variant": "return",
+      "note": "_total, _bucket{le}, _sum, _count"
+    },
+    {
+      "id": "q-rate",
+      "from": "dash",
+      "to": "prom",
+      "y": 505,
+      "label": "requests per second?",
+      "variant": "default",
+      "note": "sum(rate(checkout_requests_total[5m]))"
+    },
+    {
+      "id": "q-p95",
+      "from": "dash",
+      "to": "prom",
+      "y": 565,
+      "label": "p95 across the cluster?",
+      "variant": "emphasis",
+      "note": "histogram_quantile(0.95, sum by (le) (rate(…_bucket[5m])))"
+    },
+    {
+      "id": "series",
+      "from": "prom",
+      "to": "dash",
+      "y": 625,
+      "label": "a line of numbers over time",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "registry",
+      "from": 160,
+      "to": 290,
+      "type": "backend"
+    },
+    {
+      "participant": "registry",
+      "from": 360,
+      "to": 430,
+      "type": "backend"
+    },
+    {
+      "participant": "prom",
+      "from": 500,
+      "to": 630,
+      "type": "database"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Key points",
+      "items": [
+        "The pod only keeps running totals; Prometheus does the math",
+        "rate() first, sum() next, then histogram_quantile",
+        "Compute the quantile from buckets summed across pods"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Common traps",
+      "items": [
+        "Averaging each pod’s p95",
+        "No bucket boundary near the SLO threshold",
+        "A pod dies between two scrapes: the unscraped part is lost"
+      ]
+    }
+  ]
+}

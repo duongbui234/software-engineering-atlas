@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "One Checkout Click Emits Three Signals",
+    "output": "content/diagrams/obs-signals/signals.en.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "buyer", "type": "external", "label": "Buyer", "sublabel": "clicks Pay at 20:05" },
+    { "id": "probe", "type": "security", "label": "External probe", "sublabel": "black-box: GET /health" },
+    { "id": "gateway", "type": "cloud", "label": "API gateway", "sublabel": "gateway: creates trace_id" },
+    { "id": "checkout", "type": "backend", "label": "Checkout service", "sublabel": "checkout: 3 pods" },
+    { "id": "payment", "type": "external", "label": "External payment gateway", "sublabel": "third party, sometimes slow" },
+    { "id": "logs", "type": "database", "label": "Log store", "sublabel": "events + trace_id, span_id" },
+    { "id": "metrics", "type": "database", "label": "Metric store", "sublabel": "aggregates: counts, histogram" },
+    { "id": "traces", "type": "database", "label": "Trace store", "sublabel": "span trees by trace_id" },
+    { "id": "oncall", "type": "frontend", "label": "On-call engineer", "sublabel": "jumps between the three" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Every hop records the same trace_id", "wraps": ["gateway", "checkout"] }
+  ],
+  "connections": [
+    { "id": "click", "from": "buyer", "to": "gateway", "label": "POST /checkout", "variant": "emphasis" },
+    { "id": "hop", "from": "gateway", "to": "checkout", "label": "traceparent", "variant": "emphasis" },
+    { "id": "pay", "from": "checkout", "to": "payment", "label": "call gateway (child span)", "variant": "emphasis" },
+    { "id": "health", "from": "probe", "to": "gateway", "label": "fast path only", "variant": "dashed" },
+    { "id": "emit-log", "from": "checkout", "to": "logs", "label": "log with trace_id" },
+    { "id": "emit-metric", "from": "checkout", "to": "metrics", "label": "measurement + exemplar" },
+    { "id": "emit-span", "from": "checkout", "to": "traces", "label": "span" },
+    { "id": "root-span", "from": "gateway", "to": "traces", "label": "root span", "variant": "dashed" },
+    { "id": "read-metric", "from": "oncall", "to": "metrics", "label": "sees bad p99" },
+    { "id": "read-trace", "from": "oncall", "to": "traces", "label": "opens a slow trace" },
+    { "id": "read-log", "from": "oncall", "to": "logs", "label": "filters by trace_id" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Three signals", "items": ["Log: a record of one event, with time and context", "Metric: a number measured over time, aggregated", "Trace: the path of one request across many hops"] },
+    { "dot": "emerald", "title": "The thread that ties them", "items": ["trace_id and span_id in every log line", "Shared resource attributes: service.name, pod", "An exemplar attaches a trace_id to a metric point"] },
+    { "dot": "rose", "title": "Blind spots", "items": ["The /health probe never reaches the payment gateway", "Average latency hides the slow tail", "The external gateway sends no signals: seen only via a child span"] }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Một lần bấm Thanh toán phát ba tín hiệu",
+    "output": "content/diagrams/obs-signals/signals.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "buyer", "type": "external", "label": "Người mua", "sublabel": "bấm Thanh toán lúc 20:05" },
+    { "id": "probe", "type": "security", "label": "Probe từ ngoài", "sublabel": "black-box: GET /health" },
+    { "id": "gateway", "type": "cloud", "label": "Cổng API", "sublabel": "gateway: tạo trace_id" },
+    { "id": "checkout", "type": "backend", "label": "Dịch vụ thanh toán", "sublabel": "checkout: 3 pod" },
+    { "id": "payment", "type": "external", "label": "Cổng thanh toán ngoài", "sublabel": "bên thứ ba, có lúc chậm" },
+    { "id": "logs", "type": "database", "label": "Kho log", "sublabel": "sự kiện + trace_id, span_id" },
+    { "id": "metrics", "type": "database", "label": "Kho metric", "sublabel": "số đã gộp: đếm, histogram" },
+    { "id": "traces", "type": "database", "label": "Kho trace", "sublabel": "cây span theo trace_id" },
+    { "id": "oncall", "type": "frontend", "label": "Người trực", "sublabel": "nhảy qua lại ba kho" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Mỗi chặng ghi cùng trace_id", "wraps": ["gateway", "checkout"] }
+  ],
+  "connections": [
+    { "id": "click", "from": "buyer", "to": "gateway", "label": "POST /checkout", "variant": "emphasis" },
+    { "id": "hop", "from": "gateway", "to": "checkout", "label": "traceparent", "variant": "emphasis" },
+    { "id": "pay", "from": "checkout", "to": "payment", "label": "gọi cổng (span con)", "variant": "emphasis" },
+    { "id": "health", "from": "probe", "to": "gateway", "label": "chỉ đi đường nhanh", "variant": "dashed" },
+    { "id": "emit-log", "from": "checkout", "to": "logs", "label": "log có trace_id" },
+    { "id": "emit-metric", "from": "checkout", "to": "metrics", "label": "số đo + exemplar" },
+    { "id": "emit-span", "from": "checkout", "to": "traces", "label": "span" },
+    { "id": "root-span", "from": "gateway", "to": "traces", "label": "span gốc", "variant": "dashed" },
+    { "id": "read-metric", "from": "oncall", "to": "metrics", "label": "thấy p99 xấu" },
+    { "id": "read-trace", "from": "oncall", "to": "traces", "label": "mở trace chậm" },
+    { "id": "read-log", "from": "oncall", "to": "logs", "label": "lọc theo trace_id" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Ba tín hiệu", "items": ["Log: bản ghi một sự kiện, có giờ và ngữ cảnh", "Metric: con số đo theo thời gian, đã gộp", "Trace: đường đi của một request qua nhiều chặng"] },
+    { "dot": "emerald", "title": "Sợi chỉ nối", "items": ["trace_id và span_id trong mỗi dòng log", "Thuộc tính resource chung: service.name, pod", "Exemplar gắn trace_id vào một điểm metric"] },
+    { "dot": "rose", "title": "Chỗ mù", "items": ["Probe /health không đi qua cổng thanh toán", "Độ trễ trung bình che mất phần đuôi chậm", "Cổng ngoài không gửi tín hiệu: chỉ thấy qua span con"] }
+  ]
+}

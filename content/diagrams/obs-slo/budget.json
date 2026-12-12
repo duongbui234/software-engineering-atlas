@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Từ request đến quyết định ra bản",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/obs-slo/budget.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "measure",
+      "label": "Đo phía người dùng"
+    },
+    {
+      "id": "target",
+      "label": "So với mục tiêu 30 ngày"
+    },
+    {
+      "id": "policy",
+      "label": "Chính sách error budget",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "req",
+    "filter",
+    "sli",
+    "slo",
+    "budget",
+    "slow"
+  ],
+  "nodes": [
+    {
+      "id": "req",
+      "lane": "measure",
+      "col": 0,
+      "type": "external",
+      "label": "Request thanh toán",
+      "sublabel": "Đếm ở cổng API",
+      "yOffset": -92
+    },
+    {
+      "id": "filter",
+      "lane": "measure",
+      "col": 0,
+      "type": "backend",
+      "label": "Lọc sự kiện hợp lệ",
+      "sublabel": "Bỏ health check",
+      "yOffset": 0
+    },
+    {
+      "id": "sli",
+      "lane": "measure",
+      "col": 0,
+      "type": "backend",
+      "label": "Đếm tốt trên hợp lệ",
+      "sublabel": "SLI: không 5xx, < 800ms",
+      "yOffset": 92
+    },
+    {
+      "id": "slo",
+      "lane": "target",
+      "col": 0,
+      "type": "security",
+      "label": "So với mục tiêu",
+      "sublabel": "SLO 99,9%, cuốn chiếu",
+      "yOffset": -46
+    },
+    {
+      "id": "budget",
+      "lane": "target",
+      "col": 0,
+      "type": "database",
+      "label": "Budget còn lại",
+      "sublabel": "1 − SLO, trừ dần theo lỗi",
+      "yOffset": 46
+    },
+    {
+      "id": "release",
+      "lane": "policy",
+      "col": 0,
+      "type": "backend",
+      "label": "Còn nhiều: ra bản",
+      "sublabel": "Thử nghiệm bình thường"
+    },
+    {
+      "id": "slow",
+      "lane": "policy",
+      "col": 1,
+      "type": "messagebus",
+      "label": "Sắp cạn: chậm lại",
+      "sublabel": "Thêm test, rollout nhỏ"
+    },
+    {
+      "id": "freeze",
+      "lane": "policy",
+      "col": 2,
+      "type": "security",
+      "label": "Cạn: dừng ra bản",
+      "sublabel": "Ưu tiên sửa độ tin cậy"
+    }
+  ],
+  "edges": [
+    {
+      "from": "req",
+      "to": "filter"
+    },
+    {
+      "from": "filter",
+      "to": "sli"
+    },
+    {
+      "from": "sli",
+      "to": "slo"
+    },
+    {
+      "from": "slo",
+      "to": "budget"
+    },
+    {
+      "from": "budget",
+      "to": "release",
+      "label": "còn nhiều"
+    },
+    {
+      "from": "budget",
+      "to": "slow",
+      "label": "sắp cạn",
+      "variant": "emphasis"
+    },
+    {
+      "from": "budget",
+      "to": "freeze",
+      "label": "đã cạn",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

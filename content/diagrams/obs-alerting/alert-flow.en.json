@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "From Alert Rule to Postmortem",
+    "output": "content/diagrams/obs-alerting/alert-flow.en.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "checkout",
+      "type": "backend",
+      "label": "Checkout service",
+      "sublabel": "checkout, 40 pods"
+    },
+    {
+      "id": "prom",
+      "type": "backend",
+      "label": "Rule evaluator",
+      "sublabel": "Prometheus alerting rules"
+    },
+    {
+      "id": "am",
+      "type": "messagebus",
+      "label": "Notification router",
+      "sublabel": "Alertmanager"
+    },
+    {
+      "id": "oncall",
+      "type": "frontend",
+      "label": "On-call engineer",
+      "sublabel": "phone, paging app"
+    },
+    {
+      "id": "pm",
+      "type": "database",
+      "label": "Lessons-learned log",
+      "sublabel": "postmortem, action items"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 330,
+      "label": "Detect"
+    },
+    {
+      "from": 340,
+      "to": 450,
+      "label": "Group and send"
+    },
+    {
+      "from": 460,
+      "to": 690,
+      "label": "Mitigate"
+    },
+    {
+      "from": 700,
+      "to": 840,
+      "label": "Learn"
+    }
+  ],
+  "messages": [
+    {
+      "id": "errors",
+      "from": "checkout",
+      "to": "prom",
+      "y": 170,
+      "label": "checkout error ratio spikes",
+      "variant": "default",
+      "note": "25% of requests fail: external payment gateway times out"
+    },
+    {
+      "id": "pending",
+      "from": "prom",
+      "to": "am",
+      "y": 230,
+      "label": "alert pending → firing",
+      "variant": "emphasis",
+      "note": "1h and 5m burn > 14.4; for elapsed"
+    },
+    {
+      "id": "cpu",
+      "from": "prom",
+      "to": "am",
+      "y": 290,
+      "label": "40 per-pod CPU alerts",
+      "variant": "dashed",
+      "note": "HighCpu, severity=warning, sent by 2 HA replicas"
+    },
+    {
+      "id": "notify",
+      "from": "am",
+      "to": "oncall",
+      "y": 370,
+      "label": "1 notification + runbook link",
+      "variant": "emphasis",
+      "note": "deduplicated, group_by alertname+service, CPU inhibited"
+    },
+    {
+      "id": "ack",
+      "from": "oncall",
+      "to": "am",
+      "y": 425,
+      "label": "acknowledged",
+      "variant": "return"
+    },
+    {
+      "id": "mitigate",
+      "from": "oncall",
+      "to": "checkout",
+      "y": 480,
+      "label": "fail over to backup gateway",
+      "variant": "security",
+      "note": "runbook: mitigate first, find the cause later"
+    },
+    {
+      "id": "recover",
+      "from": "checkout",
+      "to": "prom",
+      "y": 545,
+      "label": "error ratio back to normal",
+      "variant": "return"
+    },
+    {
+      "id": "resolved",
+      "from": "prom",
+      "to": "am",
+      "y": 590,
+      "label": "alert resolved",
+      "variant": "return",
+      "note": "5m and 30m short windows are clean"
+    },
+    {
+      "id": "resolved-notify",
+      "from": "am",
+      "to": "oncall",
+      "y": 655,
+      "label": "incident resolved",
+      "variant": "return"
+    },
+    {
+      "id": "write",
+      "from": "oncall",
+      "to": "pm",
+      "y": 720,
+      "label": "write a blameless postmortem",
+      "variant": "emphasis",
+      "note": "impact, timeline, contributing causes"
+    },
+    {
+      "id": "actions",
+      "from": "pm",
+      "to": "oncall",
+      "y": 785,
+      "label": "action items with owners",
+      "variant": "return",
+      "note": "e.g. 3s timeout and automatic failover"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "prom",
+      "from": 165,
+      "to": 300,
+      "type": "backend"
+    },
+    {
+      "participant": "am",
+      "from": 225,
+      "to": 430,
+      "type": "messagebus"
+    },
+    {
+      "participant": "oncall",
+      "from": 365,
+      "to": 790,
+      "type": "frontend"
+    },
+    {
+      "participant": "checkout",
+      "from": 475,
+      "to": 550,
+      "type": "backend"
+    },
+    {
+      "participant": "pm",
+      "from": 715,
+      "to": 790,
+      "type": "database"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Key points",
+      "items": [
+        "Page on the symptom buyers see, not on CPU",
+        "Alertmanager deduplicates, groups and inhibits secondary alerts",
+        "The runbook mitigates first; the postmortem finds contributing causes"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Common traps",
+      "items": [
+        "One notification per pod: on-call starts ignoring real alerts too",
+        "Long windows only: the alert keeps firing for hours after errors stop",
+        "A postmortem that hunts for a culprit: next time nobody tells the full story"
+      ]
+    }
+  ]
+}

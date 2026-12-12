@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From Request to Release Decision",
+    "quality_profile": "showcase",
+    "output": "content/diagrams/obs-slo/budget.en.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "measure",
+      "label": "Measured near the user"
+    },
+    {
+      "id": "target",
+      "label": "Against the 30-day target"
+    },
+    {
+      "id": "policy",
+      "label": "Error budget policy",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "req",
+    "filter",
+    "sli",
+    "slo",
+    "budget",
+    "slow"
+  ],
+  "nodes": [
+    {
+      "id": "req",
+      "lane": "measure",
+      "col": 0,
+      "type": "external",
+      "label": "Checkout request",
+      "sublabel": "Counted at the API gateway",
+      "yOffset": -92
+    },
+    {
+      "id": "filter",
+      "lane": "measure",
+      "col": 0,
+      "type": "backend",
+      "label": "Keep valid events",
+      "sublabel": "Drop health checks",
+      "yOffset": 0
+    },
+    {
+      "id": "sli",
+      "lane": "measure",
+      "col": 0,
+      "type": "backend",
+      "label": "Count good over valid",
+      "sublabel": "SLI: no 5xx, < 800ms",
+      "yOffset": 92
+    },
+    {
+      "id": "slo",
+      "lane": "target",
+      "col": 0,
+      "type": "security",
+      "label": "Compare with target",
+      "sublabel": "SLO 99.9%, rolling",
+      "yOffset": -46
+    },
+    {
+      "id": "budget",
+      "lane": "target",
+      "col": 0,
+      "type": "database",
+      "label": "Remaining budget",
+      "sublabel": "1 − SLO, spent by errors",
+      "yOffset": 46
+    },
+    {
+      "id": "release",
+      "lane": "policy",
+      "col": 0,
+      "type": "backend",
+      "label": "Plenty left: ship",
+      "sublabel": "Experiment as usual"
+    },
+    {
+      "id": "slow",
+      "lane": "policy",
+      "col": 1,
+      "type": "messagebus",
+      "label": "Running low: slow down",
+      "sublabel": "More tests, small rollouts"
+    },
+    {
+      "id": "freeze",
+      "lane": "policy",
+      "col": 2,
+      "type": "security",
+      "label": "Exhausted: stop releases",
+      "sublabel": "Fix reliability first"
+    }
+  ],
+  "edges": [
+    {
+      "from": "req",
+      "to": "filter"
+    },
+    {
+      "from": "filter",
+      "to": "sli"
+    },
+    {
+      "from": "sli",
+      "to": "slo"
+    },
+    {
+      "from": "slo",
+      "to": "budget"
+    },
+    {
+      "from": "budget",
+      "to": "release",
+      "label": "plenty left"
+    },
+    {
+      "from": "budget",
+      "to": "slow",
+      "label": "running low",
+      "variant": "emphasis"
+    },
+    {
+      "from": "budget",
+      "to": "freeze",
+      "label": "exhausted",
+      "variant": "security",
+      "role": "error"
+    }
+  ]
+}

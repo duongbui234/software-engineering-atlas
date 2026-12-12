@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Từ luật cảnh báo tới postmortem",
+    "output": "content/diagrams/obs-alerting/alert-flow.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "checkout",
+      "type": "backend",
+      "label": "Dịch vụ thanh toán",
+      "sublabel": "checkout, 40 pod"
+    },
+    {
+      "id": "prom",
+      "type": "backend",
+      "label": "Bộ đánh giá luật",
+      "sublabel": "Prometheus alerting rules"
+    },
+    {
+      "id": "am",
+      "type": "messagebus",
+      "label": "Bộ điều phối báo",
+      "sublabel": "Alertmanager"
+    },
+    {
+      "id": "oncall",
+      "type": "frontend",
+      "label": "Người trực",
+      "sublabel": "điện thoại, app trực"
+    },
+    {
+      "id": "pm",
+      "type": "database",
+      "label": "Sổ rút kinh nghiệm",
+      "sublabel": "postmortem, action item"
+    }
+  ],
+  "segments": [
+    { "from": 150, "to": 330, "label": "Phát hiện" },
+    { "from": 340, "to": 450, "label": "Gộp và gửi" },
+    { "from": 460, "to": 690, "label": "Giảm thiệt hại" },
+    { "from": 700, "to": 840, "label": "Học lại" }
+  ],
+  "messages": [
+    {
+      "id": "errors",
+      "from": "checkout",
+      "to": "prom",
+      "y": 170,
+      "label": "tỉ lệ lỗi thanh toán tăng vọt",
+      "variant": "default",
+      "note": "25% request lỗi vì cổng thanh toán ngoài timeout"
+    },
+    {
+      "id": "pending",
+      "from": "prom",
+      "to": "am",
+      "y": 230,
+      "label": "cảnh báo pending → firing",
+      "variant": "emphasis",
+      "note": "burn 1h và 5m > 14,4; hết thời gian for"
+    },
+    {
+      "id": "cpu",
+      "from": "prom",
+      "to": "am",
+      "y": 290,
+      "label": "40 cảnh báo CPU theo pod",
+      "variant": "dashed",
+      "note": "HighCpu, severity=warning, gửi từ 2 bản HA"
+    },
+    {
+      "id": "notify",
+      "from": "am",
+      "to": "oncall",
+      "y": 370,
+      "label": "1 thông báo + link runbook",
+      "variant": "emphasis",
+      "note": "khử trùng, group_by alertname+service, CPU bị inhibit"
+    },
+    {
+      "id": "ack",
+      "from": "oncall",
+      "to": "am",
+      "y": 425,
+      "label": "nhận xử lý",
+      "variant": "return"
+    },
+    {
+      "id": "mitigate",
+      "from": "oncall",
+      "to": "checkout",
+      "y": 480,
+      "label": "chuyển sang cổng dự phòng",
+      "variant": "security",
+      "note": "runbook: giảm thiệt hại trước, tìm nguyên nhân sau"
+    },
+    {
+      "id": "recover",
+      "from": "checkout",
+      "to": "prom",
+      "y": 545,
+      "label": "tỉ lệ lỗi về mức thường",
+      "variant": "return"
+    },
+    {
+      "id": "resolved",
+      "from": "prom",
+      "to": "am",
+      "y": 590,
+      "label": "cảnh báo resolved",
+      "variant": "return",
+      "note": "cửa sổ ngắn 5m và 30m đã sạch lỗi"
+    },
+    {
+      "id": "resolved-notify",
+      "from": "am",
+      "to": "oncall",
+      "y": 655,
+      "label": "báo đã hết sự cố",
+      "variant": "return"
+    },
+    {
+      "id": "write",
+      "from": "oncall",
+      "to": "pm",
+      "y": 720,
+      "label": "viết postmortem không đổ lỗi",
+      "variant": "emphasis",
+      "note": "tác động, diễn biến, nguyên nhân góp phần"
+    },
+    {
+      "id": "actions",
+      "from": "pm",
+      "to": "oncall",
+      "y": 785,
+      "label": "action item có người nhận",
+      "variant": "return",
+      "note": "vd: timeout 3s và tự chuyển cổng dự phòng"
+    }
+  ],
+  "activations": [
+    { "participant": "prom", "from": 165, "to": 300, "type": "backend" },
+    { "participant": "am", "from": 225, "to": 430, "type": "messagebus" },
+    { "participant": "oncall", "from": 365, "to": 790, "type": "frontend" },
+    { "participant": "checkout", "from": 475, "to": 550, "type": "backend" },
+    { "participant": "pm", "from": 715, "to": 790, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Ý chính",
+      "items": [
+        "Gọi người trực theo triệu chứng người mua thấy, không theo CPU",
+        "Alertmanager khử trùng, gộp nhóm và chặn cảnh báo phụ",
+        "Runbook ưu tiên giảm thiệt hại, postmortem tìm nguyên nhân góp phần"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Bẫy hay gặp",
+      "items": [
+        "Mỗi pod một thông báo: người trực bỏ qua cả cảnh báo thật",
+        "Chỉ dùng cửa sổ dài: cảnh báo kêu hàng giờ sau khi đã hết lỗi",
+        "Postmortem đi tìm người có lỗi: lần sau không ai kể thật"
+      ]
+    }
+  ]
+}

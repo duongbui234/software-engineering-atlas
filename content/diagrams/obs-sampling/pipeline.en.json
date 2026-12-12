@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Head in the pods, tail in the second collector tier",
+    "output": "content/diagrams/obs-sampling/pipeline.en.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "gw", "type": "backend", "label": "API gateway", "sublabel": "SDK: ParentBased + ratio" },
+    { "id": "co", "type": "backend", "label": "Checkout service", "sublabel": "SDK: follows parent sampled flag" },
+    { "id": "lb", "type": "cloud", "label": "Collector tier 1", "sublabel": "loadbalancing exporter" },
+    { "id": "ta", "type": "backend", "label": "Tail filter A", "sublabel": "tail_sampling processor" },
+    { "id": "tb", "type": "backend", "label": "Tail filter B", "sublabel": "tail_sampling processor" },
+    { "id": "traces", "type": "database", "label": "Trace store", "sublabel": "trace backend" },
+    { "id": "metrics", "type": "database", "label": "Metric store", "sublabel": "Prometheus + exemplar storage" },
+    { "id": "dash", "type": "frontend", "label": "p99 graph", "sublabel": "dashboard" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Tier 2: holds traces in RAM until it decides", "wraps": ["ta", "tb"] }
+  ],
+  "connections": [
+    { "id": "ctx", "from": "gw", "to": "co", "label": "traceparent flag 01" },
+    { "id": "s1", "from": "gw", "to": "lb", "label": "OTLP spans" },
+    { "id": "s2", "from": "co", "to": "lb", "label": "OTLP spans" },
+    { "id": "ra", "from": "lb", "to": "ta", "label": "hash(trace_id) → A", "variant": "emphasis" },
+    { "id": "rb", "from": "lb", "to": "tb", "label": "hash(trace_id) → B", "variant": "emphasis" },
+    { "id": "ka", "from": "ta", "to": "traces", "label": "errors, slow, 5% base" },
+    { "id": "kb", "from": "tb", "to": "traces", "label": "errors, slow, 5% base" },
+    { "id": "m", "from": "co", "to": "metrics", "label": "histogram + exemplar", "variant": "dashed" },
+    { "id": "q", "from": "dash", "to": "metrics", "label": "query p99" },
+    { "id": "jump", "from": "dash", "to": "traces", "label": "open trace via exemplar", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Head in the pods", "items": ["Decided at the root span, from trace_id alone", "Child services follow the parent's sampled flag", "Cheap, but blind to whether the trace fails"] },
+    { "dot": "emerald", "title": "Tail in tier 2", "items": ["Waits decision_wait (30s by default)", "Keeps every error, slow trace, plus a 5% base", "All spans of a trace must reach the same filter"] },
+    { "dot": "rose", "title": "Exemplar", "items": ["A sample trace_id attached to a histogram bucket", "Opens only if that trace was kept"] }
+  ]
+}

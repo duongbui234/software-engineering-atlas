@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Một lần thanh toán thành một trace",
+    "subtitle": "Dữ liệu giả lập: 7 span chung một trace_id, tổng 1800 ms",
+    "output": "content/diagrams/obs-tracing/trace.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "emphasis": {
+          "label": "nằm trên critical path"
+        },
+        "default": {
+          "label": "chạy song song, ngoài critical path"
+        },
+        "return": {
+          "label": "trả kết quả"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Trình duyệt",
+      "sublabel": "người mua bấm nút"
+    },
+    {
+      "id": "gateway",
+      "type": "backend",
+      "label": "Cổng API",
+      "sublabel": "gateway: mở trace"
+    },
+    {
+      "id": "checkout",
+      "type": "backend",
+      "label": "Thanh toán",
+      "sublabel": "checkout service"
+    },
+    {
+      "id": "stock",
+      "type": "database",
+      "label": "Giữ kho",
+      "sublabel": "Redis"
+    },
+    {
+      "id": "promo",
+      "type": "backend",
+      "label": "Khuyến mãi",
+      "sublabel": "promotion service"
+    },
+    {
+      "id": "psp",
+      "type": "external",
+      "label": "Cổng thanh toán",
+      "sublabel": "dịch vụ bên ngoài"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Lưu đơn",
+      "sublabel": "PostgreSQL"
+    }
+  ],
+  "segments": [
+    {
+      "from": 155,
+      "to": 280,
+      "label": "Mở trace"
+    },
+    {
+      "from": 286,
+      "to": 694,
+      "label": "Song song: nhánh kho về sau"
+    },
+    {
+      "from": 700,
+      "to": 1029,
+      "label": "Đoạn cuối của critical path"
+    }
+  ],
+  "messages": [
+    {
+      "id": "click",
+      "from": "browser",
+      "to": "gateway",
+      "y": 175,
+      "label": "bấm Thanh toán",
+      "variant": "default",
+      "note": "POST /checkout, chưa có traceparent"
+    },
+    {
+      "id": "forward",
+      "from": "gateway",
+      "to": "checkout",
+      "y": 247,
+      "label": "chuyển tiếp kèm ngữ cảnh",
+      "variant": "emphasis",
+      "note": "traceparent: 00-202e…6bdc-6893…c53e-01"
+    },
+    {
+      "id": "stock-1",
+      "from": "checkout",
+      "to": "stock",
+      "y": 319,
+      "label": "giữ kho lần 1",
+      "variant": "emphasis",
+      "note": "span Client, timeout 300 ms"
+    },
+    {
+      "id": "promo-call",
+      "from": "checkout",
+      "to": "promo",
+      "y": 391,
+      "label": "tính khuyến mãi",
+      "variant": "default",
+      "note": "traceparent: 00-202e…6bdc-(span KM)-01"
+    },
+    {
+      "id": "stock-1-fail",
+      "from": "stock",
+      "to": "checkout",
+      "y": 463,
+      "label": "hết 300 ms: lỗi",
+      "variant": "dashed",
+      "note": "span giữ kho #1: status Error"
+    },
+    {
+      "id": "stock-2",
+      "from": "checkout",
+      "to": "stock",
+      "y": 535,
+      "label": "giữ kho lần 2",
+      "variant": "emphasis",
+      "note": "chờ 40 ms rồi thử lại, 280 ms"
+    },
+    {
+      "id": "promo-back",
+      "from": "promo",
+      "to": "checkout",
+      "y": 607,
+      "label": "giá sau giảm, 590 ms",
+      "variant": "return",
+      "note": "về trước nhánh kho 30 ms"
+    },
+    {
+      "id": "stock-2-ok",
+      "from": "stock",
+      "to": "checkout",
+      "y": 679,
+      "label": "giữ được suất",
+      "variant": "return"
+    },
+    {
+      "id": "charge",
+      "from": "checkout",
+      "to": "psp",
+      "y": 715,
+      "label": "trừ tiền",
+      "variant": "emphasis",
+      "note": "traceparent: 00-202e…6bdc-(span TT)-01"
+    },
+    {
+      "id": "charged",
+      "from": "psp",
+      "to": "checkout",
+      "y": 787,
+      "label": "đã trừ, 550 ms",
+      "variant": "return"
+    },
+    {
+      "id": "save",
+      "from": "checkout",
+      "to": "db",
+      "y": 823,
+      "label": "lưu đơn",
+      "variant": "emphasis",
+      "note": "INSERT orders, span Client, 430 ms"
+    },
+    {
+      "id": "saved",
+      "from": "db",
+      "to": "checkout",
+      "y": 895,
+      "label": "đã ghi",
+      "variant": "return"
+    },
+    {
+      "id": "done",
+      "from": "checkout",
+      "to": "gateway",
+      "y": 931,
+      "label": "201 Created",
+      "variant": "return"
+    },
+    {
+      "id": "reply",
+      "from": "gateway",
+      "to": "browser",
+      "y": 967,
+      "label": "201 sau 1800 ms",
+      "variant": "return",
+      "note": "7 span, chung trace_id 202e…6bdc"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "gateway",
+      "from": 175,
+      "to": 972,
+      "type": "backend"
+    },
+    {
+      "participant": "checkout",
+      "from": 247,
+      "to": 936,
+      "type": "backend"
+    },
+    {
+      "participant": "stock",
+      "from": 319,
+      "to": 468,
+      "type": "database"
+    },
+    {
+      "participant": "promo",
+      "from": 391,
+      "to": 612,
+      "type": "backend"
+    },
+    {
+      "participant": "stock",
+      "from": 535,
+      "to": 684,
+      "type": "database"
+    },
+    {
+      "participant": "psp",
+      "from": 715,
+      "to": 792,
+      "type": "external"
+    },
+    {
+      "participant": "db",
+      "from": 823,
+      "to": 900,
+      "type": "database"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Ý chính",
+      "items": [
+        "Mỗi lời gọi ra ngoài mang traceparent: cùng trace_id, parent là span vừa gọi",
+        "Hai nhánh song song không cộng dồn: nhánh về sau mới quyết định tổng",
+        "Critical path: gateway, thanh toán, giữ kho hai lần, trừ tiền, lưu đơn"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Bẫy hay gặp",
+      "items": [
+        "Khuyến mãi là span lá chậm nhất (590 ms) nhưng không nằm trên critical path",
+        "Bỏ được lần thử lại giữ kho chỉ nhanh 30 ms vì khuyến mãi lộ ra",
+        "Redis không đọc header: ngữ cảnh chỉ nằm ở span Client bên gọi"
+      ]
+    }
+  ]
+}

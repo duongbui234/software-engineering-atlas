@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Services get RED, resources get USE",
+    "output": "content/diagrams/obs-what-to-measure/red-use.en.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "buyer", "type": "external", "label": "Buyer", "sublabel": "clicks Pay at 20:00" },
+    { "id": "gw", "type": "backend", "label": "API gateway", "sublabel": "RED: rate, 5xx errors, latency" },
+    { "id": "co", "type": "backend", "label": "Checkout service", "sublabel": "RED per route /checkout" },
+    { "id": "cpu", "type": "backend", "label": "Pod CPU", "sublabel": "USE: % busy, run queue" },
+    { "id": "pool", "type": "backend", "label": "Connection pool", "sublabel": "USE: busy, waiting, timeouts" },
+    { "id": "redis", "type": "database", "label": "Stock reservation", "sublabel": "Redis: memory, connections, errors" },
+    { "id": "queue", "type": "messagebus", "label": "Email queue", "sublabel": "RabbitMQ: ready, unacked" },
+    { "id": "pg", "type": "database", "label": "Order store", "sublabel": "PostgreSQL" },
+    { "id": "pay", "type": "cloud", "label": "External payment gateway", "sublabel": "RED measured by the caller" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Services: measure RED", "wraps": ["gw", "co"] },
+    { "kind": "region", "label": "Resources: measure USE", "wraps": ["cpu", "pool", "redis", "queue"] }
+  ],
+  "connections": [
+    { "id": "c-in", "from": "buyer", "to": "gw", "label": "POST /checkout", "variant": "emphasis" },
+    { "id": "c-gw", "from": "gw", "to": "co", "label": "count, time, record errors" },
+    { "id": "c-cpu", "from": "co", "to": "cpu", "label": "runs on", "variant": "dashed" },
+    { "id": "c-pool", "from": "co", "to": "pool", "label": "borrow a connection" },
+    { "id": "c-redis", "from": "co", "to": "redis", "label": "reserve a unit" },
+    { "id": "c-queue", "from": "co", "to": "queue", "label": "publish email message", "variant": "dashed" },
+    { "id": "c-pg", "from": "pool", "to": "pg", "label": "write the order" },
+    { "id": "c-pay", "from": "co", "to": "pay", "label": "charge the buyer" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "RED for every service", "items": ["Rate: requests per second per route", "Errors: share of failed requests", "Duration: histogram, successes and failures apart"] },
+    { "dot": "cyan", "title": "USE for every resource", "items": ["Utilization: share of time spent busy", "Saturation: work that has to queue", "Errors: timeouts, rejections, exhaustion"] },
+    { "dot": "rose", "title": "Labels", "items": ["Yes: route template, method, status_class, pod", "No: user_id, email, order_id, raw URL", "Per-request detail: keep it in logs and traces"] }
+  ]
+}

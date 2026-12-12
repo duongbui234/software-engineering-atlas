@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Head ở pod, tail ở tầng collector thứ hai",
+    "output": "content/diagrams/obs-sampling/pipeline.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "gw", "type": "backend", "label": "Cổng API", "sublabel": "SDK: ParentBased + tỉ lệ" },
+    { "id": "co", "type": "backend", "label": "Dịch vụ thanh toán", "sublabel": "SDK: theo cờ sampled của cha" },
+    { "id": "lb", "type": "cloud", "label": "Tầng gom 1", "sublabel": "loadbalancing exporter" },
+    { "id": "ta", "type": "backend", "label": "Bộ lọc tail A", "sublabel": "tail_sampling processor" },
+    { "id": "tb", "type": "backend", "label": "Bộ lọc tail B", "sublabel": "tail_sampling processor" },
+    { "id": "traces", "type": "database", "label": "Kho trace", "sublabel": "backend lưu trace" },
+    { "id": "metrics", "type": "database", "label": "Kho metric", "sublabel": "Prometheus + exemplar storage" },
+    { "id": "dash", "type": "frontend", "label": "Đồ thị p99", "sublabel": "dashboard" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Tầng 2: giữ trace trong RAM chờ quyết định", "wraps": ["ta", "tb"] }
+  ],
+  "connections": [
+    { "id": "ctx", "from": "gw", "to": "co", "label": "traceparent cờ 01" },
+    { "id": "s1", "from": "gw", "to": "lb", "label": "span OTLP" },
+    { "id": "s2", "from": "co", "to": "lb", "label": "span OTLP" },
+    { "id": "ra", "from": "lb", "to": "ta", "label": "hash(trace_id) → A", "variant": "emphasis" },
+    { "id": "rb", "from": "lb", "to": "tb", "label": "hash(trace_id) → B", "variant": "emphasis" },
+    { "id": "ka", "from": "ta", "to": "traces", "label": "lỗi, chậm, 5% nền" },
+    { "id": "kb", "from": "tb", "to": "traces", "label": "lỗi, chậm, 5% nền" },
+    { "id": "m", "from": "co", "to": "metrics", "label": "histogram + exemplar", "variant": "dashed" },
+    { "id": "q", "from": "dash", "to": "metrics", "label": "truy vấn p99" },
+    { "id": "jump", "from": "dash", "to": "traces", "label": "mở trace theo exemplar", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Head ở pod", "items": ["Quyết định ở span gốc, chỉ từ trace_id", "Service con theo cờ sampled của cha", "Rẻ, nhưng không biết trace có lỗi"] },
+    { "dot": "emerald", "title": "Tail ở tầng 2", "items": ["Chờ decision_wait (mặc định 30s)", "Giữ mọi lỗi, trace chậm, thêm 5% nền", "Mọi span của một trace phải về cùng một bộ lọc"] },
+    { "dot": "rose", "title": "Exemplar", "items": ["Một trace_id mẫu gắn vào bucket histogram", "Chỉ mở được nếu trace đó còn được giữ"] }
+  ]
+}

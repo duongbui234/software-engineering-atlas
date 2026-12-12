@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One checkout becomes one trace",
+    "subtitle": "Simulated data: 7 spans sharing one trace_id, 1800 ms total",
+    "output": "content/diagrams/obs-tracing/trace.en.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "emphasis": {
+          "label": "on the critical path"
+        },
+        "default": {
+          "label": "runs in parallel, off the critical path"
+        },
+        "return": {
+          "label": "returns a result"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Browser",
+      "sublabel": "buyer clicks the button"
+    },
+    {
+      "id": "gateway",
+      "type": "backend",
+      "label": "API gateway",
+      "sublabel": "gateway: starts the trace"
+    },
+    {
+      "id": "checkout",
+      "type": "backend",
+      "label": "Checkout",
+      "sublabel": "checkout service"
+    },
+    {
+      "id": "stock",
+      "type": "database",
+      "label": "Stock reservation",
+      "sublabel": "Redis"
+    },
+    {
+      "id": "promo",
+      "type": "backend",
+      "label": "Promotions",
+      "sublabel": "promotion service"
+    },
+    {
+      "id": "psp",
+      "type": "external",
+      "label": "Payment provider",
+      "sublabel": "external service"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Order store",
+      "sublabel": "PostgreSQL"
+    }
+  ],
+  "segments": [
+    {
+      "from": 155,
+      "to": 280,
+      "label": "Start the trace"
+    },
+    {
+      "from": 286,
+      "to": 694,
+      "label": "Parallel: stock branch ends last"
+    },
+    {
+      "from": 700,
+      "to": 1029,
+      "label": "Rest of the critical path"
+    }
+  ],
+  "messages": [
+    {
+      "id": "click",
+      "from": "browser",
+      "to": "gateway",
+      "y": 175,
+      "label": "click Pay",
+      "variant": "default",
+      "note": "POST /checkout, no traceparent yet"
+    },
+    {
+      "id": "forward",
+      "from": "gateway",
+      "to": "checkout",
+      "y": 247,
+      "label": "forward with context",
+      "variant": "emphasis",
+      "note": "traceparent: 00-202e…6bdc-6893…c53e-01"
+    },
+    {
+      "id": "stock-1",
+      "from": "checkout",
+      "to": "stock",
+      "y": 319,
+      "label": "reserve stock, try 1",
+      "variant": "emphasis",
+      "note": "Client span, 300 ms timeout"
+    },
+    {
+      "id": "promo-call",
+      "from": "checkout",
+      "to": "promo",
+      "y": 391,
+      "label": "compute promotion",
+      "variant": "default",
+      "note": "traceparent: 00-202e…6bdc-(promo span)-01"
+    },
+    {
+      "id": "stock-1-fail",
+      "from": "stock",
+      "to": "checkout",
+      "y": 463,
+      "label": "300 ms elapsed: error",
+      "variant": "dashed",
+      "note": "stock span #1: status Error"
+    },
+    {
+      "id": "stock-2",
+      "from": "checkout",
+      "to": "stock",
+      "y": 535,
+      "label": "reserve stock, try 2",
+      "variant": "emphasis",
+      "note": "wait 40 ms, retry, 280 ms"
+    },
+    {
+      "id": "promo-back",
+      "from": "promo",
+      "to": "checkout",
+      "y": 607,
+      "label": "discounted price, 590 ms",
+      "variant": "return",
+      "note": "back 30 ms before the stock branch"
+    },
+    {
+      "id": "stock-2-ok",
+      "from": "stock",
+      "to": "checkout",
+      "y": 679,
+      "label": "unit reserved",
+      "variant": "return"
+    },
+    {
+      "id": "charge",
+      "from": "checkout",
+      "to": "psp",
+      "y": 715,
+      "label": "charge the card",
+      "variant": "emphasis",
+      "note": "traceparent: 00-202e…6bdc-(payment span)-01"
+    },
+    {
+      "id": "charged",
+      "from": "psp",
+      "to": "checkout",
+      "y": 787,
+      "label": "charged, 550 ms",
+      "variant": "return"
+    },
+    {
+      "id": "save",
+      "from": "checkout",
+      "to": "db",
+      "y": 823,
+      "label": "save the order",
+      "variant": "emphasis",
+      "note": "INSERT orders, Client span, 430 ms"
+    },
+    {
+      "id": "saved",
+      "from": "db",
+      "to": "checkout",
+      "y": 895,
+      "label": "written",
+      "variant": "return"
+    },
+    {
+      "id": "done",
+      "from": "checkout",
+      "to": "gateway",
+      "y": 931,
+      "label": "201 Created",
+      "variant": "return"
+    },
+    {
+      "id": "reply",
+      "from": "gateway",
+      "to": "browser",
+      "y": 967,
+      "label": "201 after 1800 ms",
+      "variant": "return",
+      "note": "7 spans, one trace_id 202e…6bdc"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "gateway",
+      "from": 175,
+      "to": 972,
+      "type": "backend"
+    },
+    {
+      "participant": "checkout",
+      "from": 247,
+      "to": 936,
+      "type": "backend"
+    },
+    {
+      "participant": "stock",
+      "from": 319,
+      "to": 468,
+      "type": "database"
+    },
+    {
+      "participant": "promo",
+      "from": 391,
+      "to": 612,
+      "type": "backend"
+    },
+    {
+      "participant": "stock",
+      "from": 535,
+      "to": 684,
+      "type": "database"
+    },
+    {
+      "participant": "psp",
+      "from": 715,
+      "to": 792,
+      "type": "external"
+    },
+    {
+      "participant": "db",
+      "from": 823,
+      "to": 900,
+      "type": "database"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Key points",
+      "items": [
+        "Every outgoing call carries traceparent: same trace_id, parent is the calling span",
+        "Two parallel branches don't add up: the branch that ends last sets the total",
+        "Critical path: gateway, checkout, two stock tries, charge, save order"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Common traps",
+      "items": [
+        "Promotions is the slowest leaf span (590 ms) but is not on the critical path",
+        "Removing the stock retry saves only 30 ms because promotions takes over",
+        "Redis reads no headers: the context lives only in the caller's Client span"
+      ]
+    }
+  ]
+}

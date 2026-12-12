@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Một partition trên đĩa: tập sổ cũ, tập đang viết và ba cách dọn",
+    "output": "content/diagrams/kafka-storage/storage.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "writer", "type": "backend", "label": "Bộ phận ghi đơn", "sublabel": "producer: topic orders" },
+    { "id": "active", "type": "database", "label": "Tập đang viết", "sublabel": "active segment: chỉ ghi nối" },
+    { "id": "closed", "type": "database", "label": "Các tập đã đóng", "sublabel": "segment cũ: .log .index" },
+    { "id": "cache", "type": "messagebus", "label": "Bộ nhớ đệm của OS", "sublabel": "page cache, chưa cần fsync" },
+    { "id": "readers", "type": "frontend", "label": "Các bộ phận đọc", "sublabel": "consumer: kho, email, thống kê" },
+    { "id": "retention", "type": "security", "label": "Người dọn theo hạn", "sublabel": "retention.ms, retention.bytes" },
+    { "id": "cleaner", "type": "backend", "label": "Người chép gọn", "sublabel": "log cleaner: compact" },
+    { "id": "remote", "type": "cloud", "label": "Kho lưu trữ xa", "sublabel": "tiered storage: cần plugin" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Sổ orders-0 trên đĩa broker", "wraps": ["active", "closed"] }
+  ],
+  "connections": [
+    { "id": "append", "from": "writer", "to": "active", "label": "ghi nối từng batch", "variant": "emphasis" },
+    { "id": "roll", "from": "active", "to": "closed", "label": "đầy hoặc quá giờ thì đóng", "variant": "emphasis" },
+    { "id": "via-cache", "from": "active", "to": "cache", "label": "nằm trong page cache" },
+    { "id": "sendfile", "from": "cache", "to": "readers", "label": "sendfile: không chép qua app", "variant": "emphasis" },
+    { "id": "expire", "from": "retention", "to": "closed", "label": "xóa nguyên tập hết hạn" },
+    { "id": "compact", "from": "cleaner", "to": "closed", "label": "chép lại, giữ bản cuối" },
+    { "id": "tier", "from": "closed", "to": "remote", "label": "đẩy tập cũ lên (KIP-405)", "variant": "dashed" },
+    { "id": "history", "from": "readers", "to": "remote", "label": "đọc lịch sử cũ", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Một tập sổ (segment)", "items": ["Tên file là offset đầu tiên trong tập", ".index: offset → vị trí byte, .timeindex: giờ → offset", "Tập đang viết không bao giờ bị xóa hay chép gọn"] },
+    { "dot": "emerald", "title": "Hai cách dọn", "items": ["delete: xóa cả tập khi bản ghi mới nhất quá retention", "compact: giữ bản cuối của mỗi key, offset không đổi", "compact,delete: chép gọn rồi vẫn xóa theo hạn"] },
+    { "dot": "rose", "title": "Tầng lưu trữ xa", "items": ["Kafka chỉ có interface RemoteStorageManager", "local.retention: giữ bao lâu trên đĩa broker", "retention: giữ bao lâu tính cả kho xa"] }
+  ]
+}

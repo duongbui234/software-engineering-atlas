@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "The flash-sale Kafka cluster: who keeps the ledger, who reads the books",
+    "output": "content/diagrams/kafka-operations/ops-map.en.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "shop",
+      "type": "frontend",
+      "label": "Order page",
+      "sublabel": "producer: order-created events"
+    },
+    {
+      "id": "brokers",
+      "type": "messagebus",
+      "label": "Three brokers keep the books",
+      "sublabel": "topic orders: 3 partitions × 3",
+      "emphasis": true
+    },
+    {
+      "id": "ctrl",
+      "type": "backend",
+      "label": "Controller on duty",
+      "sublabel": "KRaft: quorum leader",
+      "emphasis": true
+    },
+    {
+      "id": "standby",
+      "type": "backend",
+      "label": "Two standby controllers",
+      "sublabel": "voters: vote, copy the log"
+    },
+    {
+      "id": "meta",
+      "type": "database",
+      "label": "The cluster ledger",
+      "sublabel": "__cluster_metadata"
+    },
+    {
+      "id": "stock",
+      "type": "backend",
+      "label": "Stock team",
+      "sublabel": "consumer group: 1 partition each"
+    },
+    {
+      "id": "email",
+      "type": "backend",
+      "label": "Email team",
+      "sublabel": "share group: per-record locks"
+    },
+    {
+      "id": "dlq",
+      "type": "database",
+      "label": "Dead-letter book",
+      "sublabel": "share group DLQ (4.4)"
+    },
+    {
+      "id": "oncall",
+      "type": "external",
+      "label": "On-call engineer",
+      "sublabel": "kafka-consumer-groups --describe"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Controller quorum (KRaft)",
+      "wraps": [
+        "ctrl",
+        "standby",
+        "meta"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "write",
+      "from": "shop",
+      "to": "brokers",
+      "label": "write orders by key",
+      "variant": "emphasis"
+    },
+    {
+      "id": "hb",
+      "from": "brokers",
+      "to": "ctrl",
+      "label": "heartbeat, get metadata",
+      "variant": "dashed"
+    },
+    {
+      "id": "append",
+      "from": "ctrl",
+      "to": "meta",
+      "label": "append changes"
+    },
+    {
+      "id": "raft",
+      "from": "ctrl",
+      "to": "standby",
+      "label": "copy log: majority counts",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cg",
+      "from": "brokers",
+      "to": "stock",
+      "label": "one consumer per partition"
+    },
+    {
+      "id": "sg",
+      "from": "brokers",
+      "to": "email",
+      "label": "shared partition, per-record ack"
+    },
+    {
+      "id": "dead",
+      "from": "email",
+      "to": "dlq",
+      "label": "too many deliveries",
+      "variant": "dashed"
+    },
+    {
+      "id": "lag",
+      "from": "oncall",
+      "to": "brokers",
+      "label": "lag = log end − committed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "KRaft keeps the metadata",
+      "items": [
+        "Topics, partitions, leaders and ISR live in __cluster_metadata",
+        "3 controllers survive 1 failure, 5 survive 2",
+        "ZooKeeper was removed for good in Kafka 4.0"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Two ways to read one topic",
+      "items": [
+        "Consumer group: order per partition, at most N consumers for N partitions",
+        "Share group: many consumers on one partition, no ordering promise",
+        "Share group counts deliveries; past the limit a record goes to the DLQ"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Measure and choose",
+      "items": [
+        "Lag per partition; watch the trend, not one point",
+        "Partition count can only go up, never down",
+        "Adding partitions moves keys"
+      ]
+    }
+  ]
+}

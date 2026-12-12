@@ -110,6 +110,7 @@ The site is drawn as a map and its series as metro lines. Keep the metaphor in E
 | Tuyến WebSocket và Socket.IO | The WebSocket and Socket.IO Line |
 | Tuyến Transaction và khóa | The Transactions and Locking Line |
 | Tuyến Observability | The Observability Line |
+| Tuyến Kafka | The Kafka Line |
 | Tuyến NeetCode: Mảng và chuỗi | The NeetCode Line: Arrays and Strings |
 | Tuyến NeetCode: Tìm kiếm và heap | The NeetCode Line: Search and Heaps |
 | Tuyến NeetCode: Cấu trúc liên kết | The NeetCode Line: Linked Structures |
@@ -880,3 +881,34 @@ When a Vietnamese post writes a plain-language role first and the class second, 
 | giảm thiệt hại | mitigate, mitigation |
 | nguyên nhân góp phần | contributing causes |
 | lỗi rỉ rả | slow leak |
+| bộ sổ ghi chép (analogy Kafka) | set of ledgers |
+| quyển sổ (analogy partition) | ledger |
+| dòng (analogy record) | line |
+| tờ đánh dấu trang (analogy committed offset) | bookmark |
+| thủ kho (analogy broker) | storekeeper |
+| vị trí đọc | read position |
+| bộ phận (người đọc sổ) | team |
+| khay gom lô | batching tray |
+| bộ chọn quyển sổ (partitioner) | ledger picker |
+| mất phản hồi | lost response |
+| sổ gốc / bản chép | master ledger / copy |
+| vạch bút chì (high watermark) | pencil line |
+| dừng êm | clean shutdown |
+| bản ưu tiên (replica) | preferred replica |
+| trưởng ca (group coordinator) | shift lead |
+| tờ phân công | assignment sheet |
+| xáo lại (rebalance) | reshuffle |
+| rào chắn đồng bộ | synchronization barrier |
+| dòng nháp (transaction) | draft line |
+| dấu DUYỆT / HỦY | APPROVED / VOID stamp |
+| chặn bản cũ (fencing) | fence the old instance |
+| tác dụng phụ | side effect |
+| tập sổ (segment) | volume |
+| chép gọn (compaction) | compact |
+| mốc xóa tombstone | delete horizon |
+| kho lưu trữ xa | remote store |
+| sổ cái của cụm (KRaft) | cluster ledger |
+| khóa tạm thời (share group) | acquisition lock |
+| số lần giao | delivery count |
+| sổ thư lỗi | dead-letter book |
+| mức tính năng | feature level |

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Một transaction của dịch vụ tính tiền",
+    "subtitle": "Đọc 3 đơn, ghi 3 đơn đã tính tiền và chốt offset 3 thành một đơn vị",
+    "output": "content/diagrams/kafka-exactly-once/txn.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "emphasis": { "label": "bước nằm trong transaction" },
+        "default": { "label": "đọc hoặc khai báo" },
+        "security": { "label": "chặn bản cũ (fencing)" },
+        "return": { "label": "trả kết quả" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "orders", "type": "messagebus", "label": "Sổ đơn đã tạo", "sublabel": "topic orders" },
+    { "id": "billing", "type": "backend", "label": "Dịch vụ tính tiền", "sublabel": "transactional.id: billing-0" },
+    { "id": "coord", "type": "security", "label": "Điều phối transaction", "sublabel": "__transaction_state" },
+    { "id": "charged", "type": "messagebus", "label": "Sổ đơn đã tính tiền", "sublabel": "topic charged" },
+    { "id": "offsets", "type": "database", "label": "Sổ tờ đánh dấu", "sublabel": "__consumer_offsets" },
+    { "id": "reader", "type": "backend", "label": "Bộ phận đọc sau", "sublabel": "isolation.level=read_committed" }
+  ],
+  "segments": [
+    { "from": 160, "to": 290, "label": "Khởi động, chặn bản cũ" },
+    { "from": 296, "to": 578, "label": "Đang ghi nháp" },
+    { "from": 584, "to": 950, "label": "Commit, dòng hiện ra" }
+  ],
+  "messages": [
+    { "id": "init", "from": "billing", "to": "coord", "y": 180, "label": "xin số producer, epoch mới", "variant": "security", "note": "InitProducerId: epoch +1, transaction dở của bản cũ bị abort" },
+    { "id": "poll", "from": "orders", "to": "billing", "y": 252, "label": "đọc 3 đơn mới", "variant": "default", "note": "offset 0, 1, 2 (read_committed)" },
+    { "id": "begin", "from": "billing", "to": "coord", "y": 324, "label": "khai partition sắp ghi", "variant": "default", "note": "AddPartitionsToTxn: charged-0" },
+    { "id": "write", "from": "billing", "to": "charged", "y": 396, "label": "ghi 3 đơn đã tính tiền", "variant": "emphasis", "note": "bản ghi có cờ transactional, nằm sau LSO" },
+    { "id": "addoff", "from": "billing", "to": "coord", "y": 468, "label": "gửi kèm vị trí đọc", "variant": "emphasis", "note": "sendOffsets: AddOffsetsToTxn" },
+    { "id": "txnoff", "from": "billing", "to": "offsets", "y": 540, "label": "chốt offset 3, chưa hiệu lực", "variant": "emphasis", "note": "TxnOffsetCommit, group billing" },
+    { "id": "commit", "from": "billing", "to": "coord", "y": 612, "label": "commit", "variant": "emphasis", "note": "EndTxn(COMMIT): ghi PrepareCommit vào sổ riêng" },
+    { "id": "mark1", "from": "coord", "to": "charged", "y": 684, "label": "ghi marker COMMIT", "variant": "emphasis", "note": "WriteTxnMarkers: control record, chiếm 1 offset" },
+    { "id": "mark2", "from": "coord", "to": "offsets", "y": 756, "label": "ghi marker COMMIT", "variant": "emphasis", "note": "offset 3 của group có hiệu lực" },
+    { "id": "done", "from": "coord", "to": "billing", "y": 828, "label": "transaction xong", "variant": "return", "note": "trạng thái CompleteCommit" },
+    { "id": "read", "from": "charged", "to": "reader", "y": 900, "label": "trả 3 đơn, LSO đã qua", "variant": "return", "note": "bản ghi của transaction abort bị lọc bỏ" }
+  ],
+  "activations": [
+    { "participant": "billing", "from": 180, "to": 833, "type": "backend" },
+    { "participant": "coord", "from": 180, "to": 833, "type": "security" },
+    { "participant": "reader", "from": 900, "to": 920, "type": "backend" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Ý chính",
+      "items": [
+        "Dữ liệu đầu ra và offset đầu vào cùng một transaction: cùng hiện ra hoặc cùng bị bỏ",
+        "Commit không xóa hay chép gì: chỉ thêm một dòng marker vào cuối mỗi sổ đã ghi",
+        "Cùng transactional.id sau khi khởi động lại: epoch tăng, bản cũ bị chặn"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Bẫy hay gặp",
+      "items": [
+        "Consumer Java mặc định read_uncommitted: vẫn thấy bản ghi đã abort",
+        "Gửi email hay gọi cổng thanh toán nằm ngoài Kafka: transaction không gỡ được",
+        "Transaction mở lâu giữ LSO đứng yên, mọi consumer read_committed phải chờ"
+      ]
+    }
+  ]
+}

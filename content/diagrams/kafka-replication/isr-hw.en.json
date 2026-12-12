@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One order through the leader, followers and high watermark",
+    "subtitle": "Partition 0, RF=3, min.insync.replicas=2; leader on broker 1",
+    "output": "content/diagrams/kafka-replication/isr-hw.en.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "emphasis": {
+          "label": "the step that makes the order safe"
+        },
+        "default": {
+          "label": "ordinary request"
+        },
+        "dashed": {
+          "label": "rejected"
+        },
+        "return": {
+          "label": "reply"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "producer",
+      "type": "backend",
+      "label": "Order creator",
+      "sublabel": "producer"
+    },
+    {
+      "id": "leader",
+      "type": "messagebus",
+      "label": "Main ledger",
+      "sublabel": "leader replica, broker 1"
+    },
+    {
+      "id": "fa",
+      "type": "messagebus",
+      "label": "Copy A",
+      "sublabel": "follower, broker 2"
+    },
+    {
+      "id": "fb",
+      "type": "messagebus",
+      "label": "Copy B",
+      "sublabel": "follower, broker 3"
+    },
+    {
+      "id": "consumer",
+      "type": "backend",
+      "label": "Stock team",
+      "sublabel": "consumer"
+    }
+  ],
+  "segments": [
+    {
+      "from": 155,
+      "to": 843,
+      "label": "Full ISR of 3: write with acks=all"
+    },
+    {
+      "from": 851,
+      "to": 1131,
+      "label": "A and B stopped: ISR down to 1"
+    }
+  ],
+  "messages": [
+    {
+      "id": "produce",
+      "from": "producer",
+      "to": "leader",
+      "y": 175,
+      "label": "write order, wait for ISR",
+      "variant": "emphasis",
+      "note": "acks=all; leader writes it at offset 6"
+    },
+    {
+      "id": "fetch-a",
+      "from": "fa",
+      "to": "leader",
+      "y": 247,
+      "label": "fetch from offset 6",
+      "variant": "default",
+      "note": "a Fetch just like a consumer's"
+    },
+    {
+      "id": "data-a",
+      "from": "leader",
+      "to": "fa",
+      "y": 319,
+      "label": "record at offset 6",
+      "variant": "return"
+    },
+    {
+      "id": "fetch-b",
+      "from": "fb",
+      "to": "leader",
+      "y": 391,
+      "label": "fetch from offset 6",
+      "variant": "default",
+      "note": "the leader never pushes; followers pull"
+    },
+    {
+      "id": "data-b",
+      "from": "leader",
+      "to": "fb",
+      "y": 463,
+      "label": "record at offset 6",
+      "variant": "return"
+    },
+    {
+      "id": "next-a",
+      "from": "fa",
+      "to": "leader",
+      "y": 535,
+      "label": "fetch on from offset 7",
+      "variant": "default",
+      "note": "implies: A has offset 6"
+    },
+    {
+      "id": "next-b",
+      "from": "fb",
+      "to": "leader",
+      "y": 607,
+      "label": "fetch on from offset 7",
+      "variant": "emphasis",
+      "note": "the whole ISR has offset 6: HW moves to 7"
+    },
+    {
+      "id": "ack",
+      "from": "leader",
+      "to": "producer",
+      "y": 679,
+      "label": "ack: order at offset 6",
+      "variant": "return",
+      "note": "acks=all replies once the HW passes offset 6"
+    },
+    {
+      "id": "read",
+      "from": "consumer",
+      "to": "leader",
+      "y": 751,
+      "label": "read from offset 6",
+      "variant": "default",
+      "note": "only offsets below the HW are returned"
+    },
+    {
+      "id": "deliver",
+      "from": "leader",
+      "to": "consumer",
+      "y": 823,
+      "label": "order at offset 6",
+      "variant": "return"
+    },
+    {
+      "id": "produce-2",
+      "from": "producer",
+      "to": "leader",
+      "y": 895,
+      "label": "write new order, acks=all",
+      "variant": "emphasis",
+      "note": "ISR=[1] is below min.insync.replicas=2"
+    },
+    {
+      "id": "reject",
+      "from": "leader",
+      "to": "producer",
+      "y": 967,
+      "label": "rejected: NOT_ENOUGH_REPLICAS",
+      "variant": "dashed",
+      "note": "nothing written; the producer knows at once"
+    },
+    {
+      "id": "produce-3",
+      "from": "producer",
+      "to": "leader",
+      "y": 1039,
+      "label": "write another, acks=1",
+      "variant": "default",
+      "note": "only the leader writes it, at offset 7"
+    },
+    {
+      "id": "ok-1",
+      "from": "leader",
+      "to": "producer",
+      "y": 1111,
+      "label": "ok, but the HW stays at 7",
+      "variant": "return",
+      "note": "consumers can't see it; lose the leader, lose it"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "producer",
+      "from": 175,
+      "to": 684,
+      "type": "backend"
+    },
+    {
+      "participant": "leader",
+      "from": 175,
+      "to": 684,
+      "type": "messagebus"
+    },
+    {
+      "participant": "consumer",
+      "from": 751,
+      "to": 828,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Key points",
+      "items": [
+        "Followers pull data; their next fetch tells the leader how far they have got",
+        "The high watermark moves only once every ISR member has the record",
+        "acks=all replies when the HW passes the record; consumers read only below the HW"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Common traps",
+      "items": [
+        "acks=1 is still accepted when the ISR is short: the order lives on one broker",
+        "acks=all waits for the current ISR, not for every replica",
+        "A topic's min.insync.replicas defaults to 1: set 2 yourself"
+      ]
+    }
+  ]
+}

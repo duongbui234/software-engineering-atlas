@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "One partition on disk: closed segments, the open segment and three ways to clean up",
+    "output": "content/diagrams/kafka-storage/storage.en.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "writer", "type": "backend", "label": "Order writer", "sublabel": "producer: topic orders" },
+    { "id": "active", "type": "database", "label": "Volume being written", "sublabel": "active segment: append only" },
+    { "id": "closed", "type": "database", "label": "Closed volumes", "sublabel": "old segments: .log .index" },
+    { "id": "cache", "type": "messagebus", "label": "OS memory cache", "sublabel": "page cache, no fsync needed" },
+    { "id": "readers", "type": "frontend", "label": "Reading departments", "sublabel": "consumers: stock, email, stats" },
+    { "id": "retention", "type": "security", "label": "Expiry clerk", "sublabel": "retention.ms, retention.bytes" },
+    { "id": "cleaner", "type": "backend", "label": "Compacting clerk", "sublabel": "log cleaner: compact" },
+    { "id": "remote", "type": "cloud", "label": "Remote archive", "sublabel": "tiered storage: needs plugin" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Logbook orders-0 on the broker disk", "wraps": ["active", "closed"] }
+  ],
+  "connections": [
+    { "id": "append", "from": "writer", "to": "active", "label": "append batch by batch", "variant": "emphasis" },
+    { "id": "roll", "from": "active", "to": "closed", "label": "close when full or too old", "variant": "emphasis" },
+    { "id": "via-cache", "from": "active", "to": "cache", "label": "sits in the page cache" },
+    { "id": "sendfile", "from": "cache", "to": "readers", "label": "sendfile: no app copy", "variant": "emphasis" },
+    { "id": "expire", "from": "retention", "to": "closed", "label": "delete expired volumes whole" },
+    { "id": "compact", "from": "cleaner", "to": "closed", "label": "recopy, keep the last value" },
+    { "id": "tier", "from": "closed", "to": "remote", "label": "ship old volumes (KIP-405)", "variant": "dashed" },
+    { "id": "history", "from": "readers", "to": "remote", "label": "read old history", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "One volume (segment)", "items": ["The file name is the first offset in it", ".index: offset → byte position, .timeindex: time → offset", "The volume being written is never deleted or compacted"] },
+    { "dot": "emerald", "title": "Two ways to clean up", "items": ["delete: drop a whole volume once its newest record passes retention", "compact: keep the last record of each key, offsets unchanged", "compact,delete: compact, then still delete by age"] },
+    { "dot": "rose", "title": "Remote tier", "items": ["Kafka only ships the RemoteStorageManager interface", "local.retention: how long to keep on the broker disk", "retention: how long to keep in total, remote included"] }
+  ]
+}

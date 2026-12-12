@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One event travels from the producer to the ledger",
+    "subtitle": "The key picks the ledger, the tray batches, the leader writes, a resend adds no duplicate",
+    "output": "content/diagrams/kafka-producer/send-path.en.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "emphasis": { "label": "a batch sent to the broker" },
+        "default": { "label": "work inside the producer process" },
+        "dashed": { "label": "a response lost on the network" },
+        "return": { "label": "returns a result" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "app", "type": "backend", "label": "Ordering service", "sublabel": "calls producer.send()" },
+    { "id": "partitioner", "type": "backend", "label": "Ledger picker", "sublabel": "partitioner: murmur2(key)" },
+    { "id": "accumulator", "type": "backend", "label": "Batching tray", "sublabel": "batch.size, linger.ms" },
+    { "id": "leader", "type": "messagebus", "label": "Leader of partition 0", "sublabel": "broker holding the main copy" },
+    { "id": "follower", "type": "messagebus", "label": "Replica", "sublabel": "follower in the ISR" }
+  ],
+  "segments": [
+    { "from": 155, "to": 350, "label": "Pick and batch" },
+    { "from": 370, "to": 560, "label": "Written, reply lost" },
+    { "from": 580, "to": 775, "label": "Resend, duplicate dropped" }
+  ],
+  "messages": [
+    { "id": "send-1", "from": "app", "to": "partitioner", "y": 175, "label": "DH-1001: created", "variant": "default", "note": "key = order ID DH-1001" },
+    { "id": "pick-1", "from": "partitioner", "to": "accumulator", "y": 247, "label": "into the partition 0 tray", "variant": "default", "note": "murmur2(\"DH-1001\") % 3 = 0" },
+    { "id": "send-2", "from": "app", "to": "partitioner", "y": 319, "label": "DH-1003: created", "variant": "default", "note": "also partition 0, same tray" },
+    { "id": "batch", "from": "accumulator", "to": "leader", "y": 391, "label": "send batch: PID 3, seq 0", "variant": "emphasis", "note": "batch.size reached or linger.ms over" },
+    { "id": "replicate", "from": "follower", "to": "leader", "y": 463, "label": "replica fetches the batch", "variant": "default", "note": "acks=all: wait for every ISR replica" },
+    { "id": "lost", "from": "leader", "to": "accumulator", "y": 535, "label": "ack offset 0..1 is lost", "variant": "dashed", "note": "producer can't tell" },
+    { "id": "retry", "from": "accumulator", "to": "leader", "y": 607, "label": "resend: PID 3, seq 0", "variant": "emphasis", "note": "a retry keeps producerId and sequence" },
+    { "id": "dedup", "from": "leader", "to": "accumulator", "y": 679, "label": "seen seq: old offsets back", "variant": "return", "note": "nothing appended, ledger still 2 lines" },
+    { "id": "done", "from": "accumulator", "to": "app", "y": 751, "label": "send() done: offsets 0, 1", "variant": "return", "note": "order kept" }
+  ],
+  "activations": [
+    { "participant": "partitioner", "from": 175, "to": 324, "type": "backend" },
+    { "participant": "accumulator", "from": 247, "to": 756, "type": "backend" },
+    { "participant": "leader", "from": 391, "to": 540, "type": "messagebus" },
+    { "participant": "follower", "from": 463, "to": 468, "type": "messagebus" },
+    { "participant": "leader", "from": 607, "to": 684, "type": "messagebus" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Key points",
+      "items": [
+        "Same key, same partition, so one order's events stay in order",
+        "The batching tray trades a few milliseconds of waiting for fewer requests and better compression",
+        "The broker remembers the latest sequences of each producerId on each partition"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Common traps",
+      "items": [
+        "Adding partitions changes hash % n: an old key can move to another ledger",
+        "A non-idempotent producer resending a written batch: 4 lines in the ledger, 2 of them duplicates",
+        "Idempotence only stops duplicates from retries within one producer session; it does not replace an idempotent consumer"
+      ]
+    }
+  ]
+}

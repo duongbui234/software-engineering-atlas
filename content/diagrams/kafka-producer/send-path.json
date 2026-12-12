@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Một sự kiện đi từ producer tới quyển sổ",
+    "subtitle": "Key chọn quyển, khay gom lô, ghi ở leader, gửi lại không thành bản trùng",
+    "output": "content/diagrams/kafka-producer/send-path.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "emphasis": {
+          "label": "lô được gửi tới broker"
+        },
+        "default": {
+          "label": "việc trong process producer"
+        },
+        "dashed": {
+          "label": "phản hồi bị mất trên mạng"
+        },
+        "return": {
+          "label": "trả kết quả"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "app",
+      "type": "backend",
+      "label": "Dịch vụ đặt hàng",
+      "sublabel": "gọi producer.send()"
+    },
+    {
+      "id": "partitioner",
+      "type": "backend",
+      "label": "Bộ chọn quyển sổ",
+      "sublabel": "partitioner: murmur2(key)"
+    },
+    {
+      "id": "accumulator",
+      "type": "backend",
+      "label": "Khay gom lô",
+      "sublabel": "batch.size, linger.ms"
+    },
+    {
+      "id": "leader",
+      "type": "messagebus",
+      "label": "Leader của partition 0",
+      "sublabel": "broker giữ bản chính"
+    },
+    {
+      "id": "follower",
+      "type": "messagebus",
+      "label": "Bản sao",
+      "sublabel": "follower trong ISR"
+    }
+  ],
+  "segments": [
+    {
+      "from": 155,
+      "to": 350,
+      "label": "Chọn sổ, gom lô"
+    },
+    {
+      "from": 370,
+      "to": 560,
+      "label": "Mất phản hồi"
+    },
+    {
+      "from": 580,
+      "to": 775,
+      "label": "Gửi lại, bỏ trùng"
+    }
+  ],
+  "messages": [
+    {
+      "id": "send-1",
+      "from": "app",
+      "to": "partitioner",
+      "y": 175,
+      "label": "DH-1001: đã tạo",
+      "variant": "default",
+      "note": "key = mã đơn DH-1001"
+    },
+    {
+      "id": "pick-1",
+      "from": "partitioner",
+      "to": "accumulator",
+      "y": 247,
+      "label": "xếp vào khay partition 0",
+      "variant": "default",
+      "note": "murmur2(\"DH-1001\") % 3 = 0"
+    },
+    {
+      "id": "send-2",
+      "from": "app",
+      "to": "partitioner",
+      "y": 319,
+      "label": "DH-1003: đã tạo",
+      "variant": "default",
+      "note": "cũng ra partition 0, chung khay"
+    },
+    {
+      "id": "batch",
+      "from": "accumulator",
+      "to": "leader",
+      "y": 391,
+      "label": "gửi lô: PID 3, seq 0",
+      "variant": "emphasis",
+      "note": "đầy batch.size hoặc hết linger.ms"
+    },
+    {
+      "id": "replicate",
+      "from": "follower",
+      "to": "leader",
+      "y": 463,
+      "label": "bản sao kéo lô về",
+      "variant": "default",
+      "note": "acks=all: chờ mọi bản sao trong ISR"
+    },
+    {
+      "id": "lost",
+      "from": "leader",
+      "to": "accumulator",
+      "y": 535,
+      "label": "ack offset 0..1 bị mất",
+      "variant": "dashed",
+      "note": "producer không biết lô đã ghi chưa"
+    },
+    {
+      "id": "retry",
+      "from": "accumulator",
+      "to": "leader",
+      "y": 607,
+      "label": "gửi lại: PID 3, seq 0",
+      "variant": "emphasis",
+      "note": "retry giữ nguyên producerId và sequence"
+    },
+    {
+      "id": "dedup",
+      "from": "leader",
+      "to": "accumulator",
+      "y": 679,
+      "label": "trùng seq: trả offset cũ",
+      "variant": "return",
+      "note": "không ghi thêm, sổ vẫn 2 dòng"
+    },
+    {
+      "id": "done",
+      "from": "accumulator",
+      "to": "app",
+      "y": 751,
+      "label": "send() xong: offset 0, 1",
+      "variant": "return",
+      "note": "mỗi key giữ nguyên thứ tự"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "partitioner",
+      "from": 175,
+      "to": 324,
+      "type": "backend"
+    },
+    {
+      "participant": "accumulator",
+      "from": 247,
+      "to": 756,
+      "type": "backend"
+    },
+    {
+      "participant": "leader",
+      "from": 391,
+      "to": 540,
+      "type": "messagebus"
+    },
+    {
+      "participant": "follower",
+      "from": 463,
+      "to": 468,
+      "type": "messagebus"
+    },
+    {
+      "participant": "leader",
+      "from": 607,
+      "to": 684,
+      "type": "messagebus"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Ý chính",
+      "items": [
+        "Cùng key thì cùng partition, nên các sự kiện của một đơn giữ đúng thứ tự",
+        "Khay gom lô đổi vài mili giây chờ lấy ít request và nén tốt hơn",
+        "Broker nhớ sequence gần nhất của từng producerId trên từng partition"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Bẫy hay gặp",
+      "items": [
+        "Thêm partition làm hash % n đổi: key cũ có thể sang quyển khác",
+        "Producer không idempotent gửi lại lô đã ghi: sổ thành 4 dòng, 2 dòng trùng",
+        "Idempotent chỉ chống trùng do retry của một phiên producer, không thay idempotent consumer"
+      ]
+    }
+  ]
+}

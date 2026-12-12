@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One transaction of the billing service",
+    "subtitle": "Read 3 orders, write 3 charged orders and commit offset 3 as one unit",
+    "output": "content/diagrams/kafka-exactly-once/txn.en.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "emphasis": {
+          "label": "step inside the transaction"
+        },
+        "default": {
+          "label": "read or declare"
+        },
+        "security": {
+          "label": "fence the old instance"
+        },
+        "return": {
+          "label": "result"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "orders",
+      "type": "messagebus",
+      "label": "Orders created log",
+      "sublabel": "topic orders"
+    },
+    {
+      "id": "billing",
+      "type": "backend",
+      "label": "Billing service",
+      "sublabel": "transactional.id: billing-0"
+    },
+    {
+      "id": "coord",
+      "type": "security",
+      "label": "Transaction coordinator",
+      "sublabel": "__transaction_state"
+    },
+    {
+      "id": "charged",
+      "type": "messagebus",
+      "label": "Charged orders log",
+      "sublabel": "topic charged"
+    },
+    {
+      "id": "offsets",
+      "type": "database",
+      "label": "Bookmark log",
+      "sublabel": "__consumer_offsets"
+    },
+    {
+      "id": "reader",
+      "type": "backend",
+      "label": "Downstream reader",
+      "sublabel": "isolation.level=read_committed"
+    }
+  ],
+  "segments": [
+    {
+      "from": 160,
+      "to": 290,
+      "label": "Startup, fence old"
+    },
+    {
+      "from": 296,
+      "to": 578,
+      "label": "Drafting, unseen"
+    },
+    {
+      "from": 584,
+      "to": 950,
+      "label": "Commit, lines appear"
+    }
+  ],
+  "messages": [
+    {
+      "id": "init",
+      "from": "billing",
+      "to": "coord",
+      "y": 180,
+      "label": "get producer id, new epoch",
+      "variant": "security",
+      "note": "InitProducerId: epoch +1, the old instance's open transaction is aborted"
+    },
+    {
+      "id": "poll",
+      "from": "orders",
+      "to": "billing",
+      "y": 252,
+      "label": "read 3 new orders",
+      "variant": "default",
+      "note": "offsets 0, 1, 2 (read_committed)"
+    },
+    {
+      "id": "begin",
+      "from": "billing",
+      "to": "coord",
+      "y": 324,
+      "label": "declare partition to write",
+      "variant": "default",
+      "note": "AddPartitionsToTxn: charged-0"
+    },
+    {
+      "id": "write",
+      "from": "billing",
+      "to": "charged",
+      "y": 396,
+      "label": "write 3 charged orders",
+      "variant": "emphasis",
+      "note": "records flagged transactional, beyond the LSO"
+    },
+    {
+      "id": "addoff",
+      "from": "billing",
+      "to": "coord",
+      "y": 468,
+      "label": "attach the read position",
+      "variant": "emphasis",
+      "note": "sendOffsets: AddOffsetsToTxn"
+    },
+    {
+      "id": "txnoff",
+      "from": "billing",
+      "to": "offsets",
+      "y": 540,
+      "label": "commit offset 3, not yet live",
+      "variant": "emphasis",
+      "note": "TxnOffsetCommit, group billing"
+    },
+    {
+      "id": "commit",
+      "from": "billing",
+      "to": "coord",
+      "y": 612,
+      "label": "commit",
+      "variant": "emphasis",
+      "note": "EndTxn(COMMIT): PrepareCommit written to its own log"
+    },
+    {
+      "id": "mark1",
+      "from": "coord",
+      "to": "charged",
+      "y": 684,
+      "label": "write COMMIT marker",
+      "variant": "emphasis",
+      "note": "WriteTxnMarkers: control record, takes 1 offset"
+    },
+    {
+      "id": "mark2",
+      "from": "coord",
+      "to": "offsets",
+      "y": 756,
+      "label": "write COMMIT marker",
+      "variant": "emphasis",
+      "note": "the group's offset 3 takes effect"
+    },
+    {
+      "id": "done",
+      "from": "coord",
+      "to": "billing",
+      "y": 828,
+      "label": "transaction done",
+      "variant": "return",
+      "note": "state CompleteCommit"
+    },
+    {
+      "id": "read",
+      "from": "charged",
+      "to": "reader",
+      "y": 900,
+      "label": "return 3 orders, LSO passed",
+      "variant": "return",
+      "note": "records of aborted transactions are filtered out"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "billing",
+      "from": 180,
+      "to": 833,
+      "type": "backend"
+    },
+    {
+      "participant": "coord",
+      "from": 180,
+      "to": 833,
+      "type": "security"
+    },
+    {
+      "participant": "reader",
+      "from": 900,
+      "to": 920,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Key points",
+      "items": [
+        "Output data and input offset share one transaction: both become visible or both are dropped",
+        "Commit deletes or copies nothing: it only appends one marker line to each log written",
+        "Same transactional.id after a restart: the epoch goes up, the old instance is fenced"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Common traps",
+      "items": [
+        "The Java consumer defaults to read_uncommitted: it still sees aborted records",
+        "Sending email or calling the payment gateway is outside Kafka: a transaction cannot undo it",
+        "A long-open transaction freezes the LSO; every read_committed consumer waits"
+      ]
+    }
+  ]
+}

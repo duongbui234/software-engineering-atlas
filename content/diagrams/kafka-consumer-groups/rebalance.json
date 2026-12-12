@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Máy kho mới vào nhóm: chia lại và đọc tiếp",
+    "subtitle": "Nhóm kho có 2 máy cho 3 partition; máy thứ 3 vào nhóm theo giao thức mới (KIP-848)",
+    "output": "content/diagrams/kafka-consumer-groups/rebalance.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "emphasis": {
+          "label": "bước chính của lần chia lại"
+        },
+        "default": {
+          "label": "nhịp tim, ghi và hỏi sổ"
+        },
+        "return": {
+          "label": "trả lời"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "new",
+      "type": "backend",
+      "label": "Máy kho mới",
+      "sublabel": "kho-3: consumer vừa bật"
+    },
+    {
+      "id": "coord",
+      "type": "messagebus",
+      "label": "Người điều phối nhóm",
+      "sublabel": "group coordinator (một broker)"
+    },
+    {
+      "id": "old",
+      "type": "backend",
+      "label": "Máy kho cũ",
+      "sublabel": "kho-1: đang giữ partition 0, 2"
+    },
+    {
+      "id": "log",
+      "type": "database",
+      "label": "Sổ đơn, quyển 2",
+      "sublabel": "topic orders, partition 2"
+    }
+  ],
+  "segments": [
+    {
+      "from": 160,
+      "to": 280,
+      "label": "Vào nhóm"
+    },
+    {
+      "from": 290,
+      "to": 640,
+      "label": "Chia lại tăng dần"
+    },
+    {
+      "from": 650,
+      "to": 900,
+      "label": "Đọc tiếp"
+    }
+  ],
+  "messages": [
+    {
+      "id": "join",
+      "from": "new",
+      "to": "coord",
+      "y": 175,
+      "label": "xin vào nhóm kho",
+      "variant": "emphasis",
+      "note": "heartbeat đầu tiên, group.protocol=consumer"
+    },
+    {
+      "id": "joined",
+      "from": "coord",
+      "to": "new",
+      "y": 247,
+      "label": "đã vào, chờ phần việc",
+      "variant": "return",
+      "note": "epoch nhóm tăng; broker tính target (uniform)"
+    },
+    {
+      "id": "hb",
+      "from": "old",
+      "to": "coord",
+      "y": 319,
+      "label": "nhịp tim định kỳ",
+      "variant": "default",
+      "note": "heartbeat, mặc định mỗi 5 s"
+    },
+    {
+      "id": "revoke",
+      "from": "coord",
+      "to": "old",
+      "y": 391,
+      "label": "nhả partition 2",
+      "variant": "emphasis",
+      "note": "partition 0 vẫn chạy, không dừng cả nhóm"
+    },
+    {
+      "id": "commit",
+      "from": "old",
+      "to": "coord",
+      "y": 463,
+      "label": "ghi tờ đánh dấu quyển 2",
+      "variant": "default",
+      "note": "OffsetCommit: offset 20 vào __consumer_offsets"
+    },
+    {
+      "id": "released",
+      "from": "old",
+      "to": "coord",
+      "y": 535,
+      "label": "đã nhả partition 2",
+      "variant": "default",
+      "note": "heartbeat kế tiếp báo phần việc mới"
+    },
+    {
+      "id": "assign",
+      "from": "coord",
+      "to": "new",
+      "y": 607,
+      "label": "giao partition 2",
+      "variant": "emphasis",
+      "note": "chỉ giao khi chủ cũ đã nhả xong"
+    },
+    {
+      "id": "fetchoff",
+      "from": "new",
+      "to": "coord",
+      "y": 679,
+      "label": "hỏi tờ đánh dấu quyển 2",
+      "variant": "default",
+      "note": "OffsetFetch partition 2"
+    },
+    {
+      "id": "off",
+      "from": "coord",
+      "to": "new",
+      "y": 751,
+      "label": "committed offset = 20",
+      "variant": "return"
+    },
+    {
+      "id": "fetch",
+      "from": "new",
+      "to": "log",
+      "y": 787,
+      "label": "đọc từ offset 20",
+      "variant": "emphasis",
+      "note": "Fetch partition 2, offset 20"
+    },
+    {
+      "id": "records",
+      "from": "log",
+      "to": "new",
+      "y": 859,
+      "label": "đơn 20, 21, 22…",
+      "variant": "return",
+      "note": "không đọc lại từ đầu sổ"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "coord",
+      "from": 175,
+      "to": 756,
+      "type": "messagebus"
+    },
+    {
+      "participant": "old",
+      "from": 319,
+      "to": 540,
+      "type": "backend"
+    },
+    {
+      "participant": "new",
+      "from": 607,
+      "to": 864,
+      "type": "backend"
+    },
+    {
+      "participant": "log",
+      "from": 787,
+      "to": 864,
+      "type": "database"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Ý chính",
+      "items": [
+        "Chỉ partition phải chuyển mới bị nhả; partition 0 của máy cũ chạy liên tục",
+        "Broker tính phần việc (assignor uniform), client không tự chia",
+        "Máy mới đọc tiếp từ committed offset, không đọc lại cả sổ"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Bẫy hay gặp",
+      "items": [
+        "Đã xử lý đơn 20 mà chưa ghi tờ đánh dấu: máy mới xử lý lại, sinh trùng",
+        "Ghi tờ đánh dấu trước khi xử lý: máy chết giữa chừng là mất đơn",
+        "Giao thức cổ điển kiểu eager: mọi máy nhả hết rồi mới chia lại"
+      ]
+    }
+  ]
+}

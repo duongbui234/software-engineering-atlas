@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "A new warehouse machine joins: reassign, then resume",
+    "subtitle": "The warehouse group has 2 machines for 3 partitions; a third joins with the new protocol (KIP-848)",
+    "output": "content/diagrams/kafka-consumer-groups/rebalance.en.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "emphasis": {
+          "label": "main steps of the reassignment"
+        },
+        "default": {
+          "label": "heartbeats, writing and reading the log"
+        },
+        "return": {
+          "label": "reply"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "new",
+      "type": "backend",
+      "label": "New warehouse machine",
+      "sublabel": "kho-3: consumer just started"
+    },
+    {
+      "id": "coord",
+      "type": "messagebus",
+      "label": "Group coordinator",
+      "sublabel": "group coordinator (one broker)"
+    },
+    {
+      "id": "old",
+      "type": "backend",
+      "label": "Old warehouse machine",
+      "sublabel": "kho-1: holds partitions 0, 2"
+    },
+    {
+      "id": "log",
+      "type": "database",
+      "label": "Order log, book 2",
+      "sublabel": "topic orders, partition 2"
+    }
+  ],
+  "segments": [
+    {
+      "from": 160,
+      "to": 280,
+      "label": "Joining"
+    },
+    {
+      "from": 290,
+      "to": 640,
+      "label": "Reassigning"
+    },
+    {
+      "from": 650,
+      "to": 900,
+      "label": "Resuming"
+    }
+  ],
+  "messages": [
+    {
+      "id": "join",
+      "from": "new",
+      "to": "coord",
+      "y": 175,
+      "label": "asks to join the group",
+      "variant": "emphasis",
+      "note": "first heartbeat, group.protocol=consumer"
+    },
+    {
+      "id": "joined",
+      "from": "coord",
+      "to": "new",
+      "y": 247,
+      "label": "joined, wait for work",
+      "variant": "return",
+      "note": "group epoch bumps; broker computes target (uniform)"
+    },
+    {
+      "id": "hb",
+      "from": "old",
+      "to": "coord",
+      "y": 319,
+      "label": "regular heartbeat",
+      "variant": "default",
+      "note": "heartbeat, every 5 s by default"
+    },
+    {
+      "id": "revoke",
+      "from": "coord",
+      "to": "old",
+      "y": 391,
+      "label": "release partition 2",
+      "variant": "emphasis",
+      "note": "partition 0 keeps running, no group-wide stop"
+    },
+    {
+      "id": "commit",
+      "from": "old",
+      "to": "coord",
+      "y": 463,
+      "label": "write the bookmark, book 2",
+      "variant": "default",
+      "note": "OffsetCommit: offset 20 into __consumer_offsets"
+    },
+    {
+      "id": "released",
+      "from": "old",
+      "to": "coord",
+      "y": 535,
+      "label": "partition 2 released",
+      "variant": "default",
+      "note": "next heartbeat reports the new assignment"
+    },
+    {
+      "id": "assign",
+      "from": "coord",
+      "to": "new",
+      "y": 607,
+      "label": "take partition 2",
+      "variant": "emphasis",
+      "note": "assigned only after the old owner releases it"
+    },
+    {
+      "id": "fetchoff",
+      "from": "new",
+      "to": "coord",
+      "y": 679,
+      "label": "ask for the book 2 bookmark",
+      "variant": "default",
+      "note": "OffsetFetch partition 2"
+    },
+    {
+      "id": "off",
+      "from": "coord",
+      "to": "new",
+      "y": 751,
+      "label": "committed offset = 20",
+      "variant": "return"
+    },
+    {
+      "id": "fetch",
+      "from": "new",
+      "to": "log",
+      "y": 787,
+      "label": "read from offset 20",
+      "variant": "emphasis",
+      "note": "Fetch partition 2, offset 20"
+    },
+    {
+      "id": "records",
+      "from": "log",
+      "to": "new",
+      "y": 859,
+      "label": "orders 20, 21, 22…",
+      "variant": "return",
+      "note": "no rereading from the start of the book"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "coord",
+      "from": 175,
+      "to": 756,
+      "type": "messagebus"
+    },
+    {
+      "participant": "old",
+      "from": 319,
+      "to": 540,
+      "type": "backend"
+    },
+    {
+      "participant": "new",
+      "from": 607,
+      "to": 864,
+      "type": "backend"
+    },
+    {
+      "participant": "log",
+      "from": 787,
+      "to": 864,
+      "type": "database"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Key points",
+      "items": [
+        "Only the partition that has to move is released; the old machine's partition 0 never stops",
+        "The broker computes the assignment (uniform assignor); clients don't split work themselves",
+        "The new machine resumes from the committed offset instead of rereading the whole book"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Common traps",
+      "items": [
+        "Order 20 processed but the bookmark not yet written: the new machine reprocesses it, a duplicate",
+        "Bookmark written before processing: a machine that dies midway loses the order",
+        "Classic eager protocol: every machine releases everything before the reassignment"
+      ]
+    }
+  ]
+}

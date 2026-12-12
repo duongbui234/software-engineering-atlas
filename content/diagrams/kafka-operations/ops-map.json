@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Cụm Kafka của flash-sale: ai giữ sổ cái, ai đọc sổ",
+    "output": "content/diagrams/kafka-operations/ops-map.html",
+    "quality_profile": "showcase"
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "shop", "type": "frontend", "label": "Trang đặt hàng", "sublabel": "producer: sự kiện đơn đã tạo" },
+    { "id": "brokers", "type": "messagebus", "label": "Ba broker giữ sổ", "sublabel": "topic orders: 3 partition × 3", "emphasis": true },
+    { "id": "ctrl", "type": "backend", "label": "Controller đang trực", "sublabel": "KRaft: leader của quorum", "emphasis": true },
+    { "id": "standby", "type": "backend", "label": "Hai controller dự phòng", "sublabel": "voter: bỏ phiếu, chép log" },
+    { "id": "meta", "type": "database", "label": "Sổ cái của cụm", "sublabel": "__cluster_metadata" },
+    { "id": "stock", "type": "backend", "label": "Bộ phận trừ kho", "sublabel": "consumer group: 1 partition/người" },
+    { "id": "email", "type": "backend", "label": "Bộ phận gửi email", "sublabel": "share group: khóa từng bản ghi" },
+    { "id": "dlq", "type": "database", "label": "Sổ thư lỗi", "sublabel": "DLQ của share group (4.4)" },
+    { "id": "oncall", "type": "external", "label": "Người trực", "sublabel": "kafka-consumer-groups --describe" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Controller quorum (KRaft)", "wraps": ["ctrl", "standby", "meta"] }
+  ],
+  "connections": [
+    { "id": "write", "from": "shop", "to": "brokers", "label": "ghi đơn theo key", "variant": "emphasis" },
+    { "id": "hb", "from": "brokers", "to": "ctrl", "label": "heartbeat, nhận metadata", "variant": "dashed" },
+    { "id": "append", "from": "ctrl", "to": "meta", "label": "ghi nối thay đổi" },
+    { "id": "raft", "from": "ctrl", "to": "standby", "label": "chép log: đa số mới tính", "variant": "emphasis" },
+    { "id": "cg", "from": "brokers", "to": "stock", "label": "mỗi partition một người" },
+    { "id": "sg", "from": "brokers", "to": "email", "label": "chung partition, ack từng dòng" },
+    { "id": "dead", "from": "email", "to": "dlq", "label": "giao quá số lần", "variant": "dashed" },
+    { "id": "lag", "from": "oncall", "to": "brokers", "label": "lag = log end − đã commit" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "KRaft giữ metadata", "items": ["Topic, partition, leader, ISR nằm trong __cluster_metadata", "3 controller chịu được 1 cái chết, 5 chịu được 2", "ZooKeeper bị gỡ hẳn từ Kafka 4.0"] },
+    { "dot": "emerald", "title": "Hai cách đọc một topic", "items": ["Consumer group: thứ tự theo partition, tối đa N người cho N partition", "Share group: nhiều người chung một partition, không hứa thứ tự", "Share group đếm số lần giao, quá giới hạn thì vào DLQ"] },
+    { "dot": "rose", "title": "Đo và chọn", "items": ["Lag theo partition, xem xu hướng chứ không xem một điểm", "Số partition chỉ tăng được, không giảm", "Tăng partition làm key đổi chỗ"] }
+  ]
+}

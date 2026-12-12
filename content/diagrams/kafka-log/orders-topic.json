@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Một dòng sự kiện đơn đã tạo, bốn bộ phận cùng đọc",
+    "output": "content/diagrams/kafka-log/orders-topic.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "checkout",
+      "type": "backend",
+      "label": "Dịch vụ đặt hàng",
+      "sublabel": "producer: key = mã người mua",
+      "pos": [
+        300,
+        40
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "topic",
+      "type": "messagebus",
+      "label": "Bộ sổ đơn đã tạo",
+      "sublabel": "topic orders: 3 partition",
+      "pos": [
+        300,
+        260
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "p0",
+      "type": "database",
+      "label": "Quyển sổ 0",
+      "sublabel": "partition 0: offset 0, 1, 2",
+      "pos": [
+        620,
+        160
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "p1",
+      "type": "database",
+      "label": "Quyển sổ 1",
+      "sublabel": "partition 1: offset 0..3",
+      "pos": [
+        620,
+        260
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "p2",
+      "type": "database",
+      "label": "Quyển sổ 2",
+      "sublabel": "partition 2: offset 0, 1",
+      "pos": [
+        620,
+        360
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "stock",
+      "type": "frontend",
+      "label": "Bộ phận kho",
+      "sublabel": "kho: p0@3 p1@4 p2@2",
+      "pos": [
+        40,
+        540
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "email",
+      "type": "frontend",
+      "label": "Bộ phận email",
+      "sublabel": "email: p0@2 p1@4 p2@1",
+      "pos": [
+        280,
+        540
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "fraud",
+      "type": "frontend",
+      "label": "Chống gian lận",
+      "sublabel": "fraud: p0@3 p1@3 p2@2",
+      "pos": [
+        520,
+        540
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "stats",
+      "type": "frontend",
+      "label": "Thống kê (mới thêm)",
+      "sublabel": "thong-ke: p0@0 p1@0 p2@0",
+      "pos": [
+        760,
+        540
+      ],
+      "size": [
+        200,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Cụm 3 broker",
+      "wraps": [
+        "topic",
+        "p0",
+        "p1",
+        "p2"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "write",
+      "from": "checkout",
+      "to": "topic",
+      "label": "ghi thêm vào cuối",
+      "variant": "emphasis"
+    },
+    {
+      "id": "k0",
+      "from": "topic",
+      "to": "p0",
+      "label": "key u-an"
+    },
+    {
+      "id": "k1",
+      "from": "topic",
+      "to": "p1",
+      "label": "key u-chi, u-dung"
+    },
+    {
+      "id": "k2",
+      "from": "topic",
+      "to": "p2",
+      "label": "key u-binh"
+    },
+    {
+      "id": "r1",
+      "from": "topic",
+      "to": "stock",
+      "label": "đọc tiếp",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "r2",
+      "from": "topic",
+      "to": "email",
+      "label": "đọc chậm hơn",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "r3",
+      "from": "topic",
+      "to": "fraud",
+      "label": "đọc tiếp",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "r4",
+      "from": "topic",
+      "to": "stats",
+      "label": "đọc lại từ 0",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Ghi: chỉ thêm vào cuối",
+      "items": [
+        "Mỗi đơn là một record: key, value, headers, timestamp",
+        "Cùng key luôn vào cùng một quyển sổ",
+        "Offset là số dòng, tăng dần, riêng cho từng quyển"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Đọc: mỗi bộ phận một tờ đánh dấu",
+      "items": [
+        "p1@4 nghĩa là: ở quyển 1, dòng kế tiếp cần đọc là 4",
+        "Đọc không xóa dòng nào: kho đọc xong, email vẫn đọc được",
+        "Bộ phận thêm sau đọc lại từ offset 0"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Điều không có",
+      "items": [
+        "Không có thứ tự chung giữa các quyển sổ",
+        "Sổ không giữ mãi: retention xóa dòng cũ (mặc định 7 ngày)",
+        "Đọc không lấy mất dòng của bộ phận khác"
+      ]
+    }
+  ]
+}

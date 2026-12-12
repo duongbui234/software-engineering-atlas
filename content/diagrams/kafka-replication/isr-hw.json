@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Một đơn đi qua leader, follower và high watermark",
+    "subtitle": "Partition 0, RF=3, min.insync.replicas=2; leader ở broker 1",
+    "output": "content/diagrams/kafka-replication/isr-hw.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "emphasis": {
+          "label": "bước quyết định đơn đã an toàn"
+        },
+        "default": {
+          "label": "yêu cầu thường"
+        },
+        "dashed": {
+          "label": "bị từ chối"
+        },
+        "return": {
+          "label": "trả lời"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "producer",
+      "type": "backend",
+      "label": "Nơi tạo đơn",
+      "sublabel": "producer"
+    },
+    {
+      "id": "leader",
+      "type": "messagebus",
+      "label": "Sổ chính",
+      "sublabel": "leader replica, broker 1"
+    },
+    {
+      "id": "fa",
+      "type": "messagebus",
+      "label": "Bản chép A",
+      "sublabel": "follower, broker 2"
+    },
+    {
+      "id": "fb",
+      "type": "messagebus",
+      "label": "Bản chép B",
+      "sublabel": "follower, broker 3"
+    },
+    {
+      "id": "consumer",
+      "type": "backend",
+      "label": "Bộ phận trừ kho",
+      "sublabel": "consumer"
+    }
+  ],
+  "segments": [
+    {
+      "from": 155,
+      "to": 843,
+      "label": "ISR đủ 3 bản: ghi acks=all"
+    },
+    {
+      "from": 851,
+      "to": 1131,
+      "label": "A và B đã dừng: ISR chỉ còn 1"
+    }
+  ],
+  "messages": [
+    {
+      "id": "produce",
+      "from": "producer",
+      "to": "leader",
+      "y": 175,
+      "label": "ghi đơn, chờ đủ ISR",
+      "variant": "emphasis",
+      "note": "acks=all; leader ghi vào offset 6"
+    },
+    {
+      "id": "fetch-a",
+      "from": "fa",
+      "to": "leader",
+      "y": 247,
+      "label": "kéo từ offset 6",
+      "variant": "default",
+      "note": "Fetch giống hệt một consumer"
+    },
+    {
+      "id": "data-a",
+      "from": "leader",
+      "to": "fa",
+      "y": 319,
+      "label": "trả bản ghi offset 6",
+      "variant": "return"
+    },
+    {
+      "id": "fetch-b",
+      "from": "fb",
+      "to": "leader",
+      "y": 391,
+      "label": "kéo từ offset 6",
+      "variant": "default",
+      "note": "leader không đẩy, follower tự kéo"
+    },
+    {
+      "id": "data-b",
+      "from": "leader",
+      "to": "fb",
+      "y": 463,
+      "label": "trả bản ghi offset 6",
+      "variant": "return"
+    },
+    {
+      "id": "next-a",
+      "from": "fa",
+      "to": "leader",
+      "y": 535,
+      "label": "kéo tiếp từ offset 7",
+      "variant": "default",
+      "note": "ngầm báo: A đã có offset 6"
+    },
+    {
+      "id": "next-b",
+      "from": "fb",
+      "to": "leader",
+      "y": 607,
+      "label": "kéo tiếp từ offset 7",
+      "variant": "emphasis",
+      "note": "cả ISR đã có offset 6: HW lên 7"
+    },
+    {
+      "id": "ack",
+      "from": "leader",
+      "to": "producer",
+      "y": 679,
+      "label": "ack: đơn ở offset 6",
+      "variant": "return",
+      "note": "acks=all trả lời khi HW vượt offset 6"
+    },
+    {
+      "id": "read",
+      "from": "consumer",
+      "to": "leader",
+      "y": 751,
+      "label": "đọc từ offset 6",
+      "variant": "default",
+      "note": "chỉ trả offset nhỏ hơn HW"
+    },
+    {
+      "id": "deliver",
+      "from": "leader",
+      "to": "consumer",
+      "y": 823,
+      "label": "đơn ở offset 6",
+      "variant": "return"
+    },
+    {
+      "id": "produce-2",
+      "from": "producer",
+      "to": "leader",
+      "y": 895,
+      "label": "ghi đơn mới, acks=all",
+      "variant": "emphasis",
+      "note": "ISR=[1] nhỏ hơn min.insync.replicas=2"
+    },
+    {
+      "id": "reject",
+      "from": "leader",
+      "to": "producer",
+      "y": 967,
+      "label": "từ chối: NOT_ENOUGH_REPLICAS",
+      "variant": "dashed",
+      "note": "không ghi gì vào sổ; producer biết ngay"
+    },
+    {
+      "id": "produce-3",
+      "from": "producer",
+      "to": "leader",
+      "y": 1039,
+      "label": "ghi đơn khác, acks=1",
+      "variant": "default",
+      "note": "chỉ leader ghi, ở offset 7"
+    },
+    {
+      "id": "ok-1",
+      "from": "leader",
+      "to": "producer",
+      "y": 1111,
+      "label": "ok, nhưng HW đứng yên ở 7",
+      "variant": "return",
+      "note": "consumer chưa thấy; mất leader là mất đơn"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "producer",
+      "from": 175,
+      "to": 684,
+      "type": "backend"
+    },
+    {
+      "participant": "leader",
+      "from": 175,
+      "to": 684,
+      "type": "messagebus"
+    },
+    {
+      "participant": "consumer",
+      "from": 751,
+      "to": 828,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Ý chính",
+      "items": [
+        "Follower tự kéo dữ liệu; lần kéo sau cho leader biết nó đã có tới đâu",
+        "High watermark chỉ tiến khi mọi bản trong ISR đã có bản ghi",
+        "acks=all trả lời khi HW vượt qua bản ghi; consumer chỉ đọc dưới HW"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Bẫy hay gặp",
+      "items": [
+        "acks=1 vẫn được nhận khi ISR thiếu: đơn chỉ nằm ở một broker",
+        "acks=all chờ đủ ISR hiện tại, không phải đủ mọi bản sao",
+        "min.insync.replicas của topic mặc định là 1: phải tự đặt 2"
+      ]
+    }
+  ]
+}

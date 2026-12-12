@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "One stream of order-created events, four departments reading it",
+    "output": "content/diagrams/kafka-log/orders-topic.en.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "checkout",
+      "type": "backend",
+      "label": "Order service",
+      "sublabel": "producer: key = buyer id",
+      "pos": [
+        300,
+        40
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "topic",
+      "type": "messagebus",
+      "label": "Order-created ledger set",
+      "sublabel": "topic orders: 3 partitions",
+      "pos": [
+        300,
+        260
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "p0",
+      "type": "database",
+      "label": "Ledger 0",
+      "sublabel": "partition 0: offsets 0, 1, 2",
+      "pos": [
+        620,
+        160
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "p1",
+      "type": "database",
+      "label": "Ledger 1",
+      "sublabel": "partition 1: offsets 0..3",
+      "pos": [
+        620,
+        260
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "p2",
+      "type": "database",
+      "label": "Ledger 2",
+      "sublabel": "partition 2: offsets 0, 1",
+      "pos": [
+        620,
+        360
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "stock",
+      "type": "frontend",
+      "label": "Stock team",
+      "sublabel": "kho: p0@3 p1@4 p2@2",
+      "pos": [
+        40,
+        540
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "email",
+      "type": "frontend",
+      "label": "Email team",
+      "sublabel": "email: p0@2 p1@4 p2@1",
+      "pos": [
+        280,
+        540
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "fraud",
+      "type": "frontend",
+      "label": "Fraud checks",
+      "sublabel": "fraud: p0@3 p1@3 p2@2",
+      "pos": [
+        520,
+        540
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "stats",
+      "type": "frontend",
+      "label": "Analytics (added later)",
+      "sublabel": "thong-ke: p0@0 p1@0 p2@0",
+      "pos": [
+        760,
+        540
+      ],
+      "size": [
+        200,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "3-broker cluster",
+      "wraps": [
+        "topic",
+        "p0",
+        "p1",
+        "p2"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "write",
+      "from": "checkout",
+      "to": "topic",
+      "label": "append to the end",
+      "variant": "emphasis"
+    },
+    {
+      "id": "k0",
+      "from": "topic",
+      "to": "p0",
+      "label": "key u-an"
+    },
+    {
+      "id": "k1",
+      "from": "topic",
+      "to": "p1",
+      "label": "key u-chi, u-dung"
+    },
+    {
+      "id": "k2",
+      "from": "topic",
+      "to": "p2",
+      "label": "key u-binh"
+    },
+    {
+      "id": "r1",
+      "from": "topic",
+      "to": "stock",
+      "label": "keeps reading",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "r2",
+      "from": "topic",
+      "to": "email",
+      "label": "reads slower",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "r3",
+      "from": "topic",
+      "to": "fraud",
+      "label": "keeps reading",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "r4",
+      "from": "topic",
+      "to": "stats",
+      "label": "rereads from 0",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Writing: append only",
+      "items": [
+        "Each order is a record: key, value, headers, timestamp",
+        "The same key always lands in the same ledger",
+        "An offset is a line number, increasing, per ledger"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Reading: one bookmark per team",
+      "items": [
+        "p1@4 means: in ledger 1, the next line to read is 4",
+        "Reading deletes no line: stock reads, email still can",
+        "A team added later rereads from offset 0"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "What you do not get",
+      "items": [
+        "No shared order across ledgers",
+        "Ledgers are not kept forever: retention deletes old lines (7 days by default)",
+        "Reading never takes a line away from another team"
+      ]
+    }
+  ]
+}
